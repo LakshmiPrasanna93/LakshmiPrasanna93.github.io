@@ -101,6 +101,41 @@
   .builds li{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--surface)}
   .builds .meta{font-size:13px;color:var(--muted);margin-top:8px}
   @media (max-width:640px){.exp li{grid-template-columns:1fr;gap:4px}}
+
+  /* Signal Desk prototype */
+  .sd{margin-top:36px;padding:20px;gap:14px}
+  .sd-top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+  .sd-steps{display:flex;flex-wrap:wrap;gap:6px}
+  .sd-steps button,.sd-role button,.sd-reset{font:inherit;font-size:13px;font-weight:600;cursor:pointer;
+       border:1px solid var(--line);background:var(--bg);color:var(--muted);padding:6px 12px;border-radius:999px}
+  .sd-steps button[aria-selected="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .sd-steps button[aria-selected="false"]:hover,.sd-role button[aria-pressed="false"]:hover{color:var(--text)}
+  .sd-role{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+  .sd-role button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+  .sd-hint{margin:0;color:var(--muted);font-size:15px}
+  .sd-panel{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+  .sd-panel:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .sd table{width:100%;min-width:620px;border-collapse:collapse;font-size:14px;line-height:1.45}
+  .sd th{position:sticky;top:0;background:var(--surface);text-align:left;font-size:11px;font-weight:700;
+       text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);z-index:1}
+  .sd td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  .sd tr:last-child td{border-bottom:0}
+  .sd td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .sd .q{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+  .sd .src{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+  .sd .gid{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px}
+  .sd .low{color:var(--accent);font-weight:600}
+  .sd tr.edited td{background:var(--accent-soft)}
+  .sd tr.focus td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+  .sd select{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--accent);border-radius:6px;
+       background:var(--surface);color:var(--text);max-width:100%}
+  .sd .chg{color:var(--accent);font-weight:600;white-space:nowrap}
+  .sd-matrix td.num b{font-size:16px}
+  .sd-matrix td.cur{background:var(--accent-soft)}
+  .sd-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+  .sd-note{padding:10px 12px;margin:0;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line)}
+  .sd-stats{margin-top:32px}
+  .sd table+table{border-top:6px solid var(--bg)}
 </style>
 </head>
 <body>
@@ -220,10 +255,60 @@
       <p class="sub">My own AI agent ideas, taken from problem to PRD to a tested, clickable prototype. Prototypes run on fictional data; they are not production systems.</p>
       <ul class="builds">
         <li><b><a href="https://github.com/LakshmiPrasanna93/foldline">Foldline</a></b><br>An AI agent that turns newsletter overload into a 15-minute, source-linked briefing. Full PRD, safety boundaries and eval plan.<div class="meta">Prototype · 17/17 test cases pass · <a href="https://lakshmiprasanna93.github.io/foldline/prototype/">Try it ▶</a></div></li>
+        <li><b><a href="#signal-desk">Signal Desk</a></b><br>Turns scattered customer requests from intake forms, calls and NPS into grouped, owned and tracked asks, with a quarter view for program management.<div class="meta">Prototype · 97% routed correctly · <a href="#signal-desk">Try it ▶</a></div></li>
         <li><b><a href="https://github.com/LakshmiPrasanna93/pm-claude-skills">PM skill pack</a></b><br>Reusable skills that automate everyday PM workflows: brief → PRD → Jira epics → deck.<div class="meta">In progress · public repo</div></li>
         <li><b><a href="https://github.com/LakshmiPrasanna93/pm-playbook">PM Playbook</a></b><br>The method behind the lab: a PRD template with an AI eval section, an adjusted RICE framework and a launch checklist.<div class="meta">Public repo</div></li>
       </ul>
       <p class="sub" style="margin-top:16px">Next in the lab (one a month): a job-search operations agent and an instruction-sync agent for versioned prompts.</p>
+    </div>
+  </section>
+
+  <section id="signal-desk" aria-labelledby="sd-h">
+    <div class="wrap">
+      <p class="eyebrow">Prototype · Customer feedback ops</p>
+      <h2 id="sd-h">Signal Desk: from scattered customer asks to a quarter plan</h2>
+      <p class="sub">Customer requests arrive through CSM intake forms, recorded calls and NPS comments. Someone pastes them into a spreadsheet, groups them by hand and guesses the owning team, and the customer's own words get lost along the way. Signal Desk groups similar asks, counts unique customers, routes each group to a product line owner, tracks its Jira ticket, and shows program management what ships this quarter and next. Everything runs in Excel, where these teams already work.</p>
+      <div class="stats sd-stats" role="list">
+        <div class="stat" role="listitem"><b>300 → 33</b><span>raw requests merged into request groups</span></div>
+        <div class="stat" role="listitem"><b>3</b><span>sources: intake form, call recordings, NPS</span></div>
+        <div class="stat" role="listitem"><b>97%</b><span>of groups routed to the right product line</span></div>
+        <div class="stat" role="listitem"><b>100%</b><span>of groups get an owner automatically; PMs fix the exceptions</span></div>
+      </div>
+
+      <div class="sd card" id="sd-app">
+        <div class="sd-top">
+          <div class="sd-steps" role="tablist" aria-label="Pipeline stages"></div>
+          <div class="sd-role" role="group" aria-label="Viewing as">
+            <span>Viewing as</span>
+            <button type="button" data-role="pm" aria-pressed="true">PM (editor)</button>
+            <button type="button" data-role="viewer" aria-pressed="false">Viewer</button>
+          </div>
+        </div>
+        <p class="sd-hint" id="sd-hint"></p>
+        <div class="sd-panel" id="sd-panel" role="tabpanel" tabindex="0"></div>
+        <div class="sd-foot">
+          <span id="sd-edits">No PM edits yet.</span>
+          <button type="button" class="sd-reset" id="sd-reset" hidden>Reset edits</button>
+        </div>
+      </div>
+
+      <div class="fcols" style="margin-top:28px">
+        <div><h4>Key decisions</h4><ul>
+          <li>Excel, not a new dashboard: it's where CSMs, PMs and program management already work</li>
+          <li>No review gate: owners fix misfits in their own queue</li>
+          <li>Count unique customers, not request volume</li></ul></div>
+        <div><h4>How I tested it</h4><ul>
+          <li>Hidden answer key the pipeline never sees</li>
+          <li>Grouping tuned on 2 separate dev sets, then run once on the main set</li>
+          <li>The one miss was 80% confident, so confidence alone can't be trusted. That's why PMs can edit.</li></ul></div>
+        <div><h4>Access model</h4><p>PMs get editor access to the workbook. Everyone else gets commenter or viewer access. Every PM edit flows through formulas to routing, Jira tracking and the quarter view.</p></div>
+      </div>
+      <div class="btns" style="margin-top:24px">
+        <a class="btn primary" href="https://github.com/LakshmiPrasanna93/signal-desk">View the repo</a>
+        <a class="btn" href="https://github.com/LakshmiPrasanna93/signal-desk/blob/main/docs/PRD.md">Read the PRD</a>
+        <a class="btn" href="https://github.com/LakshmiPrasanna93/signal-desk/raw/main/output/signal_desk.xlsx">Download the workbook</a>
+      </div>
+      <p class="sub" style="margin-top:16px;font-size:15px">Synthetic data: all companies, people and product lines are fictional. Runs offline with text clustering and rules; no customer data involved.</p>
     </div>
   </section>
 
@@ -265,5 +350,108 @@
     <p style="margin-top:40px">© 2026 Lakshmi Prasanna · Plain HTML/CSS on GitHub Pages. <a href="https://github.com/LakshmiPrasanna93/LakshmiPrasanna93.github.io">How I built this</a></p>
   </div>
 </footer>
+<script>
+(function(){
+  const D = {"groups":[["G001","Scheduled email reports",21,39,6,"Product Intake Form 18 · Call Recording 12 · NPS 9","“Our execs will never log in, they want it in their inbox.” — Grace Ito, Kingsway Removals","Reporting & Analytics",100,"RPT-596","To Do","To Do","Q1 2027"],["G002","Post alerts into a Teams channel",18,33,5,"Product Intake Form 13 · Call Recording 10 · NPS 10","“We want critical alerts in a Slack channel the whole team watches.” — Avery Sato, Crestview Hotels","Workflow & Automation",78,"WFL-912","In Progress","In Review","Q4 2026"],["G003","Custom dashboard builder",11,18,5,"NPS 7 · Call Recording 7 · Product Intake Form 4","“We end up rebuilding the dashboard in Excel every week.” — Kim O'Brien, Oakmont Property Group","Reporting & Analytics",90,"RPT-612","Backlog","To Do","Q2 2027"],["G004","Peer benchmark report",10,18,5,"Call Recording 10 · Product Intake Form 6 · NPS 2","“We'd use anonymised peer data to set targets.” — Avery Sato, Crestview Hotels","Reporting & Analytics",100,"RPT-660","Backlog","To Do","Q2 2027"],["G005","Attach and mark up photos from the phone",9,14,2,"NPS 5 · Call Recording 5 · Product Intake Form 4","“We need to circle the damage on the photo before submitting.” — Olu Wright, Granite State Waste","Mobile & Field Experience",100,"MOB-570","Backlog","Backlog","Backlog"],["G006","Auto-assign tasks based on rules",9,13,5,"Call Recording 5 · Product Intake Form 4 · NPS 4","“Things sit unassigned overnight because nobody triaged them.” — Mei Murphy, Maple Leaf Haulage","Workflow & Automation",100,"WFL-374","In Progress","In Progress","Q4 2026"],["G007","Public REST API with higher rate limits",8,16,1,"Product Intake Form 6 · NPS 6 · Call Recording 4","“Half the objects we need aren't in the API at all.” — Olu Wright, Granite State Waste","Integrations & API",93,"INT-519","In Progress","In Progress","Q4 2026"],["G008","Raw data export for our BI team",7,12,5,"Product Intake Form 6 · NPS 3 · Call Recording 3","“We pay for Power BI and can't get your data into it cleanly.” — Noor Sato, Lakeshore Beverages","Reporting & Analytics",100,"RPT-242","Backlog","To Do","Q1 2027"],["G009","Localised mobile app",5,13,1,"Call Recording 5 · Product Intake Form 4 · NPS 4","“Half of our field workforce doesn't read English comfortably.” — Carlos Ito, Cobalt Freight","Mobile & Field Experience",100,"MOB-727","In Progress","In Progress","Q4 2026"],["G010","Create tickets in our ITSM tool automatically",5,11,1,"Product Intake Form 7 · NPS 3 · Call Recording 1","“Tickets get out of sync between the two systems.” — Viktor Garcia, Prairie Rail","Integrations & API",100,"","","","Not picked up"],["G011","Audit log of admin changes",5,9,2,"Call Recording 5 · Product Intake Form 3 · NPS 1","“Someone changed a setting last week and nobody can tell me who did it.” — Dana Novak, Rosewood Senior Living","Admin & Access",100,"ADM-650","In Progress","In Review","Q4 2026"],["G012","Bulk actions on queue items",5,9,2,"Product Intake Form 4 · Call Recording 3 · NPS 2","“After a reorg we had to reassign everything individually.” — Pat Wright, Riverbend Agriculture","Workflow & Automation",100,"WFL-652","Backlog","Backlog","Q2 2027"],["G013","HRIS sync with Workday for user records",5,9,2,"NPS 4 · Product Intake Form 3 · Call Recording 2","“HR is the source of truth, we shouldn't maintain users twice.” — Dana Larsen, Elmstreet Bakeries","Integrations & API",85,"INT-857","Backlog","To Do","Q2 2027"],["G014","Rotate and scope API keys",5,9,2,"Product Intake Form 3 · Call Recording 3 · NPS 3","“Our developers need a sandbox key they can't break production with.” — Robin Romero, Foxglove Landscaping","Integrations & API",96,"INT-330","Backlog","Backlog","Q2 2027"],["G015","Webhooks for real-time events",5,9,1,"Call Recording 4 · Product Intake Form 3 · NPS 2","“We need to react within seconds, not wait for a batch job.” — Viktor Garcia, Prairie Rail","Integrations & API",88,"INT-520","Backlog","Backlog","Backlog"],["G016","Recurring task templates",5,6,3,"Product Intake Form 4 · NPS 1 · Call Recording 1","“Our team forgets the monthly checks because nothing reminds them.” — Kim Smith, Clearpath Distribution","Workflow & Automation",100,"WFL-442","Done","Done","Q4 2026"],["G017","Ability to create our own roles instead of fixed admin/user",4,8,0,"Call Recording 3 · Product Intake Form 3 · NPS 2","“Right now everyone is either a full admin or a viewer, there's nothing in between.” — Avery Garcia, Nimbus Cleaning Co","Admin & Access",85,"ADM-313","To Do","In Progress","Q1 2027"],["G018","Multi-step approvals before changes go live",4,6,0,"Call Recording 3 · Product Intake Form 2 · NPS 1","“Approvals happen over email today and things fall through the cracks.” — Sam Smith, Juniper Water Authority","Workflow & Automation",100,"","","","Not picked up"],["G019","Period-over-period comparison in reports",3,8,2,"Product Intake Form 4 · Call Recording 3 · NPS 1","“Leadership wants to see if we're better than last year.” — Viktor Silva, Lumen Electrical","Reporting & Analytics",100,"","","","Not picked up"],["G020","Mass update user details from a spreadsheet",3,3,3,"Product Intake Form 2 · Call Recording 1","“Give me a template I can fill in and upload, that's all I need.” — Noor Dubois, Lumen Electrical","Workflow & Automation",80,"","","","Not picked up"],["G021","CSV export that respects the filters applied",2,5,0,"Product Intake Form 3 · Call Recording 2","“The export columns don't match what's on screen.” — Carlos Sato, Prairie Rail","Reporting & Analytics",100,"","","","Not picked up"],["G022","Native Salesforce integration",2,5,1,"Product Intake Form 3 · NPS 1 · Call Recording 1","“We built a custom Salesforce sync and it breaks every release.” — Carlos Ito, Cobalt Freight","Integrations & API",92,"INT-742","Backlog","Backlog","Backlog"],["G023","Upload users in bulk instead of one by one",2,4,2,"Call Recording 2 · Product Intake Form 1 · NPS 1","“It took my admin two full days to deactivate people after the reorg.” — Olu Sato, Foxglove Landscaping","Admin & Access",62,"ADM-487","Backlog","Backlog","Backlog"],["G024","Mobile approvals on the go",2,3,2,"NPS 1 · Product Intake Form 1 · Call Recording 1","“I should be able to approve from my phone between meetings.” — Olu Sato, Quarry Road Aggregates","Mobile & Field Experience",62,"","","","Not picked up"],["G025","Remove access automatically when an employee leaves",2,3,1,"NPS 2 · Call Recording 1","“Our IdP already knows who left, the product should just pick that up.” — Pat Nguyen, Northwind Logistics","Admin & Access",100,"","","","Not picked up"],["G026","Work without signal and sync later",2,2,0,"Product Intake Form 1 · Call Recording 1","“Drivers end up writing on paper and typing it in later.” — Kim O'Brien, Oakmont Property Group","Mobile & Field Experience",67,"","","","Not picked up"],["G027","Quiet hours for mobile notifications",1,4,1,"Product Intake Form 2 · NPS 2","“Night-shift staff are being woken up by notifications.” — Viktor Silva, Lumen Electrical","Mobile & Field Experience",75,"MOB-757","In Progress","In Progress","Q4 2026"],["G028","SSO login with Okta / Azure AD",1,4,1,"Product Intake Form 2 · NPS 1 · Call Recording 1","“IT won't approve the rollout until we can log in through Okta.” — Sam Sato, Bluepeak Foods","Admin & Access",95,"","","","Not picked up"],["G029","Regional / group-level admin delegation",1,3,1,"NPS 2 · Call Recording 1","“Our franchise owners should be able to add their own staff.” — Morgan Ito, Silverline Transit","Admin & Access",100,"ADM-454","Backlog","To Do","Q2 2027"],["G030","Configurable approval workflows",1,1,0,"NPS 1","","Workflow & Automation",100,"","","","Not picked up"],["G031","Dark mode for night use",1,1,0,"Product Intake Form 1","“Older staff can't read the small text on the phone.” — Lee Garcia, Oakmont Property Group","Mobile & Field Experience",88,"","","","Not picked up"],["G032","Let site managers administer only their own location",1,1,1,"Product Intake Form 1","“I want each region to manage its own people without seeing the others.” — Jesse Sato, Silverline Transit","Admin & Access",100,"","","","Not picked up"],["G033","Pull employee data from Workday",1,1,0,"Call Recording 1","“Every org change means a week of manual updates.” — Grace Dubois, Keystone Facilities","Integrations & API",100,"","","","Not picked up"]],"samples":[["R0164","Product Intake Form","Clearpath Distribution","Request: Scheduled email reports. Details: Customer reports: \"I just want to set it once and forget about it.\" Business impact: Nice to have, not urgent.","Scheduled email reports","I just want to set it once and forget about it.","Nice to have, not urgent.","G001"],["R0099","Call Recording","Goldfield Equipment","Customer spent most of the call on slack alerts for important events. Robin Haddad (Operations Manager): \"Email alerts get buried, chat is where we actually respond.\" CSM follow-up: will share workaround meanwhile.","Slack alerts for important events","Email alerts get buried, chat is where we actually respond.","CSM follow-up: will share workaround meanwhile","G002"],["R0050","NPS","Kingsway Removals","NPS score: 7/10. Comment: \"Nobody reads the email notifications, everyone is in Teams all day. Missing slack alerts for important events.\"","Slack alerts for important events","Nobody reads the email notifications, everyone is in Teams all day.","NPS 7/10","G002"],["R0237","Product Intake Form","Kingsway Removals","Request: Mass update user details from a spreadsheet. Details: Customer reports: \"We onboarded 400 seasonal staff and had to add every one of them by hand.\" Business impact: Blocking wider rollout to more sites.","Mass update user details from a spreadsheet","We onboarded 400 seasonal staff and had to add every one of them by hand.","Blocking wider rollout to more sites.","G020"]],"leads":{"Admin & Access":"Priya Raman","Reporting & Analytics":"Marcus Chen","Integrations & API":"Elena Ruiz","Workflow & Automation":"David Okafor","Mobile & Field Experience":"Aisha Khan"},"roster":[["Priya Raman","Admin & Access"],["Kevin Osei","Admin & Access"],["Laura Jansen","Admin & Access"],["Marcus Chen","Reporting & Analytics"],["Nadia Petrova","Reporting & Analytics"],["Samuel Park","Reporting & Analytics"],["Elena Ruiz","Integrations & API"],["Omar Farouk","Integrations & API"],["Julia Bennett","Integrations & API"],["David Okafor","Workflow & Automation"],["Meera Iyer","Workflow & Automation"],["Lucas Moreau","Workflow & Automation"],["Aisha Khan","Mobile & Field Experience"],["Daniel Kim","Mobile & Field Experience"],["Sara Lindgren","Mobile & Field Experience"]],"pls":["Admin & Access","Reporting & Analytics","Integrations & API","Workflow & Automation","Mobile & Field Experience"]};
+  const app = document.getElementById('sd-app');
+  if(!app) return;
+  const $ = (s,el=app)=>el.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const QUARTERS = ['Q4 2026','Q1 2027','Q2 2027','Backlog','Not picked up'];
+  const FOCUS = 'G020'; // the rules got this one wrong: a good one to fix
+  // group: [id,title,customers,requests,enterprise,sources,quote,suggestedPL,confidence,jira,prev,status,quarter]
+  const groups = D.groups.map(g=>({id:g[0],title:g[1],cust:g[2],req:g[3],ent:g[4],src:g[5],quote:g[6],
+    pl:g[7],conf:g[8],jira:g[9],prev:g[10],status:g[11],q:g[12]}));
+  const edits = {pl:{}, owner:{}};
+  let step = 3, role = 'pm';
+
+  const finalPL = g => edits.pl[g.id] || g.pl;
+  const lead = g => D.leads[finalPL(g)];
+  const owner = g => edits.owner[g.id] || lead(g);
+  const edited = g => !!(edits.pl[g.id] || edits.owner[g.id]);
+  const rowCls = g => [edited(g)?'edited':'', g.id===FOCUS?'focus':''].join(' ');
+  const plSelect = g => role!=='pm' ? esc(finalPL(g)) :
+    `<select data-edit="pl" data-id="${g.id}" aria-label="Product line for ${esc(g.title)}">` +
+    D.pls.map(p=>`<option${p===finalPL(g)?' selected':''}>${esc(p)}</option>`).join('') + '</select>';
+  const ownerSelect = g => role!=='pm' ? esc(owner(g)) :
+    `<select data-edit="owner" data-id="${g.id}" aria-label="Owner for ${esc(g.title)}">` +
+    D.roster.map(([n,t])=>`<option value="${esc(n)}"${n===owner(g)?' selected':''}>${esc(n)} · ${esc(t)}</option>`).join('') + '</select>';
+  const viewNote = () => role==='viewer' ? '<p class="sd-note">View-only. Commenters and viewers can read, filter and comment; only PMs can edit.</p>' : '';
+
+  const STEPS = [
+    {n:'1 Raw', hint:'Requests as received: a CSM intake form, a call recording summary and an NPS comment, each in its own format.',
+     render(){ return `<table><thead><tr><th>ID</th><th>Source</th><th>Company</th><th>Raw text</th></tr></thead><tbody>` +
+       D.samples.map(s=>`<tr><td class="gid">${s[0]}</td><td><span class="src">${esc(s[1])}</span></td><td>${esc(s[2])}</td><td>${esc(s[3])}</td></tr>`).join('') +
+       `</tbody></table><p class="sd-note">Showing 4 of 300 raw requests from 40 fictional companies.</p>`; }},
+    {n:'2 Normalize', hint:'Each record becomes one clean row: the request, the customer’s own words and the context.',
+     render(){ return `<table><thead><tr><th>ID</th><th>Request</th><th>Customer quote</th><th>Context</th><th>Group</th></tr></thead><tbody>` +
+       D.samples.map(s=>`<tr><td class="gid">${s[0]}</td><td>${esc(s[4])}</td><td>${s[5]?'“'+esc(s[5])+'”':'<span class="q">(no quote)</span>'}</td><td>${esc(s[6])}</td><td class="gid">${s[7]}</td></tr>`).join('') +
+       `</tbody></table>`; }},
+    {n:'3 Group', hint:'Similar asks merged across sources and wording. Ranked by unique customers, not request volume.',
+     render(){ return `<table><thead><tr><th>Group</th><th>Request</th><th>Customers</th><th>Enterprise</th><th>Sources</th></tr></thead><tbody>` +
+       groups.map(g=>`<tr><td class="gid">${g.id}</td><td>${esc(g.title)}${g.quote?`<span class="q">${esc(g.quote)}</span>`:''}</td><td class="num">${g.cust}</td><td class="num">${g.ent}</td><td style="font-size:13px">${esc(g.src)}</td></tr>`).join('') +
+       `</tbody></table>`; }},
+    {n:'4 Classify', hint:'The suggested product line comes from rules. G020 is wrong: “mass update user details” belongs in Admin & Access. As a PM, fix it, then open steps 5–7.',
+     render(){ return viewNote() + `<table><thead><tr><th>Group</th><th>Request</th><th>Suggested</th><th>Confidence</th><th>Product line</th></tr></thead><tbody>` +
+       groups.map(g=>`<tr class="${rowCls(g)}"><td class="gid">${g.id}</td><td>${esc(g.title)}</td><td style="font-size:13px">${esc(g.pl)}</td><td class="num${g.conf<60?' low':''}">${g.conf}%</td><td>${plSelect(g)}</td></tr>`).join('') +
+       `</tbody></table>`; }},
+    {n:'5 Route', hint:'Each group goes to its product line lead. A PM can hand it to any PM, on any team.',
+     render(){ return viewNote() + `<table><thead><tr><th>Group</th><th>Request</th><th>Product line</th><th>Lead</th><th>Owner</th></tr></thead><tbody>` +
+       groups.map(g=>`<tr class="${rowCls(g)}"><td class="gid">${g.id}</td><td>${esc(g.title)}</td><td style="font-size:13px">${esc(finalPL(g))}</td><td style="font-size:13px">${esc(lead(g))}</td><td>${ownerSelect(g)}</td></tr>`).join('') +
+       `</tbody></table>`; }},
+    {n:'6 Jira', hint:'A mock Jira sync shows what changed since the last refresh (Nov 24 → Dec 1).',
+     render(){ return `<table><thead><tr><th>Group</th><th>Request</th><th>Owner</th><th>Jira</th><th>Status</th><th>Quarter</th></tr></thead><tbody>` +
+       groups.map(g=>{ const ch = g.prev && g.prev!==g.status;
+         return `<tr class="${rowCls(g)}"><td class="gid">${g.id}</td><td>${esc(g.title)}</td><td style="font-size:13px">${esc(owner(g))}</td><td class="gid">${esc(g.jira)||'—'}</td><td style="font-size:13px">${g.status? (ch?`<span class="chg">${esc(g.prev)} → ${esc(g.status)}</span>`:esc(g.status)) : '—'}</td><td style="font-size:13px">${esc(g.q)}</td></tr>`;}).join('') +
+       `</tbody></table>`; }},
+    {n:'7 Quarter view', hint:'For program management: what’s committed in the current quarter (Q4 2026) and next, by product line. Counts follow PM edits.',
+     render(){
+       const rows = D.pls.map(p=>{ const cells = QUARTERS.map(q=>{
+           const gs = groups.filter(g=>finalPL(g)===p && g.q===q);
+           return `<td class="num${q==='Q4 2026'?' cur':''}"><b>${gs.length}</b><span class="q">${gs.reduce((a,g)=>a+g.cust,0)} cust.</span></td>`; }).join('');
+         return `<tr><td>${esc(p)}</td>${cells}</tr>`; }).join('');
+       const committed = groups.filter(g=>g.q==='Q4 2026'||g.q==='Q1 2027')
+         .sort((a,b)=>QUARTERS.indexOf(a.q)-QUARTERS.indexOf(b.q)||b.cust-a.cust);
+       return `<table class="sd-matrix"><thead><tr><th>Product line</th>${QUARTERS.map(q=>`<th style="text-align:right">${q}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>` +
+         `<table><thead><tr><th>Quarter</th><th>Request</th><th>Owner</th><th>Status</th><th>Customers</th></tr></thead><tbody>` +
+         committed.map(g=>`<tr class="${rowCls(g)}"><td style="font-size:13px;white-space:nowrap">${g.q}</td><td>${esc(g.title)}</td><td style="font-size:13px">${esc(owner(g))}</td><td style="font-size:13px">${esc(g.status)}</td><td class="num">${g.cust}</td></tr>`).join('') +
+         `</tbody></table>`; }},
+  ];
+
+  const tabs = $('.sd-steps');
+  tabs.innerHTML = STEPS.map((s,i)=>`<button type="button" role="tab" id="sd-tab-${i}" aria-controls="sd-panel" aria-selected="${i===step}" data-step="${i}">${s.n}</button>`).join('');
+
+  function render(){
+    tabs.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-selected', i===step));
+    $('#sd-panel').setAttribute('aria-labelledby', 'sd-tab-'+step);
+    $('#sd-hint').textContent = STEPS[step].hint;
+    $('#sd-panel').innerHTML = STEPS[step].render();
+    const n = Object.keys(edits.pl).length + Object.keys(edits.owner).length;
+    $('#sd-edits').textContent = n ? `${n} PM edit${n>1?'s':''} applied. Edited rows are highlighted in every stage.` : 'No PM edits yet.';
+    $('#sd-reset').hidden = !n;
+    if(step===3){ const f = $('#sd-panel tr.focus'); if(f) f.scrollIntoView({block:'nearest'}); }
+  }
+
+  tabs.addEventListener('click', e=>{ const b = e.target.closest('button'); if(!b) return; step = +b.dataset.step; $('#sd-panel').scrollTop = 0; render(); });
+  tabs.addEventListener('keydown', e=>{
+    if(e.key!=='ArrowRight' && e.key!=='ArrowLeft') return;
+    step = (step + (e.key==='ArrowRight'?1:-1) + STEPS.length) % STEPS.length; $('#sd-panel').scrollTop = 0; render(); tabs.children[step].focus(); });
+  app.querySelectorAll('.sd-role button').forEach(b=>b.addEventListener('click', ()=>{
+    role = b.dataset.role; app.querySelectorAll('.sd-role button').forEach(x=>x.setAttribute('aria-pressed', x===b)); render(); }));
+  $('#sd-panel').addEventListener('change', e=>{
+    const s = e.target; if(s.tagName!=='SELECT') return;
+    const g = groups.find(x=>x.id===s.dataset.id);
+    if(s.dataset.edit==='pl'){
+      if(s.value===g.pl) delete edits.pl[g.id]; else edits.pl[g.id] = s.value;
+      delete edits.owner[g.id]; // new product line: back to that line's lead
+    } else {
+      if(s.value===lead(g)) delete edits.owner[g.id]; else edits.owner[g.id] = s.value;
+    }
+    render();
+  });
+  $('#sd-reset').addEventListener('click', ()=>{ edits.pl = {}; edits.owner = {}; render(); });
+  render();
+})();
+</script>
 </body>
 </html>
