@@ -232,10 +232,10 @@
         <a class="btn" href="mailto:lakshmi.dsce@gmail.com">Email me</a>
       </div>
       <div class="stats" role="list">
-        <div class="stat" role="listitem"><b>60</b><span>enterprise accounts live on the AI agent at GA</span></div>
+        <div class="stat" role="listitem"><b>60</b><span>eligible top-tier accounts with access to the AI agent at GA</span></div>
         <div class="stat" role="listitem"><b>5,300+</b><span>companies given self-serve safety settings</span></div>
         <div class="stat" role="listitem"><b>25–27%</b><span>fewer provisioning and support tickets, YoY</span></div>
-        <div class="stat" role="listitem"><b>40–45%</b><span>fewer input tokens per sub-agent</span></div>
+        <div class="stat" role="listitem"><b>40–45%</b><span>fewer input tokens per sub-agent, in pre-release evals</span></div>
         <div class="stat" role="listitem"><b>~40</b><span>engineers and QA across 5 teams on my roadmap</span></div>
       </div>
     </div>
@@ -244,7 +244,7 @@
   <section id="work" aria-labelledby="work-h">
     <div class="wrap">
       <h2 id="work-h">Featured case studies</h2>
-      <p class="sub">From fleet safety / video telematics SaaS. Anonymized: no company names, no confidential data. Happy to walk through any of them in detail.</p>
+      <p class="sub">From fleet safety / video telematics SaaS, described at a high level. Happy to talk through how I made the decisions.</p>
       <div class="feature">
 
         <article class="fcase" id="case-ai-assistant">
@@ -259,13 +259,13 @@
               <li>Tracked known bugs separately, so an eval regression always meant a new failure</li></ul></div>
             <div><h4>Key trade-off</h4><p>Evaluated a multi-agent supervisor architecture and <b>deferred it because of latency</b>. Single-agent first, with complexity added only when the data asks for it.</p></div>
           </div>
-          <p class="result"><b>Result:</b> GA across 60 eligible top-tier accounts, with an objective go/no-go bar and a regression net for every prompt change. Now building v2: a multi-agent system where admins confirm every change before it runs, with a full audit trail and 24-hour rollback.</p>
+          <p class="result"><b>Result:</b> GA across 60 eligible top-tier accounts, with an objective go/no-go bar and a regression net for every prompt change.</p>
         </article>
 
         <article class="fcase" id="case-token-cost">
           <span class="tag">LLM cost</span><span class="tag">Prompt design</span>
-          <h3>Cutting agent token cost 40–45% without losing quality</h3>
-          <p class="ctx">Role: hands-on owner of the agent instruction files.</p>
+          <h3>Cutting agent input tokens 40–45% without losing quality</h3>
+          <p class="ctx">Role: hands-on owner of the agent instruction files. Status: pre-release work, measured in evals.</p>
           <div class="fcols">
             <div><h4>Problem</h4><p>Multi-agent instruction files had grown long and full of "never do X" lists. Every call paid for that bloat in latency and spend.</p></div>
             <div><h4>What I did</h4><ul>
@@ -274,7 +274,7 @@
               <li>Designed handoffs between agents that carry IDs, so context isn't re-sent</li></ul></div>
             <div><h4>How I knew it worked</h4><p>Re-ran the same eval gates after the rewrite, so the token cut didn't cost quality.</p></div>
           </div>
-          <p class="result"><b>Result:</b> about 40–45% fewer input tokens per sub-agent in the v2 multi-agent system, with eval scores held.</p>
+          <p class="result"><b>Result:</b> about 40–45% fewer input tokens per sub-agent, with eval scores held. This measures input tokens, not the total bill.</p>
         </article>
 
         <article class="fcase" id="case-audit-logs">
@@ -287,9 +287,9 @@
               <li>Ran discovery on retention needs, usage patterns and pricing sentiment</li>
               <li>Wrote PRDs for field-level diffs, bulk-update grouping, tiered retention (soft and hard archive) and tombstones for deleted entities</li>
               <li>Wrote the cost and pricing drivers</li></ul></div>
-            <div><h4>Why it mattered</h4><p>An audit trail is the precondition for letting an AI agent make changes. It made the AI v2 roadmap possible.</p></div>
+            <div><h4>Why it mattered</h4><p>An audit trail is the precondition for letting an AI agent make changes. It is the trust layer the AI work builds on.</p></div>
           </div>
-          <p class="result"><b>Result:</b> GA, giving customers change history for users, vehicles and devices. Legacy unification is planned next.</p>
+          <p class="result"><b>Result:</b> GA, giving customers change history for users, vehicles and devices.</p>
         </article>
       </div>
 
@@ -301,29 +301,50 @@
           <li><b>Policy-to-settings GenAI feature</b><span>Recommends settings from a customer's safety policy document; cleared AI risk and legal review</span></li></ul></div>
         <div><h4>Admin &amp; self-serve platforms</h4><ul>
           <li><b>Roles &amp; permissions gap analysis</b><span>48 requirements across 9 story areas; found a critical missing story; ruled out composite roles</span></li>
-          <li><b>Cross-hierarchy settings view</b><span>Originated from 700+ feature requests, with privacy-safe peer benchmarks covering 79% of customer cohorts; heading to beta</span></li>
+          <li><b>Cross-hierarchy settings view</b><span>Originated from 700+ feature requests, with privacy-safe peer benchmarks covering 79% of customer cohorts</span></li>
           <li><b>Self-serve strategy</b><span>4+ releases to GA in 2026 moved safety and risk settings to self-serve for 5,300+ companies, cutting targeted tickets 25–27% YoY</span></li></ul></div>
         <div><h4>Strategy &amp; leadership</h4><ul>
-          <li><b>3-tier pricing &amp; packaging</b><span>Classified 50+ features and designed a 3-phase rollout where no customer lost access; Phase 1 shipped Q3 2026</span></li>
-          <li><b>Beta incident escalation</b><span>Coordinated the cross-team response when a beta disabled a feature for 10+ customers</span></li>
-          <li><b>Replanning through a reorg</b><span>Cut and resequenced the roadmap after teams shrank and the product moved onto a unified platform</span></li></ul></div>
+          <li><b>3-tier pricing &amp; packaging</b><span>Classified 50+ features and designed a 3-phase rollout where no customer lost access; Phase 1 shipped Q3 2026</span></li></ul></div>
       </div>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="exp-h">
+    <div class="wrap">
+      <h2 id="exp-h">Experience</h2>
+      <p class="sub">7+ years in B2B technology, 5+ in product management. <a href="Lakshmi_Prasanna_Resume.pdf">Full resume (PDF)</a></p>
+      <ul class="exp">
+        <li><time>Jun 2025 – now</time><div><b>Senior Product Manager</b>, fleet safety / video telematics SaaS<p>LLM-powered admin agent to GA, self-serve strategy for 5,300+ companies, 3-tier packaging, audit logs and roles &amp; permissions. Roadmap across 5 engineering teams (~40 engineers and QA); mentored 3 PMs.</p></div></li>
+        <li><time>Apr 2023 – Jun 2025</time><div><b>Junior Product Manager</b>, restaurant tech / online-ordering integrations SaaS<p>Reporting API for 10,000+ restaurant locations with 10+ KPIs in one view; cut onboarding time per location 70%+; admin self-serve user management, integration-health monitoring and outage alerts.</p></div></li>
+        <li><time>Mar 2022 – Jan 2023</time><div><b>Customer Success Manager</b>, marketing analytics SaaS<p>Turned customer feedback into prioritized features and PRDs; drove multi-data-source support and designed a bulk upload system that removed manual errors.</p></div></li>
+        <li><time>Aug 2020 – Mar 2022</time><div><b>Consultant (Product Manager)</b>, IT services &amp; consulting<p>Managed a data and insights marketplace: sector roadmaps (Energy, Sustainability, HR), 50+ use cases onboarded, go-to-market roadmaps co-created with cloud data partners.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="approach" aria-labelledby="approach-h">
+    <div class="wrap">
+      <h2 id="approach-h">How I work</h2>
+      <ol class="principles">
+        <li><h3>Evals before launch dates</h3><p>A model is ready when it passes the gates, not when the sprint ends.</p></li>
+        <li><h3>Ship the boring version first</h3><p>Single-agent, read-only, scoped by role. Then expand.</p></li>
+        <li><h3>Tokens are a product cost</h3><p>Latency and spend are UX. I treat prompt size the way I'd treat page weight.</p></li>
+        <li><h3>Trust is a feature</h3><p>Audit trails and permissions are what make an AI agent safe enough to act.</p></li>
+      </ol>
     </div>
   </section>
 
   <section id="builds" aria-labelledby="builds-h">
     <div class="wrap">
       <h2 id="builds-h">Prototype lab</h2>
-      <p class="sub">My own AI agent ideas, taken from problem to PRD to a tested, clickable prototype. Prototypes run on fictional data; they are not production systems.</p>
+      <p class="sub">My own AI product ideas and PM tools, taken from problem to PRD to a tested prototype. They run on fictional data with rules and formulas, not live LLMs.</p>
       <ul class="builds">
-        <li><b><a href="https://github.com/LakshmiPrasanna93/foldline">Foldline</a></b><br>An AI agent that turns newsletter overload into a 15-minute, source-linked briefing. Full PRD, safety boundaries and eval plan.<div class="meta">Prototype · 17/17 test cases pass · <a href="https://lakshmiprasanna93.github.io/foldline/prototype/">Try it ▶</a></div></li>
+        <li><b><a href="https://github.com/LakshmiPrasanna93/foldline">Foldline</a></b><br>An AI agent that turns newsletter overload into a 15-minute, source-linked briefing. Working rules engine, full PRD and safety boundaries; LLM pilot built, not yet scored.<div class="meta">Prototype · 17/17 test cases pass · <a href="https://lakshmiprasanna93.github.io/foldline/prototype/">Try it ▶</a></div></li>
         <li><b><a href="#signal-desk">Signal Desk</a></b><br>Turns scattered customer requests from intake forms, calls and NPS into grouped, owned and tracked asks, with a quarter view for program management.<div class="meta">Prototype · 23/23 tests pass · <a href="#signal-desk">Try it ▶</a></div></li>
         <li><b><a href="#ai-run-calculator">AI Run Calculator</a></b><br>Estimates what an AI feature costs to run, comparing an API with self-hosted GPUs over 12 months under conservative, normal and worst-case scenarios.<div class="meta">Prototype · 14/14 tests pass · <a href="#ai-run-calculator">Try it ▶</a></div></li>
         <li><b><a href="#ux-teardown">UX Teardown</a></b><br>An agent skill that turns any feature, prototype or spec into an evidence-based, severity-ranked UX teardown, checked for accuracy before it's shared.<div class="meta">Agent skill · 9 design principles · <a href="#ux-teardown">How it works ▶</a></div></li>
-        <li><b><a href="https://github.com/LakshmiPrasanna93/pm-workbench">PM Workbench</a></b><br>Reusable skills that automate everyday PM workflows: brief → PRD → Jira epics → deck.<div class="meta">In progress · public repo</div></li>
-        <li><b><a href="https://github.com/LakshmiPrasanna93/pm-playbook">PM Playbook</a></b><br>The method behind the lab: a PRD template with an AI eval section, an adjusted RICE framework and a launch checklist.<div class="meta">Public repo</div></li>
+        <li><b><a href="https://github.com/LakshmiPrasanna93/pm-workbench">PM Workbench</a></b><br>Reusable agent skills for PM work. Available now: PRD writing and versioned updates to agent instructions.<div class="meta">In progress · 2 of 5 skills shipped</div></li>
       </ul>
-      <p class="sub" style="margin-top:16px">Next in the lab (one a month): a job-search operations agent and an instruction-sync agent for versioned prompts.</p>
     </div>
   </section>
 
@@ -335,7 +356,7 @@
       <div class="stats sd-stats" role="list">
         <div class="stat" role="listitem"><b>300 → 33</b><span>raw requests merged into request groups</span></div>
         <div class="stat" role="listitem"><b>3</b><span>sources: intake form, call recordings, NPS</span></div>
-        <div class="stat" role="listitem"><b>97%</b><span>of groups routed to the right product line</span></div>
+        <div class="stat" role="listitem"><b>97%</b><span>of groups routed to the right product line, on synthetic data (an upper bound)</span></div>
         <div class="stat" role="listitem"><b>100%</b><span>of groups get an owner automatically; PMs fix the exceptions</span></div>
       </div>
 
@@ -364,7 +385,8 @@
         <div><h4>How I tested it</h4><ul>
           <li>Hidden answer key the pipeline never sees</li>
           <li>Grouping tuned on 2 separate dev sets, then run once on the main set</li>
-          <li>The one miss was 80% confident, so confidence alone can't be trusted. That's why PMs can edit.</li></ul></div>
+          <li>2 of 33 groups mixed in another ask (6%), just over my 5% limit</li>
+          <li>The one routing miss was 80% confident, so confidence alone can't be trusted. That's why PMs can edit.</li></ul></div>
         <div><h4>Access model</h4><p>PMs get editor access to the workbook. Everyone else gets commenter or viewer access. Every PM edit flows through formulas to routing, Jira tracking and the quarter view.</p></div>
       </div>
       <div class="btns" style="margin-top:24px">
@@ -470,31 +492,8 @@
 
       <div class="result" style="margin-top:28px"><b>Example finding</b> (synthetic "Create custom role" prototype): enabling <i>Edit reports</i> without <i>View reports</i> saves with no warning. Tesler's Law: the system, not the admin, should own permission dependencies. Severity S3, effort M → <b>Fix now</b>: auto-enable required permissions with an inline note.</div>
 
-      <p class="sub" style="margin-top:16px;font-size:15px">Repo is private; happy to walk through the skill and a sample report on request. Examples use fictional features and data.</p>
-    </div>
-  </section>
-
-  <section id="experience" aria-labelledby="exp-h">
-    <div class="wrap">
-      <h2 id="exp-h">Experience</h2>
-      <p class="sub">7+ years in B2B technology, 5+ in product management. <a href="Lakshmi_Prasanna_Resume.pdf">Full resume (PDF)</a></p>
-      <ul class="exp">
-        <li><time>Jun 2025 – now</time><div><b>Senior Product Manager</b>, fleet safety / video telematics SaaS<p>LLM-powered admin agent to GA, self-serve strategy for 5,300+ companies, 3-tier packaging, audit logs and roles &amp; permissions. Roadmap across 5 engineering teams (~40 engineers and QA); mentored 3 PMs.</p></div></li>
-        <li><time>Apr 2023 – Jun 2025</time><div><b>Junior Product Manager</b>, restaurant tech / online-ordering integrations SaaS<p>Reporting API for 10,000+ restaurant locations with 10+ KPIs in one view; cut onboarding time per location 70%+; admin self-serve user management, integration-health monitoring and outage alerts.</p></div></li>
-        <li><time>Aug 2020 – Mar 2022</time><div><b>Consultant (Product Manager)</b>, IT services &amp; consulting<p>Managed a data and insights marketplace: sector roadmaps (Energy, Sustainability, HR), 50+ use cases onboarded, go-to-market roadmaps co-created with cloud data partners.</p></div></li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="approach" aria-labelledby="approach-h">
-    <div class="wrap">
-      <h2 id="approach-h">How I work</h2>
-      <ol class="principles">
-        <li><h3>Evals before launch dates</h3><p>A model is ready when it passes the gates, not when the sprint ends.</p></li>
-        <li><h3>Ship the boring version first</h3><p>Single-agent, read-only, scoped by role. Then expand.</p></li>
-        <li><h3>Tokens are a product cost</h3><p>Latency and spend are UX. I treat prompt size the way I'd treat page weight.</p></li>
-        <li><h3>Trust is a feature</h3><p>Audit trails and permissions are what make an AI agent safe enough to act.</p></li>
-      </ol>
+      <div class="btns" style="margin-top:24px"><a class="btn primary" href="ux-teardown/sample-report.html">Read a sample report</a></div>
+      <p class="sub" style="margin-top:16px;font-size:15px">The repo is private. The sample is an excerpt for a fictional feature.</p>
     </div>
   </section>
 </main>
@@ -591,7 +590,7 @@
     const n = Object.keys(edits.pl).length + Object.keys(edits.owner).length;
     $('#sd-edits').textContent = n ? `${n} PM edit${n>1?'s':''} applied. Edited rows are highlighted in every stage.` : 'No PM edits yet.';
     $('#sd-reset').hidden = !n;
-    if(step===3){ const f = $('#sd-panel tr.focus'); if(f) f.scrollIntoView({block:'nearest'}); }
+    if(step===3){ const f = $('#sd-panel tr.focus'); if(f){ const p = $('#sd-panel'); p.scrollTop += f.getBoundingClientRect().top - p.getBoundingClientRect().top - p.clientHeight/2; } }
   }
 
   tabs.addEventListener('click', e=>{ const b = e.target.closest('button'); if(!b) return; step = +b.dataset.step; $('#sd-panel').scrollTop = 0; render(); });

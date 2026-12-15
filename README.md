@@ -13,15 +13,15 @@
 |---|---|
 | Time to understand "who / what / proof" | < 30 seconds (hero + stats) |
 | Accessibility | WCAG 2.1 AA (contrast, keyboard navigation, skip link, reduced motion) |
-| Page weight | Single HTML file, no JS, no build step |
+| Page weight | Single main page, no framework, no build step. JavaScript only for the interactive demos |
 
 ## 3. Key decisions & trade-offs
 | Decision | Options | Why |
 |---|---|---|
 | Hosting | GitHub Pages vs Netlify/Notion | Shows up on my GitHub profile, free, versioned |
 | Stack | React/Next vs plain HTML/CSS | No build step, loads instantly, anyone can edit it |
-| Content | Full case studies vs anonymized summaries | Protects employer confidentiality while still showing how I decide |
-| Dark mode | Toggle vs system preference | Zero JS; follows the reader's OS setting |
+| Content | Full case studies vs high-level summaries | Keeps employer detail out while still showing how I decide |
+| Dark mode | Toggle vs system preference | No script needed; follows the reader's OS setting |
 
 ## 4. What's next
 - Separate case-study pages as builds accumulate

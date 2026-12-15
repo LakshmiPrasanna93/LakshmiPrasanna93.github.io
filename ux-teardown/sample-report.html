@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UX Teardown sample report · Lakshmi Prasanna</title>
+<style>
+  :root{
+    --bg:#fbfaf7; --surface:#ffffff; --text:#1c1b19; --muted:#5e5a53; --line:#e6e2da;
+    --accent:#b4532a; --accent-soft:#f6e7df; --radius:14px;
+    --max:960px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141311; --surface:#1d1c19; --text:#f1eee8; --muted:#a9a399; --line:#2f2d29;
+           --accent:#e58a5f; --accent-soft:#3a2419; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:17px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent);text-underline-offset:3px}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:var(--surface);padding:8px 12px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  
+main{padding-top:40px!important;padding-bottom:72px!important} h1{line-height:1.2;margin:8px 0} h2{margin-top:40px} .note{color:var(--muted)}
+.scroll{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:15px} th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+dl{display:grid;grid-template-columns:150px 1fr;gap:10px 16px} dt{font-weight:600} dd{margin:0} @media(max-width:560px){dl{grid-template-columns:1fr;gap:2px} dd{margin-bottom:12px}}
+</style></head><body><main class="wrap">
+<a href="../#ux-teardown">← Back to portfolio</a>
+<h1>UX Teardown: "Create custom role"</h1>
+<p class="note">Illustrative excerpt of the report format. The prototype, its screens and the findings are fictional, not a real product or client review.</p>
+<h2>Executive summary</h2><ul>
+<li><b>UX health: 2.6 / 5.</b> The flow works, but users can grant unsafe access without noticing.</li>
+<li><b>Biggest risk:</b> no preview of resulting access before saving; conflicting permissions save silently.</li>
+<li><b>Biggest opportunity:</b> role templates would cut setup from 38 toggle decisions to about 5.</li>
+<li><b>Roadmap:</b> 3 fix now, 5 next, 4 later.</li></ul>
+<h2>Design principles check</h2><div class="scroll"><table><thead><tr><th>Principle</th><th>Status</th><th>Screen</th><th>Evidence</th></tr></thead><tbody>
+<tr><td>Gestalt: proximity</td><td>Pass</td><td>S2</td><td>Permissions grouped into Users, Vehicles, Reports, Billing</td></tr><tr><td>Hick's Law</td><td>Fail</td><td>S2</td><td>38 toggles shown at once; no templates</td></tr><tr><td>Default effect</td><td>Partial</td><td>S2</td><td>All toggles default off; no "Recommended" preset</td></tr><tr><td>Error prevention</td><td>Fail</td><td>S3</td><td>"Save" commits immediately; no preview of who gains access</td></tr><tr><td>Tesler's Law</td><td>Fail</td><td>S3</td><td>"Edit reports" can be enabled without "View reports"; no conflict check</td></tr><tr><td>Peak-End Rule</td><td>Partial</td><td>S4</td><td>Generic "Saved" toast; no summary of what changed</td></tr></tbody></table></div>
+<h2>Finding: conflicting permissions save without warning</h2><dl>
+<dt>Where</dt><dd>Screen S3, step 4</dd>
+<dt>Observation</dt><dd>Enabling <i>Edit reports</i> while <i>View reports</i> is off saves successfully.</dd>
+<dt>Principle</dt><dd>Tesler's Law: the system, not the admin, should own dependency logic.</dd>
+<dt>Impact</dt><dd>Roles behave unpredictably; likely support tickets and access errors.</dd>
+<dt>Priority</dt><dd>Severity S3 · Often · Effort M · High confidence → <b>Fix now</b></dd>
+<dt>Recommendation</dt><dd>Auto-enable required dependencies with an inline note; block true conflicts with a suggested fix.</dd>
+<dt>Validate by</dt><dd>Usability task "Create a role that can edit reports"; track role-related support tickets.</dd></dl>
+</main></body></html>
