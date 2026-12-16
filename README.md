@@ -13,7 +13,7 @@
 |---|---|
 | Time to understand "who / what / proof" | < 30 seconds (hero + stats) |
 | Accessibility | WCAG 2.1 AA (contrast, keyboard navigation, skip link, reduced motion) |
-| Page weight | Single main page, no framework, no build step. JavaScript only for the interactive demos |
+| Page weight | One main page plus a page per prototype, one shared stylesheet, no framework, no build step. JavaScript only for the interactive demos |
 
 ## 3. Key decisions & trade-offs
 | Decision | Options | Why |
@@ -24,6 +24,5 @@
 | Dark mode | Toggle vs system preference | No script needed; follows the reader's OS setting |
 
 ## 4. What's next
-- Separate case-study pages as builds accumulate
 - Custom domain
 - Lightweight analytics (privacy-friendly)

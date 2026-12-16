@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UX Teardown · Lakshmi Prasanna</title>
+<meta name="description" content="An agent skill for evidence-based, severity-ranked UX reviews, with a sample report.">
+<meta property="og:title" content="UX Teardown · Lakshmi Prasanna">
+<meta property="og:description" content="An agent skill for evidence-based, severity-ranked UX reviews, with a sample report.">
+<meta property="og:image" content="https://lakshmiprasanna93.github.io/headshot.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23b4532a%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22system-ui%22 font-weight=%22700%22%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="../">Lakshmi Prasanna</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="../#work">Work</a></li>
+        <li><a href="../#builds">Prototypes</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="project" id="ux-teardown" aria-labelledby="uxt-h">
+    <div class="wrap">
+      <div class="crumbs"><a href="../#builds">← All prototypes</a><a href="https://github.com/LakshmiPrasanna93">GitHub profile →</a></div>
+      <p class="eyebrow">Agent skill · UX review</p>
+      <h1 id="uxt-h">UX Teardown: from "this feels off" to a prioritised fix list</h1>
+      <p class="sub">UX reviews often stall on opinion. One reviewer checks copy, another checks accessibility, nobody checks the metric the feature should move, and the result is a flat list of 40 issues with no order. UX Teardown is an agent skill that reviews any feature (a live screen, a prototype, a recording or a spec) the way a senior PM and designer would together. Every finding is tied to a screen, a principle and an impact, ranked by severity and effort, and checked for accuracy before the team sees it.</p>
+      <div class="stats" role="list" style="margin-top:32px">
+        <div class="stat" role="listitem"><b>5</b><span>input types: screenshots, live URL, prototype, recording, spec</span></div>
+        <div class="stat" role="listitem"><b>8</b><span>lenses, from usability to AI trust and design-system fit</span></div>
+        <div class="stat" role="listitem"><b>9</b><span>core design principles checked on every review</span></div>
+        <div class="stat" role="listitem"><b>S0–S4</b><span>one severity scale, turned into Fix now / Next / Later</span></div>
+      </div>
+
+      <h3 style="margin-top:48px">How it works</h3>
+      <ol class="principles" style="margin-top:16px">
+        <li><h3>Ask first</h3><p>Who the user is, the job they're doing, the business goal, the stage and the design system. Anything assumed is written down.</p></li>
+        <li><h3>Capture evidence</h3><p>Every screen is numbered and the flow is mapped step by step, including states that are missing.</p></li>
+        <li><h3>Review through lenses</h3><p>Usability, accessibility, the user's job and flow, business and metrics, design principles, plus design system and AI checks when relevant.</p></li>
+        <li><h3>Score and prioritise</h3><p>Severity × effort gives an order to work in. Any open blocker caps the overall score.</p></li>
+        <li><h3>Recommend</h3><p>Specific fixes per screen, each with a way to test it, grouped into quick wins, structural fixes and bigger bets.</p></li>
+        <li><h3>Validate, then deliver</h3><p>A separate review re-checks every quote, count, citation and score against the original inputs, and logs each correction.</p></li>
+      </ol>
+
+      <div class="fcols" style="margin-top:40px">
+        <div><h4>Design principles it checks</h4><ul>
+          <li>Gestalt proximity · Hick's Law · Default effect</li>
+          <li>Recognition over recall · Error prevention</li>
+          <li>User control and freedom · Visibility of system status</li>
+          <li>Tesler's Law · Peak-End Rule</li></ul></div>
+        <div><h4>Key decisions</h4><ul>
+          <li>No evidence, no finding: claims without a screen are labelled as hypotheses</li>
+          <li>One severity scale across every lens, with minimums (no undo on a risky action is at least major)</li>
+          <li>Gaps in the design system are routed to the design-system team, not held against the feature</li></ul></div>
+        <div><h4>Why a separate validation step</h4><p>A reviewer tends to repeat their own mistakes. A fresh check against the source catches misquoted labels, miscounted steps and wrong scores before they cost the team's trust in the whole review.</p></div>
+      </div>
+
+      <div class="result" style="margin-top:28px"><b>Example finding</b> (synthetic "Create custom role" prototype): enabling <i>Edit reports</i> without <i>View reports</i> saves with no warning. Tesler's Law: the system, not the admin, should own permission dependencies. Severity S3, effort M → <b>Fix now</b>: auto-enable required permissions with an inline note.</div>
+
+      <div class="btns" style="margin-top:24px"><a class="btn primary" href="sample-report.html">Read a sample report</a></div>
+      <p class="sub" style="margin-top:16px;font-size:15px">The repo is private. The sample is an excerpt for a fictional feature.</p>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>Open to conversations about AI product management, agent design and B2B SaaS platforms.</p>
+    <div class="contact">
+      <a class="btn primary" href="mailto:lakshmi.dsce@gmail.com">Email me</a>
+      <a class="btn" href="../Lakshmi_Prasanna_Resume.pdf">Resume (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/lakshmi-prasanna-33449879/">LinkedIn</a>
+      <a class="btn" href="https://github.com/LakshmiPrasanna93">GitHub</a>
+    </div>
+    <p style="margin-top:40px">© 2026 Lakshmi Prasanna · Plain HTML/CSS on GitHub Pages. <a href="https://github.com/LakshmiPrasanna93/LakshmiPrasanna93.github.io">How I built this</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
