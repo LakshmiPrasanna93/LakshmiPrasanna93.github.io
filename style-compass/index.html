@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style Compass</title>
+<meta name="description" content="Seven questions, one personal style guide: colours, shapes, a capsule wardrobe and a should-I-buy-it check.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E🧭%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --ink:#2b1330; --quiet:#6b5670; --line:#d9cddc; --a:#54245e; }
+  * { box-sizing:border-box }
+  body { margin:0; background:#fff; color:var(--ink); font:17px/1.5 "Century Gothic","URW Gothic",Futura,"Trebuchet MS",sans-serif }
+  .wrap { max-width:1060px; margin:0 auto; padding:0 24px }
+  h1 { font-size:clamp(38px,7vw,74px); line-height:1; letter-spacing:-.03em; margin:44px 0 10px; font-weight:700 }
+  h2 { font-size:26px; margin:0 0 14px; letter-spacing:-.01em }
+  h3 { font-size:17px; margin:0 0 8px }
+  .intro { max-width:52ch; color:var(--quiet); margin:0 0 28px }
+  button, input { font:inherit; color:inherit }
+  :focus-visible { outline:3px solid #1c4aa0; outline-offset:3px }
+  fieldset { border:0; border-top:1px solid var(--line); margin:0; padding:18px 0; display:grid; grid-template-columns:minmax(220px,1fr) 2fr; gap:10px 28px; align-items:center }
+  legend { float:left; padding:0; font-weight:700 }
+  .opts { display:flex; flex-wrap:wrap; gap:8px }
+  .opts label { position:relative; cursor:pointer }
+  .opts input { position:absolute; opacity:0; inset:0 }
+  .opts span { display:block; padding:9px 16px; border:1.5px solid var(--line); border-radius:99px }
+  .opts label:hover span { border-color:var(--ink) }
+  .opts input:checked + span { background:var(--ink); border-color:var(--ink); color:#fff }
+  .opts input:focus-visible + span { outline:3px solid #1c4aa0; outline-offset:2px }
+  #guide { margin-top:40px }
+  .bands { border-block:1px solid var(--line); display:flex; height:min(46vh,380px) }
+  .band { flex:1; display:flex; align-items:end; padding:12px 8px; font-size:14px; font-weight:700; min-width:0 }
+  .band.base { flex:1.6 }
+  .band span { writing-mode:vertical-rl; transform:rotate(180deg); white-space:nowrap }
+  .motto { font-size:clamp(28px,4.6vw,50px); line-height:1.1; letter-spacing:-.02em; font-weight:700; margin:34px 0 6px; max-width:26ch; text-wrap:balance }
+  .sub { color:var(--quiet); margin:0 0 34px }
+  .cols { display:grid; grid-template-columns:repeat(3,1fr); gap:34px; margin-bottom:48px }
+  .cols ul { margin:0 0 20px; padding-left:20px }
+  .rail { display:flex; flex-wrap:wrap; gap:18px 14px; margin:22px 0 48px; border-top:5px solid var(--ink); padding:0 6px }
+  .piece { width:108px; text-align:center; font-size:13px; line-height:1.3 }
+  .piece svg { display:block; width:88px; margin:-2px auto 4px }
+  .buy { background:#f4eef6; padding:34px 0 44px }
+  .buy form { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; align-items:end }
+  .buy label { display:block; font-size:15px }
+  .buy input:not([type=checkbox]) { display:block; width:100%; height:44px; margin-top:4px; border:1.5px solid #a58dac; border-radius:8px; background:#fff; padding:4px 10px }
+  .buy .tick { grid-column:1/-1; display:flex; gap:10px; align-items:center }
+  .buy .tick input { width:20px; height:20px }
+  .answer { display:grid; grid-template-columns:auto 1fr; gap:10px 34px; align-items:center; margin-top:26px }
+  .answer b { font-size:40px; letter-spacing:-.02em }
+  .answer ul { list-style:none; margin:0; padding:0 }
+  .tools { padding:24px 0 60px; display:flex; gap:10px; flex-wrap:wrap }
+  .tools button { background:#fff; border:1.5px solid var(--ink); border-radius:99px; padding:10px 20px; cursor:pointer; font-weight:700 }
+  @media (max-width:720px) { fieldset { grid-template-columns:1fr } .cols { grid-template-columns:1fr; gap:8px } .buy form { grid-template-columns:1fr 1fr } .answer { grid-template-columns:1fr } .bands { height:300px } .band { padding:10px 3px; font-size:13px } .piece { width:calc(33% - 10px) } }
+  @media print { form#quiz, .buy, .tools, .intro { display:none } .band { print-color-adjust:exact; -webkit-print-color-adjust:exact } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Style Compass</h1>
+  <p class="intro">Seven questions about what you like and how you live. You get a style guide you can use in a shop. It never asks about your size or your body.</p>
+  <form id="quiz"></form>
+</div>
+<section id="guide" aria-live="polite"></section>
+<section class="buy" id="buy">
+  <div class="wrap">
+    <h2>Should I buy this?</h2>
+    <form id="item">
+      <label>Its colour<input type="color" name="colour" value="#1c4aa0"></label>
+      <label>Price<input type="number" name="price" min="0" value="2400"></label>
+      <label>Goes with how many things you own?<input type="number" name="matches" min="0" value="4"></label>
+      <label>Times you’ll really wear it<input type="number" name="wears" min="0" value="40"></label>
+      <label class="tick"><input type="checkbox" name="like" checked> I’d still want it at full price</label>
+    </form>
+    <div class="answer" id="answer" aria-live="polite"></div>
+  </div>
+</section>
+<div class="wrap tools"><button id="print">Print my guide</button><button id="again">Start again</button></div>
+<script src="engine.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const START = { warmth: 'cool', depth: 'deep', line: 'sharp', pattern: 'one', week: 'desk', weather: 'mild', care: 'some' };
+let a = { ...START };
+try { const s = JSON.parse(localStorage.getItem('style-compass')); if (s && Style.complete(s)) a = s; } catch {}
+
+const readable = (hex) => Style.distance(hex, '#ffffff') > 48 ? '#fff' : '#2b1330';
+const SHAPES = {
+  top: 'M30 12 L12 24 L20 42 L28 37 L28 88 L72 88 L72 37 L80 42 L88 24 L70 12 Q50 26 30 12Z',
+  bottom: 'M28 10 L72 10 L78 92 L55 92 L50 36 L45 92 L22 92Z',
+  layer: 'M32 10 L12 22 L14 82 L26 82 L27 92 L48 92 L50 34 L52 92 L73 92 L74 82 L86 82 L88 22 L68 10 L50 32Z',
+  dress: 'M36 10 L30 22 L37 42 L20 92 L80 92 L63 42 L70 22 L64 10 Q50 22 36 10Z',
+};
+function piece(i, n) {
+  const dots = i.name.startsWith('Patterned');
+  const spot = readable(i.colour.hex) === '#fff' ? '#ffffff99' : '#2b133077';
+  return `<div class="piece"><svg viewBox="0 -14 100 110" aria-hidden="true"><defs><pattern id="p${n}" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.4" fill="${spot}"/></pattern></defs><path d="M50 -14 V4 M32 12 L50 2 L68 12" fill="none" stroke="#2b1330" stroke-width="2"/><path d="${SHAPES[i.kind]}" fill="${i.colour.hex}" stroke="#2b1330" stroke-width="1.5"/>${dots ? `<path d="${SHAPES[i.kind]}" fill="url(#p${n})"/>` : ''}</svg>${i.colour.name} ${i.name.toLowerCase()}, ${i.fabric.toLowerCase()}</div>`;
+}
+function render() {
+  const g = Style.guide(a), p = g.palette;
+  const list = (x) => `<ul>${x.map((t) => `<li>${t}</li>`).join('')}</ul>`;
+  $('guide').innerHTML = `
+    <div class="bands">${[...p.base.map((c) => ({ ...c, base: 1 })), ...p.accent].map((c) => `<div class="band ${c.base ? 'base' : ''}" style="background:${c.hex};color:${readable(c.hex)}"><span>${c.name}</span></div>`).join('')}</div>
+    <div class="wrap">
+      <p class="motto">${g.motto}</p>
+      <p class="sub">Your palette is called ${p.name}. Build on the three wide colours and add the narrow ones.</p>
+      <div class="cols">
+        <div><h3>Look for</h3>${list(g.yes)}</div>
+        <div><h3>Skip</h3>${list(g.no)}</div>
+        <div><h3>Fabric, shoes and shine</h3>${list([g.fabrics.join(', '), g.shoes.join('; '), p.metal])}</div>
+      </div>
+      <h2>${g.items.length} pieces, ${g.outfits} outfits</h2>
+      <p class="sub" style="margin:0">${g.pattern}</p>
+      <div class="rail">${g.items.map(piece).join('')}</div>
+    </div>`;
+  judge();
+}
+function judge() {
+  const f = new FormData($('item'));
+  const r = Style.shouldBuy(a, { colour: f.get('colour'), price: f.get('price'), matches: Number(f.get('matches')), wears: f.get('wears'), like: f.has('like') });
+  $('answer').innerHTML = `<b>${r.verdict}</b><ul>${r.checks.map((c) => `<li>${c.ok ? '✓' : '✗'} ${c.text}</li>`).join('')}${r.perWear === null ? '' : `<li>That’s ${r.perWear.toFixed(r.perWear < 10 ? 1 : 0)} per wear</li>`}</ul>`;
+}
+function quiz() {
+  $('quiz').innerHTML = Style.QUESTIONS.map((q) => `<fieldset><legend>${q.text}</legend><div class="opts">${q.options.map(([v, t]) => `<label><input type="radio" name="${q.id}" value="${v}" ${a[q.id] === v ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div></fieldset>`).join('');
+}
+$('quiz').addEventListener('change', (e) => { a[e.target.name] = e.target.value; try { localStorage.setItem('style-compass', JSON.stringify(a)); } catch {} render(); });
+$('item').addEventListener('input', judge);
+$('item').addEventListener('submit', (e) => e.preventDefault());
+$('print').onclick = () => print();
+$('again').onclick = () => { a = { ...START }; try { localStorage.removeItem('style-compass'); } catch {} quiz(); render(); scrollTo(0, 0); };
+quiz(); render();
+</script>
+</body>
+</html>
