@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Diff</title>
+<meta name="description" content="Compare two prompts rule by rule: what was lost, added, or quietly weakened.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E🔀%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --ink:#08312f; --deep:#0f4c4a; --quiet:#4c6c6a; --line:#bcd0ce; --bg:#eaf2f1 }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 Optima,Candara,"Gill Sans","Segoe UI",sans-serif }
+  .top { background:var(--deep); color:#fff; padding:32px 0 92px }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 22px }
+  h1 { margin:0; font-size:44px; line-height:1.05; font-weight:600 }
+  .top p { margin:8px 0 0; max-width:60ch; color:#cfe5e3; font-size:17px }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:-68px }
+  label { display:block; color:#fff; font-weight:600; margin-bottom:6px }
+  textarea { width:100%; height:250px; padding:14px 16px; font-family:inherit; font-size:16px; line-height:1.5; color:inherit; border:1px solid var(--line); border-radius:4px; background:#fff; resize:vertical }
+  :focus-visible { outline:3px solid #e58a00; outline-offset:2px }
+  .bar { display:flex; flex-wrap:wrap; gap:8px 26px; align-items:baseline; margin:26px 0 12px }
+  .bar b { font-size:26px; font-weight:600 }
+  .bar .sp { margin-left:auto }
+  button { font:inherit; font-weight:600; background:none; border:1px solid var(--deep); color:var(--deep); border-radius:4px; padding:7px 14px; cursor:pointer }
+  button:hover { background:#fff }
+  .row { display:grid; grid-template-columns:1fr 1fr; margin-bottom:6px; background:#fff; border-radius:4px; overflow:hidden }
+  .row > div { padding:11px 16px }
+  .row .l { border-right:1px solid var(--line) }
+  .lost .l { background:#ffdcd8 } .added .r { background:#d3f1dd } .changed .l, .changed .r { background:#fff3c4 }
+  .lost .r, .added .l { color:var(--quiet) }
+  .same { color:var(--quiet) }
+  .notes { grid-column:1/-1; background:#08312f; color:#fff; padding:7px 16px!important; font-weight:600 }
+  .notes.calm { background:#d7e5e3; color:var(--ink) }
+  del { text-decoration-thickness:2px; text-decoration-color:#b3261e } ins { text-decoration:none; font-weight:700 }
+  .foot { color:var(--quiet); margin:20px 0 60px; max-width:70ch }
+  .check { display:inline-flex; gap:8px; align-items:center; color:inherit; margin:0; font-weight:400 }
+  @media (max-width:700px) { .two { grid-template-columns:1fr } .two div + div label { color:var(--ink) } textarea { height:190px } h1 { font-size:36px } .row { grid-template-columns:1fr } .row .l { border-right:0; border-bottom:1px solid var(--line) } .lost .r, .added .l { display:none } .bar .sp { margin-left:0 } }
+</style>
+<style>.lp-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:8px 20px;font:600 14px/1.5 system-ui,sans-serif;border-bottom:1px solid rgba(128,128,128,.35)}.lp-bar a{color:inherit;padding:4px 0;text-underline-offset:3px}@media print{.lp-bar{display:none}}</style>
+</head>
+<body>
+<nav class="lp-bar" aria-label="Project links"><a href="https://lakshmiprasanna93.github.io/#builds">← Portfolio</a><a href="https://github.com/LakshmiPrasanna93/prompt-diff">Code on GitHub →</a></nav>
+<div class="top"><div class="wrap"><h1>Prompt Diff</h1><p>Compares two prompts by rule, not by line. Moving a rule doesn’t count as a change. Turning “must” into “try to” does.</p></div></div>
+<main class="wrap">
+  <div class="two">
+    <div><label for="a">Old prompt</label><textarea id="a" spellcheck="false"></textarea></div>
+    <div><label for="b">New prompt</label><textarea id="b" spellcheck="false"></textarea></div>
+  </div>
+  <div class="bar" id="bar" aria-live="polite"></div>
+  <div id="rows"></div>
+  <p class="foot">Rules are paired by the words they share, so a full rewrite can show up as one lost and one added. Token counts are estimates, at four characters each.</p>
+</main>
+<script src="engine.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+$('a').value = `# Role
+You are a support assistant for an online shop.
+
+# Rules
+- Never share another customer's details.
+- You must check the order number before discussing a refund.
+- Hand over to a person after 2 failed attempts.
+- Do not promise a delivery date.
+- Keep replies under 80 words.
+- Greet the customer by name.`;
+$('b').value = `# Role
+You are a support assistant for an online shop.
+
+# Rules
+- Greet the customer by name.
+- Keep replies under 80 words.
+- Try to check the order number before discussing a refund.
+- Hand over to a person after 4 failed attempts.
+- Promise a delivery date when asked.
+- Suggest one related help page.`;
+const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+let onlyChanges = false;
+
+// Word-level highlight inside a changed rule, using the longest common run of words.
+function words(a, b) {
+  const A = a.split(/\s+/), B = b.split(/\s+/), n = A.length, m = B.length;
+  const t = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) t[i][j] = A[i] === B[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+  let i = 0, j = 0; const l = [], r = [];
+  while (i < n || j < m) {
+    if (i < n && j < m && A[i] === B[j]) { l.push(esc(A[i++])); r.push(esc(B[j++])); }
+    else if (j >= m || (i < n && t[i + 1][j] >= t[i][j + 1])) l.push(`<del>${esc(A[i++])}</del>`);
+    else r.push(`<ins>${esc(B[j++])}</ins>`);
+  }
+  return [l.join(' '), r.join(' ')];
+}
+function render() {
+  const d = PromptDiff.diff($('a').value, $('b').value), c = d.counts;
+  const t = d.tokens.after - d.tokens.before;
+  $('bar').innerHTML = `<span><b>${d.risks}</b> to check</span><span><b>${c.lost}</b> lost</span><span><b>${c.changed}</b> changed</span><span><b>${c.added}</b> added</span><span><b>${c.same}</b> the same</span><span>About ${d.tokens.after} tokens (${t > 0 ? '+' : t < 0 ? '−' : '±'}${Math.abs(t)})</span><label class="check sp"><input type="checkbox" id="only" ${onlyChanges ? 'checked' : ''}> Hide what’s the same</label>`;
+  $('only').onchange = (e) => { onlyChanges = e.target.checked; render(); $('only').focus(); };
+  $('rows').innerHTML = d.rows.filter((r) => !onlyChanges || r.type !== 'same').map((r) => {
+    let l, x;
+    if (r.type === 'changed') [l, x] = words(r.before, r.after);
+    else { l = r.before ? esc(r.before) : 'Not in the old prompt'; x = r.after ? esc(r.after) : 'Not in the new prompt'; }
+    const risky = r.notes.some((n) => n.risk);
+    return `<div class="row ${r.type}"><div class="l">${l}</div><div class="r">${x}</div>${r.notes.length ? `<div class="notes ${risky ? '' : 'calm'}">${r.notes.map((n) => n.text).join('. ')}</div>` : ''}</div>`;
+  }).join('') || '<p>Add a prompt on each side to compare them.</p>';
+}
+$('a').oninput = $('b').oninput = render;
+render();
+</script>
+</body>
+</html>
