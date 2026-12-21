@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handoff Point</title>
+<meta name="description" content="How sure should an AI agent be before it answers? Find the cheapest point to hand over to a person.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E🤝%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --ink:#12343b; --quiet:#50707a; --line:#d5e0e3; --ai:#1f6fb2; --hum:#b8560f; --bg:#f3f7f8 }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 "Helvetica Neue",Helvetica,"Liberation Sans",Arial,sans-serif }
+  main { max-width:1100px; margin:0 auto; padding:34px 22px 60px }
+  h1 { font-size:42px; line-height:1.05; letter-spacing:-.03em; margin:0 0 8px }
+  h2 { font-size:20px; margin:0 0 4px; letter-spacing:-.01em }
+  .intro { max-width:62ch; color:var(--quiet); margin:0 0 26px }
+  .grid { display:grid; grid-template-columns:270px minmax(0,1fr); gap:34px; align-items:start }
+  label { display:block; font-weight:600; margin-bottom:18px } label small { display:block; font-weight:400; color:var(--quiet) }
+  label output { float:right; font-variant-numeric:tabular-nums }
+  input[type=range] { width:100%; accent-color:var(--ink); height:28px; margin:2px 0 0 }
+  :focus-visible { outline:3px solid #e0a100; outline-offset:3px }
+  .split { display:flex; gap:2px; height:74px; margin:0 0 8px }
+  .split div { padding:10px 14px; color:#fff; overflow:hidden; white-space:nowrap; transition:flex-basis .2s; min-width:0 }
+  .split b { display:block; font-size:24px; line-height:1.1 }
+  .split .ai { background:var(--ai) } .split .hum { background:var(--hum); flex:1 }
+  .say { font-size:18px; margin:0 0 22px; max-width:64ch }
+  figure { margin:0 0 26px; background:#fff; padding:20px; border-radius:6px; position:relative }
+  figcaption { color:var(--quiet); margin-bottom:8px; font-size:15px }
+  svg { display:block; width:100%; height:auto; touch-action:pan-y; cursor:crosshair }
+  svg text { font-size:13px; fill:var(--quiet) } svg .strong { fill:var(--ink); font-weight:600 }
+  #tip { position:absolute; pointer-events:none; background:var(--ink); color:#fff; padding:6px 10px; border-radius:4px; font-size:14px; display:none; white-space:nowrap }
+  button { font:inherit; font-weight:600; border:1px solid var(--ink); background:#fff; color:var(--ink); border-radius:4px; padding:9px 14px; cursor:pointer }
+  table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums } th,td { text-align:right; padding:6px 8px; border-bottom:1px solid var(--line) } th:first-child,td:first-child { text-align:left }
+  details summary { cursor:pointer; font-weight:600 }
+  @media (max-width:800px) { .grid { grid-template-columns:1fr } h1 { font-size:34px } figure { padding:14px 10px } .split b { font-size:19px } .split div { padding:10px } .split b { margin-bottom:2px } .split div { font-size:14px; white-space:normal; line-height:1.2 } }
+  @media (prefers-reduced-motion:reduce) { .split div { transition:none } }
+</style>
+<style>.lp-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:8px 20px;font:600 14px/1.5 system-ui,sans-serif;border-bottom:1px solid rgba(128,128,128,.35)}.lp-bar a{color:inherit;padding:4px 0;text-underline-offset:3px}@media print{.lp-bar{display:none}}</style>
+</head>
+<body>
+<nav class="lp-bar" aria-label="Project links"><a href="https://lakshmiprasanna93.github.io/#builds">← Portfolio</a><a href="https://github.com/LakshmiPrasanna93/handoff-point">Code on GitHub →</a></nav>
+<main>
+  <h1>Handoff Point</h1>
+  <p class="intro">An AI agent says how sure it is. Below some level it should pass the conversation to a person. Too low and wrong answers get out; too high and people do all the work. This finds the cheapest level.</p>
+  <div class="grid">
+    <form id="f">
+      <label>A wrong answer costs <output id="o-wrong"></output><input type="range" name="wrong" min="20" max="2000" step="10" value="400"><small>Refunds, repeat contacts, lost trust</small></label>
+      <label>A person’s reply costs <output id="o-human"></output><input type="range" name="human" min="10" max="400" step="5" value="80"></label>
+      <label>An AI answer costs <output id="o-ai"></output><input type="range" name="ai" min="0" max="50" step="1" value="5"><small>Paid on every conversation</small></label>
+      <label>Is its confidence honest? <output id="o-honesty"></output><input type="range" name="honesty" min="0" max="100" step="5" value="90"><small>At 100%, “80% sure” is right 80% of the time. At 0%, it means nothing.</small></label>
+      <button type="button" id="go">Use the cheapest point</button>
+    </form>
+    <div>
+      <label>Hand over when the agent is less than <output id="o-t"></output><input type="range" id="t" min="0" max="101" value="70"></label>
+      <div class="split" id="split"></div>
+      <p class="say" id="say" aria-live="polite"></p>
+      <figure><h2>Cost per conversation</h2><figcaption>4,000 simulated conversations, at every possible handoff point</figcaption><svg id="chart" viewBox="0 0 720 300" role="img" aria-label="Line chart of cost per conversation by handoff point"></svg><div id="tip"></div></figure>
+      <details><summary>See it as a table</summary><table id="table"></table></details>
+    </div>
+  </div>
+</main>
+<script src="engine.js"></script>
+<script>
+const $ = (id) => document.getElementById(id), f = $('f');
+const money = (n) => '₹' + (n < 10 ? n.toFixed(1) : Math.round(n).toLocaleString('en-IN')), pct = (x) => Math.round(x * 100) + '%';
+const name = (p) => p.threshold > 1 ? 'always hand over' : p.threshold === 0 ? 'never hand over' : pct(p.threshold) + ' sure';
+let r, costs, scale;
+const small = matchMedia('(max-width:800px)');
+let W, L, R, T = 16, B = 262;
+function size() { W = small.matches ? 400 : 720; L = small.matches ? 46 : 52; R = W - 12; $('chart').setAttribute('viewBox', `0 0 ${W} 300`); }
+function solve() {
+  const v = (n) => Number(f.elements[n].value);
+  costs = { wrong: v('wrong'), human: v('human'), ai: v('ai') };
+  for (const k of ['wrong', 'human', 'ai']) $('o-' + k).textContent = money(costs[k]).replace('.0', '');
+  $('o-honesty').textContent = v('honesty') + '%';
+  r = Handoff.solve(costs, v('honesty') / 100, 11);
+}
+function nice(max) { const p = 10 ** Math.floor(Math.log10(max)); return [1, 2, 2.5, 5, 10].map((m) => (m * p) / 4).find((s) => s * 4 >= max); }
+function draw() {
+  const t = Number($('t').value), p = r.points[t], best = r.best;
+  $('o-t').textContent = p.threshold > 1 ? 'never enough' : pct(p.threshold) + ' sure';
+  $('split').innerHTML = `<div class="ai" style="flex:0 0 ${p.share * 100}%">${p.share > 0.22 ? `<b>${pct(p.share)}</b>answered by AI` : ''}</div><div class="hum">${p.share < 0.78 ? `<b>${pct(1 - p.share)}</b>go to a person` : ''}</div>`;
+  const gap = p.each - best.each, none = r.allHuman.each;
+  let say = `Each conversation costs ${money(p.each)}, and ${p.answered ? `${pct(p.wrongRate)} of the AI’s answers are wrong` : 'the AI answers nothing'}. `;
+  say += gap < 0.5 ? 'That’s about as cheap as it gets. ' : `The cheapest point is ${name(best)}, at ${money(best.each)}. `;
+  say += best.each >= none ? `But people alone would cost ${money(none)}, so at these costs the agent doesn’t pay for itself.` : `People alone would cost ${money(none)}.`;
+  $('say').textContent = say;
+
+  const max = Math.max(...r.points.map((q) => q.each), none) * 1.08, step = nice(max);
+  const x = (q) => L + (Math.min(q, 1)) * (R - L), y = (c) => B - (c / max) * (B - T);
+  scale = { x, y };
+  let s = '';
+  for (let g = 0; g <= max; g += step) s += `<line x1="${L}" x2="${R}" y1="${y(g)}" y2="${y(g)}" stroke="#d5e0e3"/><text x="${L - 8}" y="${y(g) + 4}" text-anchor="end">${money(g).replace('.0', '')}</text>`;
+  for (let q = 0; q <= 100; q += 25) s += `<text x="${x(q / 100)}" y="${B + 20}" text-anchor="${q === 0 ? 'start' : q === 100 ? 'end' : 'middle'}">${q}%</text>`;
+  s += `<text x="${(L + R) / 2}" y="${B + 37}" text-anchor="middle">Hand over when less sure than this</text>`;
+  s += `<line x1="${L}" x2="${R}" y1="${y(none)}" y2="${y(none)}" stroke="#b8560f" stroke-width="2" stroke-dasharray="5 5"/><text class="strong" x="${L + 6}" y="${y(none) + (y(none) < 40 ? 18 : -7)}">People only</text>`;
+  s += `<polyline fill="none" stroke="#1f6fb2" stroke-width="2.5" stroke-linejoin="round" points="${r.points.slice(0, 101).map((q) => x(q.threshold).toFixed(1) + ',' + y(q.each).toFixed(1)).join(' ')}"/>`;
+  s += `<line x1="${x(p.threshold)}" x2="${x(p.threshold)}" y1="${T}" y2="${B}" stroke="#12343b"/><circle cx="${x(p.threshold)}" cy="${y(p.each)}" r="6" fill="#12343b" stroke="#fff" stroke-width="2"/>`;
+  s += `<circle cx="${x(best.threshold)}" cy="${y(best.each)}" r="6" fill="#fff" stroke="#1f6fb2" stroke-width="3"/><text class="strong" x="${x(best.threshold) + (best.threshold > 0.5 ? -8 : 8)}" y="${y(best.each) + 24}" text-anchor="${best.threshold > 0.5 ? 'end' : 'start'}">Cheapest: ${name(best)}</text>`;
+  $('chart').innerHTML = s;
+  $('table').innerHTML = `<tr><th>Hand over below</th><th>AI answers</th><th>Wrong answers</th><th>Cost each</th></tr>` + [0, 20, 40, 50, 60, 70, 80, 90, 101].map((i) => r.points[i]).map((q) => `<tr><td>${name(q)}</td><td>${pct(q.share)}</td><td>${q.answered ? pct(q.wrongRate) : 'none'}</td><td>${money(q.each)}</td></tr>`).join('');
+}
+f.oninput = () => { solve(); draw(); };
+f.onsubmit = (e) => e.preventDefault();
+$('t').oninput = draw;
+$('go').onclick = () => { $('t').value = Math.min(101, Math.round(r.best.threshold * 100)); draw(); };
+const at = (e) => { const b = $('chart').getBoundingClientRect(); return Math.max(0, Math.min(100, Math.round((((e.clientX - b.left) / b.width) * W - L) / (R - L) * 100))); };
+$('chart').onpointermove = (e) => {
+  const q = r.points[at(e)], fig = $('chart').parentElement.getBoundingClientRect(), tip = $('tip');
+  tip.textContent = `${name(q)}: ${money(q.each)} each, ${pct(q.share)} by AI`; tip.style.display = 'block';
+  tip.style.left = Math.max(4, Math.min(e.clientX - fig.left + 12, fig.width - tip.offsetWidth - 8)) + 'px'; tip.style.top = e.clientY - fig.top - 38 + 'px';
+};
+$('chart').onpointerleave = () => { $('tip').style.display = 'none'; };
+$('chart').onclick = (e) => { $('t').value = at(e); draw(); };
+small.onchange = () => { size(); draw(); };
+size(); solve(); draw();
+</script>
+</body>
+</html>
