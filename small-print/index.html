@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Print</title>
+<meta name="description" content="Paste a rental or service contract and see the clauses that cost people money.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E🔎%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --ink:#141a3a; --quiet:#5a6080; --line:#cfd3e4; --hi:#ffe45c }
+  * { box-sizing:border-box }
+  body { margin:0; background:#fff; color:var(--ink); font:17px/1.5 "Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L",serif }
+  main { max-width:1120px; margin:0 auto; padding:36px 24px 60px }
+  h1 { margin:0; line-height:1; font-size:15px; font-weight:400 } h1 b { font-size:clamp(54px,9vw,104px); letter-spacing:-.04em; margin-left:.08em }
+  .intro { max-width:60ch; margin:10px 0 22px }
+  h2 { font-size:24px; margin:0 0 10px }
+  button, textarea, input { font:inherit; color:inherit }
+  button { background:#fff; border:1.5px solid var(--ink); border-radius:3px; padding:8px 16px; cursor:pointer; font-weight:700 } button.go { background:var(--ink); color:#fff }
+  :focus-visible { outline:3px solid #2b62ff; outline-offset:2px }
+  textarea { width:100%; height:300px; border:1.5px solid var(--line); border-radius:3px; padding:16px; resize:vertical }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0 30px }
+  .two { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr); gap:46px; align-items:start }
+  .doc { font-size:11px; line-height:1.55; color:var(--quiet) } .doc .ln { display:block; min-height:.7em }
+  .doc button { all:unset; cursor:pointer; display:inline; color:var(--ink); line-height:1.35; box-decoration-break:clone; -webkit-box-decoration-break:clone }
+  .doc .l3 { font-size:25px; background:var(--hi); padding:0 4px } .doc .l2 { font-size:18px; border-bottom:3px solid var(--hi) } .doc .l1 { font-size:15px; border-bottom:1px solid var(--ink) }
+  .doc button:focus-visible, .doc .on { outline:3px solid #2b62ff }
+  aside { position:sticky; top:20px }
+  .card { border-top:4px solid var(--ink); padding:14px 0 18px } .card h3 { margin:0 0 4px; font-size:20px } .card p { margin:0 0 8px } .card q { font-style:italic }
+  ul { padding-left:20px; margin:0 0 18px } li { margin-bottom:6px }
+  .date { display:flex; flex-wrap:wrap; gap:10px; align-items:center } .date input { border:1.5px solid var(--line); border-radius:3px; padding:6px 10px }
+  .warn { color:var(--quiet); max-width:70ch; margin-top:34px; font-size:15px }
+  @media (max-width:820px) { .two { grid-template-columns:1fr; gap:26px } aside { position:static } .doc { font-size:12px } .doc .l3 { font-size:21px } }
+</style>
+<style>.lp-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:8px 20px;font:600 14px/1.5 system-ui,sans-serif;border-bottom:1px solid rgba(128,128,128,.35)}.lp-bar a{color:inherit;padding:4px 0;text-underline-offset:3px}@media print{.lp-bar{display:none}}</style>
+</head>
+<body>
+<nav class="lp-bar" aria-label="Project links"><a href="https://lakshmiprasanna93.github.io/#builds">← Portfolio</a><a href="https://github.com/LakshmiPrasanna93/small-print">Code on GitHub →</a></nav>
+<main>
+  <h1>small <b>Print</b></h1>
+  <p class="intro">Paste a rental agreement, gym contract or terms of service. The parts that tend to cost people money grow. The rest stays small. Nothing you paste leaves this page.</p>
+  <div id="edit">
+    <textarea id="text" aria-label="Your contract" placeholder="Paste the contract here" spellcheck="false"></textarea>
+    <div class="bar"><button class="go" id="read">Read it</button><button id="sample">Load the example</button></div>
+  </div>
+  <div id="view" hidden>
+    <div class="bar"><button id="back">Paste another</button><button id="copy">Copy questions to ask</button></div>
+    <div class="two"><div class="doc" id="doc"></div><aside id="side" aria-live="polite"></aside></div>
+  </div>
+  <p class="warn">It looks for common wording. It can miss clauses and it isn’t legal advice. For anything big, ask someone qualified to read the whole thing.</p>
+</main>
+<script src="engine.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const SAMPLE = `RENTAL AGREEMENT (made-up example)
+1. The premises consist of two bedrooms, one kitchen and a balcony, let for residential use only.
+2. The tenant shall pay a monthly rent of Rs. 24,000 on or before the fifth of each month.
+3. The tenant shall pay a refundable security deposit of Rs. 1,00,000, from which the owner may deduct the cost of painting and cleaning.
+4. Any delay in payment of rent shall attract interest at 18% per annum.
+5. There shall be a lock-in period of six months, during which the tenant may not vacate.
+6. This agreement is for eleven months and shall automatically renew for a further eleven months unless ended by either party.
+7. The rent shall increase by 8% on each renewal.
+8. After the lock-in period, either party may end this agreement by giving two months' written notice.
+9. The tenant shall keep the garden tidy and shall not keep more than one pet.
+10. All repairs up to Rs. 3,000 shall be borne by the tenant.
+11. The owner may inspect the premises without prior notice.
+12. The owner shall not be liable for loss or damage to the tenant's belongings.`;
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const nice = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+let r, end = '';
+function summary() {
+  const top = r.found.filter((f) => f.level === 3).length, rest = r.found.length - top;
+  const n = r.notice, plural = n && n.n !== 1 ? 's' : '';
+  $('side').innerHTML = `<h2>${r.found.length ? `Read ${top || rest} part${(top || rest) === 1 ? '' : 's'} ${top ? 'first' : 'closely'}` : 'Nothing stood out'}</h2>
+    <p>${r.found.length ? `${top && rest ? `Another ${rest} ${rest === 1 ? 'is' : 'are'} worth a question. ` : ''}Pick any enlarged line to see what it means.` : 'That doesn’t mean it’s safe. It may use wording this tool doesn’t know.'}</p>
+    ${n ? `<div class="card"><h3>When must you give notice?</h3><p>It asks for ${n.n} ${n.unit}${plural}. When does the contract end?</p><div class="date"><input type="date" id="end" aria-label="Contract end date" value="${end}"><strong id="last"></strong></div></div>` : ''}
+    ${r.silent.length ? `<div class="card"><h3>What it doesn’t say</h3><ul>${r.silent.map((s) => `<li>${s.text}</li>`).join('')}</ul></div>` : ''}`;
+  if (n) {
+    const show = () => { const d = end && Print.lastDay(end, n); $('last').textContent = d ? `Tell them by ${nice(d)}` : ''; };
+    $('end').oninput = (e) => { end = e.target.value; show(); }; show();
+  }
+}
+function explain(i) {
+  const f = r.found[i];
+  summary();
+  $('side').insertAdjacentHTML('afterbegin', f.clauses.map((c) => `<div class="card"><h3>${c.name}</h3><p>${c.plain}</p><p>Ask: <q>${c.ask}</q></p></div>`).join('') + ([...f.facts.money, ...f.facts.percent, ...f.facts.time.map((t) => t.text)].length ? `<p>Numbers in this line: ${esc([...f.facts.money, ...f.facts.percent, ...f.facts.time.map((t) => t.text)].join(', '))}</p>` : ''));
+  document.querySelectorAll('.doc .on').forEach((b) => b.classList.remove('on'));
+  document.querySelector(`.doc [data-i="${i}"]`).classList.add('on');
+  if (innerWidth <= 820) $('side').scrollIntoView({ block: 'start' });
+}
+function read() {
+  const text = $('text').value;
+  if (!text.trim()) { $('text').focus(); return; }
+  r = Print.read(text);
+  let html = '', at = 0;
+  r.found.forEach((f, i) => { html += esc(text.slice(at, f.start)) + `<button data-i="${i}" class="l${f.level}">${esc(text.slice(f.start, f.end))}</button>`; at = f.end; });
+  html += esc(text.slice(at));
+  $('doc').innerHTML = html.split('\n').map((l) => `<span class="ln">${l}</span>`).join('');
+  $('edit').hidden = true; $('view').hidden = false;
+  summary();
+}
+$('read').onclick = read;
+$('sample').onclick = () => { $('text').value = SAMPLE; read(); };
+$('back').onclick = () => { $('view').hidden = true; $('edit').hidden = false; $('text').value = ''; $('text').focus(); };
+$('doc').onclick = (e) => { const b = e.target.closest('button'); if (b) explain(b.dataset.i); };
+$('copy').onclick = async () => {
+  const q = Print.questions(r).map((x) => `${x.name}: ${x.ask}`).join('\n') || 'No questions found.';
+  try { await navigator.clipboard.writeText(q); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = 'Couldn’t copy'; }
+  setTimeout(() => { $('copy').textContent = 'Copy questions to ask'; }, 1500);
+};
+$('text').value = SAMPLE; read();
+</script>
+</body>
+</html>

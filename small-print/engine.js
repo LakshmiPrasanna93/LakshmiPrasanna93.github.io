@@ -1,0 +1,101 @@
+// Small Print engine: finds the clauses in a contract that tend to cost people money or options.
+// It matches wording. It does not understand law, and it can miss things.
+(function () {
+  // level: 3 read this first, 2 worth asking about, 1 good to know.
+  const CLAUSES = [
+    { id: 'renewal', name: 'Renews by itself', level: 3, re: /\b(automatic(?:ally)?|auto)[ -]?(?:be )?(?:renew|extend)\w*|\bdeemed (?:to be )?(?:renewed|extended)|\brenew\w* (?:automatically|for (?:a )?(?:further|successive|another))/i, plain: 'If you do nothing, you’re signed up again.', ask: 'Can it end on the last day unless we both agree to renew?' },
+    { id: 'lockin', name: 'Lock-in period', level: 3, re: /\block[ -]?in\b|\bminimum (?:term|period|commitment|contract)\b/i, plain: 'Leaving before this ends usually costs you.', ask: 'What exactly do I pay if I leave early? Does it work both ways?' },
+    { id: 'early', name: 'Charge for leaving early', level: 3, re: /\b(?:early (?:termination|exit|cancellation)|cancellation|foreclosure|pre-?closure) (?:fee|charge|penalt)\w*/i, plain: 'There’s a price for ending it before time.', ask: 'Does the charge fall the longer I stay?' },
+    { id: 'increase', name: 'The price can go up', level: 3, re: /\b(?:increase|escalat|revis|hik)\w*[^.]{0,60}\b(?:rent|fee|fees|price|prices|charges?|rates?|tariff|%|per ?cent)|\b(?:rent|fee|fees|price|prices|charges?|rates?)\b[^.]{0,60}\b(?:increase|escalat|revis)\w*/i, plain: 'What you pay today isn’t what you’ll pay later.', ask: 'Can we write in a cap and a date?' },
+    { id: 'deposit', name: 'Deposit', level: 2, re: /\b(?:security |refundable |advance )?deposit\b/i, plain: 'Money they hold, and may take from.', ask: 'What can be deducted, and by what date do I get the rest?' },
+    { id: 'late', name: 'Late payment', level: 2, re: /\blate (?:payment|fee|charge)\w*|\b(?:delay\w*|overdue|default)\b[^.]{0,80}\b(?:interest|penalt\w*|charge|fee)\b/i, plain: 'Paying late costs extra.', ask: 'Is there a grace period?' },
+    { id: 'notice', name: 'Notice period', level: 2, re: /\bnotice\b[^.]{0,60}\b(?:days?|weeks?|months?)\b|\b(?:days?|weeks?|months?)[’']?s? (?:prior |advance |written )*notice\b/i, plain: 'How far ahead you must say you’re leaving.', ask: 'Is an email enough, and is the notice the same for both sides?' },
+    { id: 'theyend', name: 'They can end it or change it', level: 3, re: /\b(?:sole|absolute) discretion\b|\b(?:without (?:any )?(?:prior )?notice)\b|\bat any time\b[^.]{0,50}\b(?:terminate|modify|change|suspend|amend)\b|\b(?:terminate|modify|change|suspend|amend)\b[^.]{0,50}\bat any time\b/i, plain: 'They can act without asking you.', ask: 'Can this need written notice, or apply to both of us?' },
+    { id: 'nonrefund', name: 'Money you won’t get back', level: 2, re: /\bnon[ -]?refundable\b|\bno refunds?\b|\bforfeit\w*/i, plain: 'Once paid, it’s gone.', ask: 'What if they’re the ones who cancel?' },
+    { id: 'liability', name: 'They’re not responsible', level: 2, re: /\bnot (?:be )?(?:liable|responsible)\b|\blimitation of liability\b|\bindemnif\w*|\bhold harmless\b/i, plain: 'If something goes wrong, it may be your problem.', ask: 'Does this still hold if it’s their fault?' },
+    { id: 'repairs', name: 'Repairs and upkeep', level: 2, re: /\b(?:repairs?|maintenance|painting)\b[^.]{0,80}\b(?:tenant|lessee|customer|borne by|at (?:his|her|their|your) (?:own )?(?:cost|expense))\b|\b(?:tenant|lessee|customer)\b[^.]{0,80}\b(?:repairs?|maintenance|painting)\b/i, plain: 'Some upkeep is on you.', ask: 'Who pays for big things, like plumbing or wear and tear?' },
+    { id: 'data', name: 'Your data may be shared', level: 2, re: /\b(?:share|disclose|sell|transfer)\w*\b[^.]{0,60}\b(?:data|information|details)\b[^.]{0,80}\b(?:third part|partner|affiliate)\w*/i, plain: 'Other companies may get your details.', ask: 'Can I opt out and still use the service?' },
+    { id: 'disputes', name: 'How disputes are settled', level: 1, re: /\barbitrat\w*|\bexclusive jurisdiction\b/i, plain: 'This decides where, and how, an argument gets settled.', ask: 'Which city, and who pays for it?' },
+  ];
+
+  // Abbreviations such as "Rs. 5,000" and "No. 4" must not end a sentence.
+  function sentences(text) {
+    const out = [];
+    const re = /[^\n]+/g;
+    for (const line of text.matchAll(re)) {
+      let from = 0;
+      const s = line[0];
+      for (const m of s.matchAll(/[.;](?=\s+["“(]?[A-Z0-9])/g)) {
+        if (/\b(?:Rs|No|Mr|Mrs|Ms|Dr|St|vs|i\.e|e\.g|\d+)$/i.test(s.slice(from, m.index))) continue;
+        out.push({ start: line.index + from, end: line.index + m.index + 1 });
+        from = m.index + 1;
+      }
+      out.push({ start: line.index + from, end: line.index + s.length });
+    }
+    return out.map((x) => {
+      while (x.start < x.end && /\s/.test(text[x.start])) x.start++;
+      return { ...x, text: text.slice(x.start, x.end) };
+    }).filter((x) => /\w/.test(x.text));
+  }
+
+  const WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, ten: 10, eleven: 11, twelve: 12, fifteen: 15, thirty: 30, sixty: 60, ninety: 90 };
+  function facts(s) {
+    const money = [...s.matchAll(/(?:₹|\bRs\.?|\bINR|[$£€])\s?\d[\d,]*(?:\.\d+)?/gi)].map((m) => m[0]);
+    const percent = [...s.matchAll(/\d+(?:\.\d+)?\s?(?:%|per ?cent)/gi)].map((m) => m[0]);
+    const time = [...s.matchAll(new RegExp('\\b(\\d+|' + Object.keys(WORDS).join('|') + ')\\s?(?:\\(\\w+\\)\\s?)?[- ]?(?:calendar |working |business )?(day|week|month|year)s?\\b', 'gi'))]
+      .map((m) => ({ text: m[0], n: WORDS[m[1].toLowerCase()] || Number(m[1]), unit: m[2].toLowerCase() }));
+    return { money, percent, time };
+  }
+
+  function read(text) {
+    const found = [];
+    for (const s of sentences(text)) {
+      const clauses = CLAUSES.filter((c) => c.re.test(s.text.replace(/\b(Rs|No)\./g, '$1')));
+      if (clauses.length) found.push({ ...s, clauses, level: Math.max(...clauses.map((c) => c.level)), facts: facts(s.text) });
+    }
+    const seen = new Set(found.flatMap((f) => f.clauses.map((c) => c.id)));
+    const words = (text.match(/\S+/g) || []).length;
+    const silent = words < 30 ? [] : [
+      ['notice', 'It doesn’t say how to leave, or how much notice to give.'],
+      ['deposit', 'It doesn’t mention a deposit. If you’re paying one, get it in writing.'],
+      ['disputes', 'It doesn’t say how a disagreement would be settled.'],
+    ].filter(([id]) => !seen.has(id)).map(([id, text]) => ({ id, text }));
+    return { found, seen: [...seen], silent, words, notice: noticePeriod(found) };
+  }
+
+  // The longest notice mentioned, since being early is cheaper than being late.
+  function noticePeriod(found) {
+    const days = { day: 1, week: 7, month: 30, year: 365 };
+    const all = found.filter((f) => f.clauses.some((c) => c.id === 'notice')).flatMap((f) => {
+      // Only count a time that sits close to the word "notice".
+      return f.facts.time.filter((t) => {
+        const a = f.text.indexOf(t.text);
+        return f.text.slice(Math.max(0, a - 45), a + t.text.length + 35).toLowerCase().includes('notice');
+      });
+    });
+    return all.sort((a, b) => b.n * days[b.unit] - a.n * days[a.unit])[0] || null;
+  }
+
+  // Last day to give notice, working back from the end date. Dates are "YYYY-MM-DD".
+  function lastDay(end, notice) {
+    const [y, m, d] = end.split('-').map(Number);
+    if (!y || !m || !d || !notice) return null;
+    let date;
+    if (notice.unit === 'month' || notice.unit === 'year') {
+      const back = notice.n * (notice.unit === 'year' ? 12 : 1);
+      const first = new Date(Date.UTC(y, m - 1 - back, 1));
+      const lastOfMonth = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+      date = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), Math.min(d, lastOfMonth)));
+    } else date = new Date(Date.UTC(y, m - 1, d - notice.n * (notice.unit === 'week' ? 7 : 1)));
+    return date.toISOString().slice(0, 10);
+  }
+
+  function questions(r) {
+    const ids = new Set(), out = [];
+    for (const f of [...r.found].sort((a, b) => b.level - a.level)) for (const c of f.clauses) if (!ids.has(c.id)) { ids.add(c.id); out.push({ name: c.name, ask: c.ask }); }
+    return out;
+  }
+
+  const api = { CLAUSES, sentences, facts, read, lastDay, questions };
+  if (typeof module !== 'undefined') module.exports = api; else window.Print = api;
+})();
