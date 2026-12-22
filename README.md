@@ -15,6 +15,8 @@
 | Accessibility | WCAG 2.1 AA (contrast, keyboard navigation, skip link, reduced motion) |
 | Page weight | One main page plus a page per prototype, one shared stylesheet, no framework, no build step. JavaScript only for the interactive demos |
 
+The 30-second target is a design goal: the hero and stats put who I am, what I do and the proof first.
+
 ## 3. Key decisions & trade-offs
 | Decision | Options | Why |
 |---|---|---|
