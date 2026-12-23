@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week Menu · Fridge Roulette</title>
+<meta name="description" content="A week of vegetarian meals and one shopping list, planned so nothing goes off before you cook it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E🍛%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --leaf:#17573a; --light:#d7edc9; --turmeric:#ffc21a; --ink:#12301f; --quiet:#4d6a58; --line:#a9cda0 }
+  * { box-sizing:border-box }
+  body { margin:0; background:#fff; color:var(--ink); font:16px/1.45 "Lucida Grande","Lucida Sans Unicode","Lucida Sans","Noto Sans",sans-serif; font-size:15.5px }
+  .top { background:var(--turmeric) } .top > div { max-width:1140px; margin:0 auto; padding:30px 22px 26px }
+  h1 { margin:0 0 16px; font-size:48px; line-height:1; letter-spacing:-.045em }
+  form { display:flex; flex-wrap:wrap; gap:14px 24px; align-items:end }
+  label { font-weight:700 } select, input[type=number] { display:block; font:inherit; color:inherit; font-weight:400; border:2px solid var(--ink); border-radius:6px; padding:8px 10px; background:#fff; margin-top:3px } input[type=number] { width:90px }
+  .use { display:flex; gap:8px; align-items:center; padding:9px 0 } .use input { width:18px; height:18px; accent-color:var(--leaf) }
+  button { font:inherit; font-weight:700; cursor:pointer; border-radius:6px; border:2px solid var(--ink); background:var(--ink); color:#fff; padding:9px 18px }
+  :focus-visible { outline:3px solid #c2410c; outline-offset:2px }
+  main { max-width:1140px; margin:0 auto; padding:28px 22px 60px }
+  .week { display:grid; grid-template-columns:repeat(7,1fr); gap:2px; background:var(--leaf); border:2px solid var(--leaf); border-radius:26px 6px 26px 6px; overflow:hidden }
+  .day { background:var(--light); padding:14px 10px; min-width:0 }
+  .day h2 { font-size:16px; margin:0 0 10px }
+  .meal { background:#fff; border-radius:6px; padding:10px; margin-bottom:8px; min-height:128px; display:flex; flex-direction:column }
+  .meal small { color:var(--quiet); font-size:13px } .meal b { display:block; line-height:1.25; margin:2px 0 4px; overflow-wrap:break-word }
+  .meal button { margin-top:auto; align-self:start; background:none; color:var(--leaf); border:0; padding:4px 0; text-decoration:underline; font-size:14px }
+  .meal.kept { box-shadow:inset 0 0 0 3px var(--turmeric) }
+  .shop { margin-top:38px } .shop > h2 { font-size:28px; letter-spacing:-.03em; margin:0 0 4px } .shop > p { color:var(--quiet); margin:0 0 16px; max-width:66ch }
+  .shelves { display:grid; grid-template-columns:repeat(4,1fr); gap:28px; margin-bottom:22px }
+  .shelves h3 { margin:0 0 6px; padding-bottom:6px; border-bottom:3px solid var(--turmeric); font-size:17px } .shelves ul { list-style:none; margin:0; padding:0 }
+  .shelves label { display:flex; gap:10px; font-weight:400; padding:5px 0; align-items:center } .shelves em { margin-left:auto; font-style:normal; color:var(--quiet); white-space:nowrap }
+  .shelves input { width:18px; height:18px; accent-color:var(--leaf); flex:none } .shelves input:checked ~ * { text-decoration:line-through; color:var(--quiet) }
+  @media (max-width:980px) { .week { grid-template-columns:1fr } .day { display:grid; grid-template-columns:104px 1fr; gap:0 10px; padding:12px } .day h2 { grid-row:span 3; margin-top:8px } .meal { min-height:0; grid-column:2 } .shelves { grid-template-columns:1fr 1fr } h1 { font-size:40px } }
+  @media (max-width:520px) { .shelves { grid-template-columns:1fr } }
+  @media print { form, button { display:none!important } .top { background:none } }
+</style>
+<style>.lp-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:8px 20px;font:600 14px/1.5 system-ui,sans-serif;border-bottom:1px solid rgba(128,128,128,.35)}.lp-bar a{color:inherit;padding:4px 0;text-underline-offset:3px}@media print{.lp-bar{display:none}}</style>
+<style>.tabs{display:flex;flex-wrap:wrap;gap:4px 24px;padding:6px 20px;font:600 16px/1.5 system-ui,sans-serif;border-bottom:1px solid rgba(128,128,128,.35);background:#fff}.tabs a{color:inherit;text-decoration:none;padding:6px 0;border-bottom:3px solid transparent}.tabs a:hover,.tabs a[aria-current]{border-color:currentColor}@media print{.tabs{display:none}}</style>
+</head>
+<body>
+<nav class="lp-bar" aria-label="Project links"><a href="https://lakshmiprasanna93.github.io/#builds">← Portfolio</a><a href="https://github.com/LakshmiPrasanna93/fridge-roulette">Code on GitHub →</a></nav>
+<nav class="tabs" aria-label="Fridge Roulette"><a href="index.html">Tonight</a><a href="week.html" aria-current="page">This week</a></nav>
+<div class="top"><div>
+  <h1>Week Menu</h1>
+  <form id="f">
+    <label>People<input type="number" name="people" min="1" max="12" value="2"></label>
+    <label>Meals<select name="slots"><option value="breakfast,dinner">Breakfast and dinner</option><option value="dinner">Dinner only</option><option value="breakfast,lunch,dinner">All three</option></select></label>
+    <label>Weekday cooking time<select name="weekday"><option value="20">Up to 20 minutes</option><option value="30" selected>Up to 30 minutes</option><option value="45">Up to 45 minutes</option></select></label>
+    <label>Leave out<select name="avoid"><option value="">Nothing</option><option value="onion">Onion</option><option value="paneer,curd,milk,cheese">Dairy</option><option value="atta,bread,rava,noodles,pasta">Wheat foods</option><option value="peanuts">Peanuts</option><option value="potato">Potato</option><option value="brinjal">Brinjal</option><option value="mushroom">Mushroom</option></select></label>
+    <label class="use"><input type="checkbox" name="use" checked> Use what’s in my kitchen</label>
+    <button type="button" id="new">Plan another week</button>
+  </form>
+</div></div>
+<main>
+  <div class="week" id="week" aria-live="polite"></div>
+  <section class="shop"><h2>Shopping list</h2><p id="about"></p><p id="kitchen"></p><div class="shelves" id="shelves"></div><button id="copy">Copy the list</button></section>
+</main>
+<script src="week.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+let seed = 3, locked = {}, week, list; const ticked = new Set();
+const opt = () => { const f = new FormData($('f')); return { slots: f.get('slots').split(','), weekday: Number(f.get('weekday')), avoid: f.get('avoid') ? f.get('avoid').split(',') : [], have: f.has('use') ? kitchen : [], people: Math.max(1, Math.min(12, Math.floor(Number(f.get('people'))) || 1)) }; };
+// The kitchen is whatever was ticked on the Tonight page.
+let kitchen = [];
+try { const s = JSON.parse(localStorage.getItem('fridge')); if (Array.isArray(s)) kitchen = s.filter((i) => i in Menu.THINGS); } catch {}
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+function render() {
+  const o = opt();
+  // Forget a kept meal if it now contains something you leave out.
+  for (const k of Object.keys(locked)) { const m = Menu.MEALS.find((x) => x.name === locked[k]); if (o.avoid.some((a) => a in m.uses)) delete locked[k]; }
+  week = Menu.plan({ ...o, seed, locked });
+  list = Menu.shopping(week, o.people, o.have);
+  $('week').innerHTML = week.map((day, d) => `<div class="day"><h2>${Menu.DAYS[d]}</h2>${o.slots.map((s) => { const m = day[s], k = d + '-' + s; return `<div class="meal ${locked[k] ? 'kept' : ''}"><small>${cap(s)}</small>${m ? `<b>${m.name}</b><small>${m.mins} min</small><button data-k="${k}" data-m="${m.name}" aria-pressed="${!!locked[k]}">${locked[k] ? 'Kept' : 'Keep this'}</button>` : '<b>Nothing fits</b><small>Allow more time, or leave out less.</small>'}</div>`; }).join('')}</div>`).join('');
+  $('about').textContent = `For ${o.people} ${o.people === 1 ? 'person' : 'people'}, bought in one trip on Sunday. Things that go off quickly are cooked first. Oil, spices, salt, ginger and garlic aren’t listed.`;
+  const spare = [...new Set(week.flatMap((day) => Object.values(day).filter(Boolean).flatMap((m) => Object.keys(m.uses))))].filter((k) => o.have.includes(k));
+  $('kitchen').innerHTML = !kitchen.length ? '<a href="index.html">Tick what’s in your kitchen</a> and it will be used first and left off this list.'
+    : !o.have.length ? 'Your kitchen isn’t being used, so everything is on the list.'
+    : spare.length ? `Left off because you have it: ${spare.join(', ')}. Check you have enough.` : 'Nothing in your kitchen fits this week’s meals.';
+  $('shelves').innerHTML = list.map((s) => `<div><h3>${s.shelf}</h3><ul>${s.items.map((i) => `<li><label><input type="checkbox" data-n="${i.name}" ${ticked.has(i.name) ? 'checked' : ''}><span>${cap(i.name)}</span><em>${i.text}</em></label></li>`).join('')}</ul></div>`).join('');
+}
+$('f').onchange = render; $('f').onsubmit = (e) => e.preventDefault();
+$('new').onclick = () => { seed = Math.floor(Math.random() * 1e6); ticked.clear(); render(); };
+$('week').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; if (locked[k]) delete locked[k]; else week.forEach((day, d) => { if (d + '-' + k.split('-')[1] === k) locked[k] = b.dataset.m; }); b.textContent = locked[k] ? 'Kept' : 'Keep this'; b.setAttribute('aria-pressed', !!locked[k]); b.parentElement.classList.toggle('kept', !!locked[k]); };
+$('shelves').onchange = (e) => { const n = e.target.dataset.n; if (e.target.checked) ticked.add(n); else ticked.delete(n); };
+$('copy').onclick = async () => {
+  const t = list.map((s) => s.shelf + '\n' + s.items.filter((i) => !ticked.has(i.name)).map((i) => `- ${cap(i.name)}: ${i.text}`).join('\n')).join('\n\n');
+  try { await navigator.clipboard.writeText(t); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = 'Couldn’t copy'; }
+  setTimeout(() => { $('copy').textContent = 'Copy the list'; }, 1500);
+};
+render();
+</script>
+</body>
+</html>

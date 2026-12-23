@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip Packer · Style Compass</title>
+<meta name="description" content="A packing list that fits your trip, the weather and your bag's weight limit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E🧳%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --sky:#bfe0f2; --navy:#10284a; --tag:#ffd23f; --quiet:#3f5878; --red:#b3261e }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--sky); color:var(--navy); font:17px/1.45 "Gill Sans","Gill Sans MT",Calibri,"Trebuchet MS",sans-serif }
+  main { max-width:1080px; margin:0 auto; padding:30px 20px 60px; display:grid; grid-template-columns:330px 1fr; gap:30px; align-items:start }
+  .tag { background:var(--tag); padding:64px 26px 28px; position:sticky; top:20px; clip-path:polygon(24% 0,76% 0,100% 9%,100% 100%,0 100%,0 9%) }
+  .tag::before { content:""; position:absolute; top:20px; left:50%; width:26px; height:26px; margin-left:-13px; border-radius:50%; background:var(--sky); box-shadow:inset 0 0 0 4px #c99a00 }
+  h1 { font-size:40px; line-height:1; margin:0 0 18px; letter-spacing:-.02em }
+  h2 { font-size:21px; margin:0 0 6px }
+  label { display:block; margin-bottom:12px; font-weight:600 }
+  input[type=number], select { display:block; width:100%; font:inherit; font-weight:400; color:inherit; font-size:18px; padding:7px 10px; margin-top:3px; border:2px solid var(--navy); border-radius:4px; background:#fff }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+  .ticks { display:grid; grid-template-columns:1fr 1fr; gap:6px 10px; margin:4px 0 0; padding:0; border:0 }
+  .ticks legend { font-weight:600; padding:0; margin-bottom:4px }
+  .ticks label { font-weight:400; display:flex; gap:8px; align-items:center; margin:0; min-height:28px }
+  input[type=checkbox] { width:19px; height:19px; accent-color:var(--navy); flex:none }
+  .scale a { color:inherit }
+  :focus-visible { outline:3px solid #b3261e; outline-offset:2px }
+  .scale { background:#fff; padding:18px 22px; border-radius:4px; margin-bottom:18px }
+  .scale p { margin:6px 0 0 }
+  .big { font-size:34px; font-weight:700; line-height:1.1 }
+  .meter { height:20px; background:#dbe7ef; margin:12px 0 4px; position:relative }
+  .meter i { display:block; height:100%; background:var(--navy); transition:width .35s }
+  .over .meter i { background:var(--red) } .over .big { color:var(--red) }
+  .lists { columns:2; column-gap:18px }
+  .group { break-inside:avoid; background:#fff; padding:16px 20px; border-radius:4px; margin-bottom:18px }
+  .group ul { list-style:none; margin:0; padding:0 }
+  .group li label { display:flex; gap:10px; align-items:center; font-weight:400; margin:0; padding:5px 0; min-height:34px }
+  .group li input:checked ~ span { text-decoration:line-through; color:var(--quiet) }
+  .group em { font-style:normal; color:var(--quiet); margin-left:auto; white-space:nowrap }
+  button { font:inherit; font-weight:700; background:var(--navy); color:#fff; border:0; border-radius:4px; padding:10px 18px; cursor:pointer }
+  #copy { margin-top:18px } .done { margin-left:12px }
+  @media (max-width:860px) { main { grid-template-columns:1fr } .tag { position:relative; top:0 } .lists { columns:1 } }
+  @media (prefers-reduced-motion:reduce) { .meter i { transition:none } }
+  @media print { body { background:#fff } .tag, button { display:none } main { display:block } }
+</style>
+<style>.lp-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:8px 20px;font:600 14px/1.5 system-ui,sans-serif;border-bottom:1px solid rgba(128,128,128,.35)}.lp-bar a{color:inherit;padding:4px 0;text-underline-offset:3px}@media print{.lp-bar{display:none}}</style>
+<style>.tabs{display:flex;flex-wrap:wrap;gap:4px 24px;padding:6px 20px;font:600 16px/1.5 system-ui,sans-serif;border-bottom:1px solid rgba(128,128,128,.35);background:#fff}.tabs a{color:inherit;text-decoration:none;padding:6px 0;border-bottom:3px solid transparent}.tabs a:hover,.tabs a[aria-current]{border-color:currentColor}@media print{.tabs{display:none}}</style>
+</head>
+<body>
+<nav class="lp-bar" aria-label="Project links"><a href="https://lakshmiprasanna93.github.io/#builds">← Portfolio</a><a href="https://github.com/LakshmiPrasanna93/style-compass">Code on GitHub →</a></nav>
+<nav class="tabs" aria-label="Style Compass"><a href="index.html">My style</a><a href="trip.html" aria-current="page">Pack for a trip</a></nav>
+<main>
+  <form class="tag" id="trip">
+    <h1>Trip Packer</h1>
+    <div class="pair">
+      <label>Nights away<input type="number" name="nights" min="1" max="60" value="5"></label>
+      <label>Weather<select name="weather"><option value="hot">Hot</option><option value="mild" selected>Mild</option><option value="cold">Cold</option></select></label>
+      <label>Bag limit, kg<input type="number" name="limitKg" min="1" max="40" step="0.5" value="7"></label>
+      <label>Empty bag, kg<input type="number" name="bagKg" min="0" max="10" step="0.1" value="2"></label>
+    </div>
+    <fieldset class="ticks"><legend>What’s planned?</legend>
+      <label><input type="checkbox" name="plans" value="work"> Work</label><label><input type="checkbox" name="plans" value="beach" checked> Beach</label>
+      <label><input type="checkbox" name="plans" value="hike"> Hiking</label><label><input type="checkbox" name="plans" value="party"> Party or wedding</label>
+    </fieldset>
+    <fieldset class="ticks" style="margin-top:12px"><legend>Also</legend>
+      <label><input type="checkbox" name="rain"> Rain likely</label><label><input type="checkbox" name="abroad"> Going abroad</label>
+      <label><input type="checkbox" name="laundry"> I can do laundry</label>
+    </fieldset>
+  </form>
+  <div>
+    <div class="scale" id="scale" aria-live="polite"></div>
+    <div class="scale" id="wear" aria-live="polite"></div>
+    <div class="lists" id="lists"></div>
+    <button id="copy">Copy the list</button><span class="done" id="left"></span>
+  </div>
+</main>
+<script src="engine.js"></script>
+<script src="trip.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const packed = new Set();
+let plan;
+// The wardrobe comes from the seven answers on the My style page.
+let wardrobe = null;
+try { const s = JSON.parse(localStorage.getItem('style-compass')); if (s && Style.complete(s)) wardrobe = Style.guide(s); } catch {}
+const kg = (g) => (g / 1000).toFixed(1) + ' kg';
+function trip() {
+  const f = new FormData($('trip'));
+  return { nights: f.get('nights'), weather: f.get('weather'), limitKg: Number(f.get('limitKg')) || 0, bagKg: Number(f.get('bagKg')) || 0, plans: f.getAll('plans'), rain: f.has('rain'), abroad: f.has('abroad'), laundry: f.has('laundry') };
+}
+function left() {
+  const names = [...plan.groups.flatMap((g) => g.items.map((i) => i.name)), ...plan.worn];
+  const n = names.filter((x) => !packed.has(x)).length;
+  $('left').textContent = n ? `${n} still to pack` : 'All packed. Go.';
+}
+function render() {
+  plan = Packer.pack(trip());
+  const p = plan, notes = [...p.steps];
+  if (p.cut.length) notes.push(`Left out to save weight: ${p.cut.join(', ').toLowerCase()}.`);
+  if (!p.fits) notes.push('Everything left is a must-have. Check a bag, wear more of it, or pack lighter versions.');
+  $('scale').className = 'scale' + (p.fits ? '' : ' over');
+  $('scale').innerHTML = `<div class="big">${kg(p.total)} of ${kg(p.limit)}</div><div class="meter"><i style="width:${Math.min(100, (100 * p.total) / p.limit)}%"></i></div><p>${p.fits ? `It fits, with ${kg(p.limit - p.total)} to spare.` : `Over by ${kg(p.total - p.limit)}.`} Weights are rough, so weigh the bag before you leave.</p>${notes.map((n) => `<p>${n}</p>`).join('')}`;
+  const li = (name, extra) => `<li><label><input type="checkbox" data-n="${name}" ${packed.has(name) ? 'checked' : ''}><span>${name}</span><em>${extra}</em></label></li>`;
+  $('lists').innerHTML = `<div class="group"><h2>Wear on the way</h2><ul>${p.worn.map((w) => li(w, '')).join('')}</ul></div>` + p.groups.map((g) => `<div class="group"><h2>${g.name}</h2><ul>${g.items.map((i) => li(i.name, i.count > 1 ? '× ' + i.count : '')).join('')}</ul></div>`).join('');
+  wear(p);
+  left();
+}
+function wear(p) {
+  if (!wardrobe) { $('wear').innerHTML = '<h2>What to wear</h2><p><a href="index.html">Answer the seven style questions</a> and this will name the pieces to take.</p>'; return; }
+  const w = Packer.fromWardrobe(p, wardrobe.items);
+  $('wear').innerHTML = `<h2>What to wear</h2><p>From your ${wardrobe.palette.name} wardrobe. These make ${w.outfits} outfits.</p>` + w.picks.map((x) => `<p><strong>${x.listed}:</strong> ${x.pieces.join(', ')}${x.pieces.length < x.need ? `. The list says ${x.need}, so wear some twice or add your own` : ''}.</p>`).join('');
+}
+$('trip').addEventListener('input', render);
+$('trip').addEventListener('submit', (e) => e.preventDefault());
+$('lists').addEventListener('change', (e) => { const n = e.target.dataset.n; if (e.target.checked) packed.add(n); else packed.delete(n); left(); });
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(Packer.asText(plan)); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = 'Couldn’t copy'; }
+  setTimeout(() => { $('copy').textContent = 'Copy the list'; }, 1500);
+};
+render();
+</script>
+</body>
+</html>
