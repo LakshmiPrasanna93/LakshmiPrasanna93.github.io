@@ -83,6 +83,19 @@
     };
   }
 
+  // Name the pieces to take from a capsule wardrobe (Style Compass items: kind, name, colour, fabric).
+  // Weights and counts stay as packed. If the wardrobe is short, some pieces are worn more than once.
+  function fromWardrobe(p, items) {
+    const take = (kind, listed) => {
+      const line = p.groups.flatMap((g) => g.items).find((i) => i.name === listed);
+      const own = items.filter((i) => i.kind === kind), need = line ? line.count : 0;
+      return { listed, need, pieces: own.slice(0, need).map((i) => `${i.colour.name} ${i.name.toLowerCase()}`) };
+    };
+    const picks = [take('top', 'Tops'), take('bottom', 'Trousers or skirts'), take('layer', 'Light sweater')].filter((x) => x.pieces.length);
+    const n = (listed) => (picks.find((x) => x.listed === listed) || { pieces: [] }).pieces.length;
+    return { picks, outfits: n('Tops') * n('Trousers or skirts') * (1 + n('Light sweater')) };
+  }
+
   function asText(p) {
     const out = [];
     for (const g of p.groups) out.push(g.name, ...g.items.map((i) => `[ ] ${i.name}${i.count > 1 ? ' × ' + i.count : ''}`), '');
@@ -90,6 +103,6 @@
     return out.join('\n');
   }
 
-  const api = { pack, asText, ITEMS };
+  const api = { pack, fromWardrobe, asText, ITEMS };
   if (typeof module !== 'undefined') module.exports = api; else window.Packer = api;
 })();
