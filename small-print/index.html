@@ -38,9 +38,10 @@
 <nav class="lp-bar" aria-label="Project links"><a href="https://lakshmiprasanna93.github.io/#builds">← Portfolio</a><a href="https://github.com/LakshmiPrasanna93/small-print">Code on GitHub →</a></nav>
 <main>
   <h1>small <b>Print</b></h1>
-  <p class="intro">Paste a rental agreement, gym contract or terms of service. The parts that tend to cost people money grow. The rest stays small. Nothing you paste leaves this page.</p>
+  <p class="intro">Paste an English rental agreement, gym contract or consumer terms of service. Common risk patterns grow; uncertain wording is marked for review. Nothing you paste leaves this page.</p>
   <div id="edit">
-    <textarea id="text" aria-label="Your contract" placeholder="Paste the contract here" spellcheck="false"></textarea>
+    <textarea id="text" aria-label="Your contract" placeholder="Paste the contract here" spellcheck="false" aria-describedby="input-error"></textarea>
+    <p id="input-error" role="alert" hidden>Please paste the contract text first.</p>
     <div class="bar"><button class="go" id="read">Read it</button><button id="sample">Load the example</button></div>
   </div>
   <div id="view" hidden>
@@ -67,16 +68,25 @@ const SAMPLE = `RENTAL AGREEMENT (made-up example)
 12. The owner shall not be liable for loss or damage to the tenant's belongings.`;
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const nice = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-let r, end = '';
+let r, end = '', verifiedNotice = false;
 function summary() {
   const top = r.found.filter((f) => f.level === 3).length, rest = r.found.length - top;
   const n = r.notice, plural = n && n.n !== 1 ? 's' : '';
-  $('side').innerHTML = `<h2>${r.found.length ? `Read ${top || rest} part${(top || rest) === 1 ? '' : 's'} ${top ? 'first' : 'closely'}` : 'Nothing stood out'}</h2>
-    <p>${r.found.length ? `${top && rest ? `Another ${rest} ${rest === 1 ? 'is' : 'are'} worth a question. ` : ''}Pick any enlarged line to see what it means.` : 'That doesn’t mean it’s safe. It may use wording this tool doesn’t know.'}</p>
-    ${n ? `<div class="card"><h3>When must you give notice?</h3><p>It asks for ${n.n} ${n.unit}${plural}. When does the contract end?</p><div class="date"><input type="date" id="end" aria-label="Contract end date" value="${end}"><strong id="last"></strong></div></div>` : ''}
-    ${r.silent.length ? `<div class="card"><h3>What it doesn’t say</h3><ul>${r.silent.map((s) => `<li>${s.text}</li>`).join('')}</ul></div>` : ''}`;
+  const noticeHelp = r.noticeStatus === 'ambiguous' ? 'More than one possible notice period or unclear scope was found. Check which provision and party apply. No date is calculated.' :
+    r.noticeStatus === 'unsupported' ? 'The notice may use hours, business days, an unsupported language, or another unsupported duration. No date is calculated.' :
+    r.noticeStatus === 'unresolved' ? 'Notice wording was found, but the exact duration is unclear. No date is calculated.' : '';
+  $('side').innerHTML = `<h2>${r.found.length ? `Review ${top || rest} part${(top || rest) === 1 ? '' : 's'} ${top ? 'first' : 'closely'}` : 'No recognised risk patterns matched'}</h2>
+    <p>${r.found.length ? `${top && rest ? `Another ${rest} ${rest === 1 ? 'is' : 'are'} worth reviewing. ` : ''}Pick any enlarged line to read the question. A dashed underline means the wording may be protective, conditional or unclear.` : 'This does not mean the agreement is safe. The scan may miss costly clauses or unfamiliar wording.'}</p>
+    ${r.warnings.length ? `<div class="card"><h3>Check before relying on this scan</h3><ul>${r.warnings.map((w) => `<li>${esc(w.text)}</li>`).join('')}</ul></div>` : ''}
+    ${n ? `<div class="card"><h3>Possible notice deadline</h3><p>Detected ${n.n} ${n.unit}${plural} in this wording:</p><p><q>${esc(n.source)}</q></p>
+      <label><input type="checkbox" id="confirm-notice" ${verifiedNotice ? 'checked' : ''}> I verified this period applies to me and uses calendar time.</label>
+      <p>Enter the verified end or renewal date. This is a calendar estimate; check delivery and counting rules.</p>
+      <div class="date"><input type="date" id="end" aria-label="Contract end date" value="${esc(end)}" ${verifiedNotice ? '' : 'disabled'}><strong id="last" aria-live="polite"></strong></div></div>` :
+      noticeHelp ? `<div class="card"><h3>Notice needs review</h3><p>${noticeHelp}</p>${r.noticeCandidates.length ? `<ul>${r.noticeCandidates.map((x) => `<li><q>${esc(x.source)}</q> (${esc(x.text)})</li>`).join('')}</ul>` : ''}</div>` : ''}
+    ${r.silent.length ? `<div class="card"><h3>Possible gaps to verify</h3><ul>${r.silent.map((s) => `<li>${esc(s.text)}</li>`).join('')}</ul></div>` : ''}`;
   if (n) {
-    const show = () => { const d = end && Print.lastDay(end, n); $('last').textContent = d ? `Tell them by ${nice(d)}` : ''; };
+    const show = () => { const d = verifiedNotice && end && Print.lastDay(end, n); $('last').textContent = d ? `Estimated notice date: ${nice(d)}` : ''; };
+    $('confirm-notice').onchange = (e) => { verifiedNotice = e.target.checked; $('end').disabled = !verifiedNotice; show(); };
     $('end').oninput = (e) => { end = e.target.value; show(); }; show();
   }
 }
@@ -90,7 +100,9 @@ function explain(i) {
 }
 function read() {
   const text = $('text').value;
-  if (!text.trim()) { $('text').focus(); return; }
+  if (!text.trim()) { $('input-error').hidden = false; $('text').setAttribute('aria-invalid', 'true'); $('text').focus(); return; }
+  $('input-error').hidden = true; $('text').removeAttribute('aria-invalid');
+  end = ''; verifiedNotice = false;
   r = Print.read(text);
   let html = '', at = 0;
   r.found.forEach((f, i) => { html += esc(text.slice(at, f.start)) + `<button data-i="${i}" class="l${f.level}${f.clauses.every((c) => c.unsure) ? ' unsure' : ''}">${esc(text.slice(f.start, f.end))}</button>`; at = f.end; });
@@ -101,7 +113,7 @@ function read() {
 }
 $('read').onclick = read;
 $('sample').onclick = () => { $('text').value = SAMPLE; read(); };
-$('back').onclick = () => { $('view').hidden = true; $('edit').hidden = false; $('text').value = ''; $('text').focus(); };
+$('back').onclick = () => { $('view').hidden = true; $('edit').hidden = false; $('text').value = ''; end = ''; verifiedNotice = false; $('input-error').hidden = true; $('text').removeAttribute('aria-invalid'); $('text').focus(); };
 $('doc').onclick = (e) => { const b = e.target.closest('button'); if (b) explain(b.dataset.i); };
 $('copy').onclick = async () => {
   const q = Print.questions(r).map((x) => `${x.name}: ${x.ask}`).join('\n') || 'No questions found.';
