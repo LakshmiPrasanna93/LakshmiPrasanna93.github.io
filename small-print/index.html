@@ -23,6 +23,7 @@
   .doc { font-size:11px; line-height:1.55; color:var(--quiet) } .doc .ln { display:block; min-height:.7em }
   .doc button { all:unset; cursor:pointer; display:inline; color:var(--ink); line-height:1.35; box-decoration-break:clone; -webkit-box-decoration-break:clone }
   .doc .l3 { font-size:25px; background:var(--hi); padding:0 4px } .doc .l2 { font-size:18px; border-bottom:3px solid var(--hi) } .doc .l1 { font-size:15px; border-bottom:1px solid var(--ink) }
+  .doc .unsure { border-bottom-style:dashed }
   .doc button:focus-visible, .doc .on { outline:3px solid #2b62ff }
   aside { position:sticky; top:20px }
   .card { border-top:4px solid var(--ink); padding:14px 0 18px } .card h3 { margin:0 0 4px; font-size:20px } .card p { margin:0 0 8px } .card q { font-style:italic }
@@ -92,7 +93,7 @@ function read() {
   if (!text.trim()) { $('text').focus(); return; }
   r = Print.read(text);
   let html = '', at = 0;
-  r.found.forEach((f, i) => { html += esc(text.slice(at, f.start)) + `<button data-i="${i}" class="l${f.level}">${esc(text.slice(f.start, f.end))}</button>`; at = f.end; });
+  r.found.forEach((f, i) => { html += esc(text.slice(at, f.start)) + `<button data-i="${i}" class="l${f.level}${f.clauses.every((c) => c.unsure) ? ' unsure' : ''}">${esc(text.slice(f.start, f.end))}</button>`; at = f.end; });
   html += esc(text.slice(at));
   $('doc').innerHTML = html.split('\n').map((l) => `<span class="ln">${l}</span>`).join('');
   $('edit').hidden = true; $('view').hidden = false;
