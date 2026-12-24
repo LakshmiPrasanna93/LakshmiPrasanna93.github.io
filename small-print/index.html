@@ -93,7 +93,7 @@ function summary() {
 function explain(i) {
   const f = r.found[i];
   summary();
-  $('side').insertAdjacentHTML('afterbegin', f.clauses.map((c) => `<div class="card"><h3>${c.name}</h3><p>${c.plain}</p><p>Ask: <q>${c.ask}</q></p></div>`).join('') + ([...f.facts.money, ...f.facts.percent, ...f.facts.time.map((t) => t.text)].length ? `<p>Numbers in this line: ${esc([...f.facts.money, ...f.facts.percent, ...f.facts.time.map((t) => t.text)].join(', '))}</p>` : ''));
+  $('side').insertAdjacentHTML('afterbegin', f.clauses.map((c) => `<div class="card"><h3>${esc(c.name)}</h3><p>${esc(c.plain)}</p><p>Ask: <q>${esc(c.ask)}</q></p></div>`).join('') + ([...f.facts.money, ...f.facts.percent, ...f.facts.time.map((t) => t.text)].length ? `<p>Numbers in this line: ${esc([...f.facts.money, ...f.facts.percent, ...f.facts.time.map((t) => t.text)].join(', '))}</p>` : ''));
   document.querySelectorAll('.doc .on').forEach((b) => b.classList.remove('on'));
   document.querySelector(`.doc [data-i="${i}"]`).classList.add('on');
   if (innerWidth <= 820) $('side').scrollIntoView({ block: 'start' });
