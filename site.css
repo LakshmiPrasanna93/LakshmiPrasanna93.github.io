@@ -68,11 +68,23 @@ footer{padding:56px 0 72px;color:var(--muted);font-size:15px}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 
 .feature{display:grid;gap:24px}
+.dtable{width:100%;margin-top:22px;border-collapse:collapse;font-size:16px;line-height:1.5}
+.dtable caption,.dtable th{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left}
+.dtable caption{padding:0 0 8px;color:var(--text)}
+.dtable th,.dtable td{width:33.33%;padding:10px 16px 10px 0;border-top:1px solid var(--line);vertical-align:top}
+@media (max-width:640px){
+  .dtable,.dtable caption,.dtable tbody,.dtable tr,.dtable td{display:block;width:100%}
+  .dtable thead{position:absolute;left:-999px}
+  .dtable tr{border-top:1px solid var(--line);padding:10px 0}
+  .dtable td{border:0;padding:4px 0}
+  .dtable td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+}
 .fcase{scroll-margin-top:80px}
 .fcase{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px 28px 24px}
 .fcase h3{font-size:22px;margin:4px 0 6px}
 .fcase .ctx{color:var(--muted);margin:0 0 18px}
 .fcols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fcols-next{margin-top:20px}
 .fcols h4,.more h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
 .fcols-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .fcols p,.fcols ul{margin:0}
