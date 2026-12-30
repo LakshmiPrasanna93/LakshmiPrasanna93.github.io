@@ -73,6 +73,7 @@ footer{padding:56px 0 72px;color:var(--muted);font-size:15px}
 .fcase h3{font-size:22px;margin:4px 0 6px}
 .fcase .ctx{color:var(--muted);margin:0 0 18px}
 .fcols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fcols-next{margin-top:20px}
 .fcols h4,.more h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
 .fcols p,.fcols ul{margin:0}
 .fcols ul{padding-left:18px}
