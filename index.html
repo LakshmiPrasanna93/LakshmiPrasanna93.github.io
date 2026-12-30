@@ -129,6 +129,27 @@
               <li>Wrote the cost and pricing drivers</li></ul></div>
             <div><h4>Why it mattered</h4><p>An audit trail is the precondition for letting an AI agent make changes. It is the trust layer the AI work builds on.</p></div>
           </div>
+          <table class="dtable">
+            <caption>What shaped the product decisions</caption>
+            <thead><tr><th scope="col">Customer insight</th><th scope="col">Product decision</th><th scope="col">Trade-off</th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="Customer insight">Customers needed a long history, but their main use cases were about recent changes.</td>
+                <td data-label="Product decision">Tiered retention: recent history first, then a soft archive, then a hard archive for the oldest records.</td>
+                <td data-label="Trade-off"><b>Cost and performance versus customer value.</b> We kept the long history customers needed, without the storage and compute costs, or the performance hit, of keeping all of it as readily available as recent records.</td>
+              </tr>
+              <tr>
+                <td data-label="Customer insight">After launch, several customers asked to see the previous and new value of a change, not only that something had changed.</td>
+                <td data-label="Product decision">Made before-and-after values a focus of the next phase, across the admin modules.</td>
+                <td data-label="Trade-off"><b>Simplicity versus detail.</b> With limited time and technical constraints, we chose to release a simpler history first and add field-level detail one phase later.</td>
+              </tr>
+              <tr>
+                <td data-label="Customer insight">This was a product decision, not a customer request. A safety product should support compliance, so we treated audit logs as a basic need.</td>
+                <td data-label="Product decision">Made audit logs available to all customers, not as a paid feature.</td>
+                <td data-label="Trade-off"><b>Accessibility versus monetization.</b> Every customer got the change history, and we gave up direct revenue from it.</td>
+              </tr>
+            </tbody>
+          </table>
           <p class="result"><b>Result:</b> GA, giving customers change history for users, vehicles and devices.</p>
         </article>
       </div>
