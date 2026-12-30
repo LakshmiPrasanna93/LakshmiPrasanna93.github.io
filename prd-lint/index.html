@@ -39,7 +39,16 @@
   .note small, .gone small { font-size:14px; color:var(--quiet) }
   .gone li { padding:8px 0; border-top:1px solid var(--line) }
   .gone strong { display:block }
-  @media (max-width:820px) { .bench { grid-template-columns:minmax(0,1fr) } aside { position:static } #notes { max-height:none } .paper > * { padding:22px 20px } #marks { min-height:420px } h1 { font-size:34px } }
+  .proof { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr); gap:12px 24px; margin-bottom:24px; padding:16px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line) }
+  .proof h2 { margin:0 0 10px }
+  .proof p { margin:0 }
+  .proof small { display:block; margin-top:10px; font-size:14px; color:var(--quiet) }
+  .proof a { color:var(--blue); text-underline-offset:3px }
+  .proof dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:0 }
+  .proof dl div { display:flex; flex-direction:column-reverse; justify-content:flex-end }
+  .proof dt { font-size:15px; line-height:1.35 }
+  .proof dd { margin:0 0 4px; font:700 34px/1 Charter,"Bitstream Charter",Cambria,Georgia,serif }
+  @media (max-width:820px) { .proof { grid-template-columns:minmax(0,1fr); padding:12px 0; margin-bottom:18px } .proof h2 { margin-bottom:6px } .proof p { font-size:15px } .proof dd { font-size:30px } .proof dt { font-size:14px } .bench { grid-template-columns:minmax(0,1fr) } aside { position:static } #notes { max-height:none } .paper > * { padding:22px 20px } #marks { min-height:420px } h1 { font-size:34px } }
 </style>
 <style>.lp-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:8px 20px;font:600 14px/1.5 system-ui,sans-serif;border-bottom:1px solid rgba(128,128,128,.35)}.lp-bar a{color:inherit;padding:4px 0;text-underline-offset:3px}@media print{.lp-bar{display:none}}</style>
 </head>
@@ -53,6 +62,21 @@
     </div>
     <div><button id="sample">Load the example</button> <button id="clear">Clear</button> <button id="copy">Copy review</button></div>
   </header>
+  <section class="proof" aria-labelledby="proofTitle">
+    <div>
+      <h2 id="proofTitle">Planted problems found in a benchmark</h2>
+      <dl>
+        <div><dt>PRD Lint alone</dt><dd>59%</dd></div>
+        <div><dt>AI model alone</dt><dd>86%</dd></div>
+        <div><dt>PRD Lint, then the model</dt><dd>93%</dd></div>
+      </dl>
+      <small>44 problems in five fictional PRDs, made alongside the tool. Average of three runs, one model (Gemini). <a href="https://github.com/LakshmiPrasanna93/prd-lint/blob/main/BENCHMARK.md">See the complete results</a></small>
+    </div>
+    <div>
+      <h2>Use both, in this order</h2>
+      <p>PRD Lint first: the same wording and section checks every time. Then an AI model for the substance, such as contradictions, where PRD Lint found none of the planted problems. Use a model your company approves for confidential PRDs.</p>
+    </div>
+  </section>
   <div class="bench">
     <div class="paper">
       <div id="marks" aria-hidden="true"></div>
