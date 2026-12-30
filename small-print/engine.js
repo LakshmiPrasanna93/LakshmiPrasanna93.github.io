@@ -199,6 +199,42 @@
     };
   }
 
+  // Conditions. "You must pay unless the keys are returned" isn't settled until you know whether the exception
+  // covers you, so quote it and ask about it. We quote and don't paraphrase, because the exact words decide it.
+  const EXCEPTION = /\b(?:unless|except(?!ional)|save (?:where|when|that|for|if|as|in)|other than|with the exception of)\b/i;
+  const ONLY_IF = /\b(?:only (?:if|when|where|after|once)|(?:provided|providing) that|(?:as|so) long as|on (?:the )?condition that)\b|(?<=[,(] ?|^|\bonly )provided (?=(?:you|the|we|it|they|your|all|no)\b)/i;
+  const TRIGGER = /(?<!\b(?:even|as|only|what|and|or) )\bif\b(?! (?:any|applicable|necessary|appropriate|required|not)\b)|\bin the event (?:that|of)\b|^where\b|(?<=, |\b(?:payable|due|applies|apply|charged|kept|made|made only) )where\b/i;
+  const MAIN_CLAUSE = /,\s+(?:then\s+)?(?=(?:the|this|your|you|we|it|they|its|our|any|all|no|an?|members?|tenants?|customers?|[£$€₹\d])(?:\b|(?=\d))|(?:\w+ ){1,4}(?:will|shall|must|may)\b)/gi;
+  const HAS_VERB = /\b(?:is|are|was|were|has|have|do|does|fails?|gives?|leaves?|cancels?|tells?|asks?|stops?|ends?|pays?|returns?|agrees?|objects?|\w+ed)\b/i;
+  function condition(text) {
+    for (const [kind, re] of [['exception', EXCEPTION], ['only', ONLY_IF], ['trigger', TRIGGER]]) {
+      const m = text.match(re);
+      if (!m) continue;
+      let words = text.slice(m.index);
+      if (!/\w/.test(text.slice(0, m.index).replace(/^\s*(?:\d+|\w)[.)]/, ''))) {
+        // The condition comes first: stop where the main statement starts, not at a comma inside a list.
+        const stops = [...words.matchAll(MAIN_CLAUSE)].map((x) => x.index);
+        const stop = stops.find((i) => HAS_VERB.test(words.slice(0, i))) ?? stops.at(-1);
+        if (stop) words = words.slice(0, stop);
+      } else words = words.split(/,\s+(?:but|in which case|whereupon)\b/i)[0];
+      words = words.replace(/[\s.;,:]+$/, '');
+      if (words.length > 180) words = words.slice(0, 180).replace(/\s+\S*$/, '') + '…';
+      if (words.length > m[0].length) return { kind, words };
+    }
+    return null;
+  }
+  function withCondition(clause, found) {
+    // "Unless you give 30 days' notice": the notice is the condition, and has its own explanation.
+    if (!found || clause.theirs || clause.id === 'reference' || (clause.id === 'notice' && /\bnotice\b|\bnotif|\btell\b|\bwrit/i.test(found.words))) return clause;
+    const quote = `“${found.words}”`;
+    const [plain, ask] = {
+      exception: [`But this line has an exception: ${quote}. Check whether it applies to you.`, `The contract says ${quote}. What exactly counts, who decides, and what proof would I need?`],
+      only: [`But this line depends on a condition: ${quote}. Check whether it’s met.`, `The contract says ${quote}. What exactly counts, who decides, and what proof would I need?`],
+      trigger: [`This line depends on: ${quote}.`, `The contract says ${quote}. What exactly counts, and who decides? ${clause.ask}`],
+    }[found.kind];
+    return { ...clause, condition: found.words, plain: `${clause.plain} ${clause.unsure ? `It turns on this condition: ${quote}.` : plain}`, ask };
+  }
+
   // The clause as we should present it, or null. One plain statement outweighs any number of unclear ones.
   function match(clause, text) {
     const hits = [{ re: clause.re }, ...(ALSO[clause.id] || [])].filter((p) => !p.skip || !p.skip.test(text))
@@ -213,7 +249,7 @@
     if (clause.id === 'notice' && THEIR_NOTICE.test(text)) return { ...clause, theirs: true, level: 1, name: 'Notice they give you', plain: 'This is about notice they give you, not notice you give them.', ask: 'What can I do if I don’t agree when the notice arrives?' };
     if (clause.id === 'repairs' && THEIR_REPAIRS.test(text) && !YOUR_REPAIRS.test(text.replace(REPORTED, ''))) return unclear(clause);
     const said = clause.id === 'deposit' ? deposit(clause, text) : clause;
-    if (LEFT_OPEN.test(text)) return { ...said, plain: `${said.plain} This line leaves open when or how that applies, so check the conditions.` };
+    if (LEFT_OPEN.test(text) && !['exception', 'only'].includes(condition(text)?.kind)) return { ...said, plain: `${said.plain} This line leaves open when or how that applies, so check the conditions.` };
     return said;
   }
 
@@ -253,7 +289,8 @@
     const found = [];
     for (const s of sentences(text)) {
       const plain = s.text.replace(/\bNo\.(?=\s?\d)/gi, 'Number').replace(/\b(Rs|No)\./g, '$1');
-      const clauses = CLAUSES.map((c) => match(c, plain)).filter(Boolean);
+      const when = condition(s.text);
+      const clauses = CLAUSES.map((c) => match(c, plain)).filter(Boolean).map((c) => withCondition(c, when));
       if (clauses.length) found.push({ ...s, clauses, level: Math.max(...clauses.map((c) => c.level)), facts: facts(s.text) });
     }
     const seen = new Set(found.flatMap((f) => f.clauses.map((c) => c.id)));
@@ -352,8 +389,10 @@
     const all = [...r.found].sort((a, b) => b.level - a.level).flatMap((f) => f.clauses);
     // If one line states something and another is unclear about it, ask about the one that states it.
     for (const c of all) {
-      if (ids.has(c.id) || (c.unsure && all.some((x) => x.id === c.id && !x.unsure))) continue;
-      ids.add(c.id);
+      // A second line on the same topic still needs its own question if it has its own condition.
+      const key = c.condition ? `${c.id}: ${c.condition}` : c.id;
+      if (ids.has(key) || out.some((q) => q.ask === c.ask) || (c.unsure && all.some((x) => x.id === c.id && !x.unsure))) continue;
+      ids.add(key);
       out.push({ name: c.name, ask: c.ask });
     }
     return out;

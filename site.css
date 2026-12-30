@@ -68,19 +68,26 @@ footer{padding:56px 0 72px;color:var(--muted);font-size:15px}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 
 .feature{display:grid;gap:24px}
+.dtable{width:100%;margin-top:22px;border-collapse:collapse;font-size:16px;line-height:1.5}
+.dtable caption,.dtable th{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left}
+.dtable caption{padding:0 0 8px;color:var(--text)}
+.dtable th,.dtable td{width:33.33%;padding:10px 16px 10px 0;border-top:1px solid var(--line);vertical-align:top}
+@media (max-width:640px){
+  .dtable,.dtable caption,.dtable tbody,.dtable tr,.dtable td{display:block;width:100%}
+  .dtable thead{position:absolute;left:-999px}
+  .dtable tr{border-top:1px solid var(--line);padding:10px 0}
+  .dtable td{border:0;padding:4px 0}
+  .dtable td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+}
 .fcase{scroll-margin-top:80px}
 .fcase{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px 28px 24px}
 .fcase h3{font-size:22px;margin:4px 0 6px}
 .fcase .ctx{color:var(--muted);margin:0 0 18px}
 .fcols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fcols-next{margin-top:20px}
 .fcols h4,.more h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
 .fcols p,.fcols ul{margin:0}
 .fcols ul{padding-left:18px}
-.brief{margin:0;display:grid;gap:12px}
-.brief div{display:grid;grid-template-columns:160px 1fr;gap:4px 20px}
-.brief dt{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:5px}
-.brief dd{margin:0}
-@media (max-width:640px){.brief div{grid-template-columns:1fr}}
 .result{margin-top:18px;padding:12px 16px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0}
 .more{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:8px}
 .more ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -93,6 +100,8 @@ footer{padding:56px 0 72px;color:var(--muted);font-size:15px}
 .builds{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .builds li{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--surface)}
 .builds .meta{font-size:13px;color:var(--muted);margin-top:8px}
+.builds .lead-build img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0 0 14px}
+@media (min-width:860px){.builds .lead-build{grid-column:span 2;grid-row:span 2}}
 @media (max-width:640px){.exp li{grid-template-columns:1fr;gap:4px}}
 
 /* Signal Desk prototype */
