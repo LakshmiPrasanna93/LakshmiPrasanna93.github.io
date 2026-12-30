@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release Check</title>
+<meta name="description" content="Can this AI change go out? Checks the prompt change, test coverage, eval results and handoff point together.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E🥇%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --ink:#211a4d; --quiet:#625c88; --line:#cbc6e2; --gold:#f2b705; --pale:#eeecf7; --stop:#a3161d; --ok:#1c6b45 }
+  * { box-sizing:border-box }
+  body { margin:0; background:#fff; color:var(--ink); font:15px/1.5 Verdana,"DejaVu Sans",Geneva,sans-serif }
+  main { max-width:1140px; margin:0 auto; padding:34px 22px 60px }
+  h1 { font-size:36px; letter-spacing:-.04em; line-height:1.05; margin:0 0 8px }
+  h2 { font-size:21px; letter-spacing:-.02em; margin:0 0 4px }
+  h3 { font-size:15px; margin:0 0 8px }
+  a { color:inherit }
+  .intro { max-width:66ch; color:var(--quiet); margin:0 0 18px }
+  button, .file { font:inherit; font-weight:700; color:var(--ink); background:#fff; border:1px solid #8c84b8; border-radius:6px; padding:8px 14px; cursor:pointer; display:inline-block }
+  button:hover, .file:hover { background:var(--pale) }
+  button[aria-pressed=true] { background:var(--ink); color:#fff }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center }
+  :focus-visible, .file:focus-within { outline:3px solid #6b4de6; outline-offset:2px }
+  .file input { position:absolute; opacity:0; width:1px; height:1px }
+  #verdict { margin:20px 0 44px; padding:26px; border-radius:10px; background:var(--gold) }
+  #verdict.stop { background:var(--stop); color:#fff } #verdict.ready { background:var(--ok); color:#fff }
+  #verdict .call { font-size:34px; font-weight:700; letter-spacing:-.04em; line-height:1.15; margin:0 }
+  #verdict h3 { margin:20px 0 6px } #verdict ol { margin:0 0 20px; padding-left:24px; max-width:85ch } #verdict li { margin-bottom:5px; overflow-wrap:anywhere }
+  #verdict p { max-width:75ch; margin:8px 0 18px }
+  #verdict :focus-visible { outline-color:#fff }
+  section { border-top:3px solid var(--ink); padding:18px 0 40px }
+  section > p { color:var(--quiet); max-width:72ch; margin:0 0 16px }
+  .in { display:grid; grid-template-columns:1fr 1fr; gap:20px; background:var(--pale); padding:20px; border-radius:10px }
+  .in.one { grid-template-columns:1fr } .in.side { grid-template-columns:1fr 210px } .in.four { grid-template-columns:repeat(4,1fr) }
+  label { font-weight:700; display:block; min-width:0 } label small { display:block; font-weight:400; color:var(--quiet); font-size:13px }
+  textarea, input[type=number], input[type=text] { width:100%; margin-top:6px; font:inherit; font-weight:400; color:inherit; border:1px solid #8c84b8; border-radius:6px; padding:10px; background:#fff }
+  textarea { height:200px; resize:vertical } textarea.data { white-space:pre; overflow-x:auto }
+  .stack { display:grid; gap:16px; align-content:start }
+  .finds { list-style:none; margin:18px 0 0; padding:0 }
+  .finds li { display:grid; grid-template-columns:86px 1fr; gap:14px; padding:10px 0; border-bottom:1px solid var(--line); overflow-wrap:anywhere }
+  .finds b { display:block } .finds li > div { color:var(--quiet); max-width:85ch; min-width:0 } .finds li > div b { color:var(--ink) }
+  .tag { font-weight:700; font-size:13px; text-align:center; border-radius:5px; padding:3px 0; align-self:start; background:var(--pale); color:var(--ink) }
+  .tag.stop { background:var(--stop); color:#fff } .tag.missing { background:var(--gold) } .tag.ok { background:var(--ok); color:#fff }
+  .rules { margin-top:22px; display:grid; gap:14px } .rules > div { background:var(--pale); border-radius:8px; padding:12px 16px }
+  .rules p { margin:0 0 4px; overflow-wrap:anywhere } .rules small { color:var(--quiet); font-size:13px }
+  .err { color:var(--stop); margin:10px 0 0; padding:0; list-style:none }
+  .scroll { overflow-x:auto; margin-top:16px }
+  table { border-collapse:separate; border-spacing:4px; width:100%; min-width:560px }
+  th { text-align:left; font-size:14px; padding:4px 8px } tbody th small { display:block; font-weight:400; color:var(--quiet) }
+  td { width:22%; height:44px; padding:0 8px; background:var(--pale); position:relative; border-radius:5px; overflow:hidden }
+  td i { position:absolute; inset:0 auto 0 0; background:var(--gold) } td span { position:relative; font-weight:700 }
+  td.none { box-shadow:inset 0 0 0 2px var(--stop); background:#fff }
+  code { font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace; font-size:14px }
+  .foot { color:var(--quiet); max-width:75ch }
+  @media (max-width:820px) { .in, .in.side { grid-template-columns:1fr } .in.four { grid-template-columns:1fr 1fr } h1 { font-size:31px } #verdict { padding:20px } #verdict .call { font-size:27px } .finds li { grid-template-columns:1fr; gap:6px } .tag { justify-self:start; padding:3px 12px } }
+</style>
+<style>.lp-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:8px 20px;font:600 14px/1.5 system-ui,sans-serif;border-bottom:1px solid rgba(128,128,128,.35)}.lp-bar a{color:inherit;padding:4px 0;text-underline-offset:3px}@media print{.lp-bar{display:none}}</style>
+</head>
+<body>
+<nav class="lp-bar" aria-label="Project links"><a href="https://lakshmiprasanna93.github.io/#builds">← Portfolio</a><a href="./">Golden Set Gaps</a><a href="https://github.com/LakshmiPrasanna93/golden-set-gaps">Code on GitHub →</a></nav>
+<main>
+  <h1>Release Check</h1>
+  <p class="intro">Can this AI change go out? Give it the old and new prompt, what people ask, and one file of eval results. It checks what changed, what’s tested, what failed and when a person should step in, then makes one call.</p>
+  <div class="row" role="group" aria-label="Example releases">Made-up examples: <button type="button" data-sample="risky">A risky change</button><button type="button" data-sample="fixed">After the fixes</button></div>
+
+  <div id="verdict"><div id="call" aria-live="polite"></div><div class="row"><button type="button" id="copy">Copy the release record</button><button type="button" id="save">Download it</button><span id="said" role="status"></span></div></div>
+
+  <section><h2>1. What changed in the prompt?</h2>
+    <p>Every rule that was lost, softened, flipped or given a new number needs a test that checks it, or your reason for accepting it. From <a href="https://lakshmiprasanna93.github.io/prompt-diff/">Prompt Diff</a>.</p>
+    <div class="in"><label>Live prompt<textarea id="old" spellcheck="false"></textarea></label><label>New prompt<textarea id="new" spellcheck="false"></textarea></label></div>
+    <ul class="finds" id="f-prompt"></ul><div class="rules" id="rules"></div>
+  </section>
+
+  <section><h2>2. Is enough of it tested?</h2>
+    <p>Cases are counted from your eval results, so there’s nothing to add up. From <a href="./">Golden Set Gaps</a>.</p>
+    <div class="in side"><label>What people ask<small>intent, % of traffic, risk if wrong</small><textarea class="data" id="intents" spellcheck="false"></textarea></label>
+      <div class="stack"><label>Set size to aim for<small>total cases</small><input type="number" id="total" min="10" max="2000"></label><label>Share that must exist<small>% of planned cases</small><input type="number" id="minCoverage" min="0" max="100"></label></div></div>
+    <ul class="err" id="err-intents" role="alert"></ul>
+    <ul class="finds" id="f-coverage"></ul><div class="scroll" id="grid"></div>
+  </section>
+
+  <section><h2>3. Did it pass?</h2>
+    <p>Wrong answers count when a customer would see them. If the agent was unsure enough to hand over, a person catches the mistake.</p>
+    <div class="in side"><label>Eval results<small>CSV with id, intent, kind and result. Optional: confidence, before (the old prompt’s result) and rule (a phrase copied from the rule it tests)</small><textarea class="data" id="results" spellcheck="false"></textarea></label>
+      <div class="stack"><label class="file">Open a CSV file<input type="file" id="file" accept=".csv,text/csv,text/plain"></label><label>Right answers needed<small>% of answers customers see</small><input type="number" id="minRight" min="0" max="100"></label>
+        <div><b>New prompt’s code</b><br><code id="code"></code><br><small id="match"></small><p id="confirm-box" style="margin:8px 0 0"><button type="button" id="confirm">These came from the new prompt</button></p></div></div></div>
+    <ul class="err" id="err-results" role="alert"></ul>
+    <ul class="finds" id="f-results"></ul>
+  </section>
+
+  <section><h2>4. When should a person step in?</h2>
+    <p>Uses the confidence and result of each eval case, weighted by traffic. From <a href="https://lakshmiprasanna93.github.io/handoff-point/">Handoff Point</a>.</p>
+    <div class="in four"><label>A wrong answer costs<small>₹</small><input type="number" id="wrong" min="1"></label><label>A person’s reply costs<small>₹</small><input type="number" id="human" min="1"></label><label>An AI answer costs<small>₹</small><input type="number" id="ai" min="0"></label><label>Hand over below<small>% sure. Empty uses the cheapest</small><input type="number" id="handoff" min="0" max="100"></label></div>
+    <ul class="finds" id="f-handoff"></ul>
+  </section>
+  <p class="foot">Everything stays in this page, and nothing is uploaded. The marks are starting points, so set your own before you look at the results. It recommends; a person decides.</p>
+</main>
+<script src="prompt-diff.js"></script><script src="engine.js"></script><script src="handoff.js"></script><script src="release.js"></script><script src="release-sample.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const WORD = { stop: 'Stop', missing: 'Missing', ok: 'OK', note: 'Note' };
+const D = Release.DEFAULTS;
+let accepted = {}, last;
+
+const num = (id, low, high, fallback) => { const v = $(id).value.trim(); return v === '' || !Number.isFinite(+v) ? fallback : Math.min(high, Math.max(low, +v)); };
+function settings() {
+  const h = num('handoff', 0, 100, null);
+  return {
+    total: num('total', 10, 2000, D.total), minCoverage: num('minCoverage', 0, 100, D.minCoverage * 100) / 100, minRight: num('minRight', 0, 100, D.minRight * 100) / 100,
+    costs: { wrong: num('wrong', 1, 1e9, D.costs.wrong), human: num('human', 1, 1e9, D.costs.human), ai: num('ai', 0, 1e9, D.costs.ai) }, handoff: h === null ? null : h / 100,
+  };
+}
+const finds = (step) => last.checks.filter((c) => c.step === step).map((c) => `<li><span class="tag ${c.status}">${WORD[c.status]}</span><div><b>${esc(c.title)}</b>${esc(c.detail)}</div></li>`).join('');
+
+function render() {
+  const r = last = Release.assess({ oldPrompt: $('old').value, newPrompt: $('new').value, intents: $('intents').value, results: $('results').value, accepted, settings: settings() });
+  $('verdict').className = r.verdict;
+  const call = `<p class="call">${esc(Release.headline(r))}</p>` + (r.todo.length ? `<h3>Do this first</h3><ol>${r.todo.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>` : '<p>Nothing is blocking it on the marks you set. The decision is still yours.</p>');
+  if ($('call').innerHTML !== call) $('call').innerHTML = call;
+  for (const s of Object.keys(Release.STEPS)) $('f-' + s).innerHTML = finds(s);
+  for (const [id, start] of [['intents', 'What people ask. '], ['results', 'Eval results. ']]) $('err-' + id).innerHTML = r.errors.filter((e) => e.startsWith(start)).map((e) => `<li>${esc(e.slice(start.length))}</li>`).join('');
+
+  const open = r.rules.filter((x) => x.state === 'untested' || x.state === 'accepted');
+  $('rules').innerHTML = open.length ? '<h3>Accept a change without a test</h3>' + open.map((x) => `<div><p>${esc(x.row.before)}</p><small>${x.row.type === 'lost' ? 'Gone from the new prompt' : 'Now: ' + esc(x.row.after)}</small><label><small>Why is this fine?</small><input type="text" data-key="${esc(x.key)}" value="${esc(x.reason)}"></label></div>`).join('') : '';
+  $('grid').innerHTML = r.gaps ? `<table><thead><tr><th>Request</th>${Gaps.KINDS.map((k) => `<th>${k[0].toUpperCase() + k.slice(1)}</th>`).join('')}</tr></thead><tbody>${r.gaps.rows.map((x) => `<tr><th scope="row">${esc(x.name)}<small>${x.share}% of traffic, ${x.risk} risk</small></th>${x.cells.map((c) => `<td class="${c.have ? '' : 'none'}"><i style="width:${Math.min(100, (100 * c.have) / c.need)}%"></i><span>${c.have} of ${c.need}</span></td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
+  $('code').textContent = r.code;
+  $('match').textContent = r.current ? 'The results carry the same code.' : 'The results don’t carry this code.';
+  $('confirm-box').hidden = r.current || !r.cases.length;
+}
+function load(name) {
+  const s = ReleaseSample[name];
+  $('old').value = s.oldPrompt; $('new').value = s.newPrompt; $('intents').value = s.intents; $('results').value = s.results;
+  $('total').value = D.total; $('minCoverage').value = D.minCoverage * 100; $('minRight').value = D.minRight * 100;
+  for (const k of ['wrong', 'human', 'ai']) $(k).value = D.costs[k];
+  $('handoff').value = ''; accepted = {};
+  mark(name); render();
+}
+const mark = (name) => document.querySelectorAll('[data-sample]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.sample === name));
+document.querySelectorAll('[data-sample]').forEach((b) => { b.onclick = () => load(b.dataset.sample); });
+for (const id of ['old', 'new', 'intents', 'results', 'total', 'minCoverage', 'minRight', 'wrong', 'human', 'ai', 'handoff']) $(id).oninput = () => { mark(null); render(); };
+$('rules').onchange = (e) => { accepted[e.target.dataset.key] = e.target.value; mark(null); render(); };
+$('confirm').onclick = () => {
+  $('results').value = `# prompt: ${last.code}\n` + $('results').value.split('\n').filter((l) => !/^\s*#\s*prompt:/i.test(l)).join('\n');
+  mark(null); render(); $('results').focus();
+};
+$('file').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; $('results').value = await f.text(); e.target.value = ''; mark(null); render(); };
+const record = () => { const d = new Date(); return Release.record(last, `${d.getDate()} ${d.toLocaleString('en', { month: 'short' })} ${d.getFullYear()}`); };
+const say = (t) => { $('said').textContent = t; setTimeout(() => { $('said').textContent = ''; }, 3000); };
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText(record()); say('Copied'); } catch { say('Couldn’t copy. Download it instead.'); } };
+$('save').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([record()], { type: 'text/markdown' })); a.download = `release-${last.code}.md`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); say('Saved'); };
+load('risky');
+</script>
+</body>
+</html>

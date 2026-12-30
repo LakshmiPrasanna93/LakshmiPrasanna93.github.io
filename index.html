@@ -51,8 +51,8 @@
       </div>
       <div class="stats" role="list">
         <div class="stat" role="listitem"><b>60</b><span>eligible top-tier accounts with access to the AI agent at GA</span></div>
-        <div class="stat" role="listitem"><b>5,300+</b><span>companies given self-serve safety settings</span></div>
-        <div class="stat" role="listitem"><b>25–27%</b><span>fewer provisioning and support tickets, YoY</span></div>
+        <div class="stat" role="listitem"><b>5,000+</b><span>companies given self-serve safety settings</span></div>
+        <div class="stat" role="listitem"><b>~25%</b><span>fewer provisioning and support tickets for targeted settings, YoY</span></div>
         <div class="stat" role="listitem"><b>40–45%</b><span>fewer input tokens per sub-agent, in pre-release evals</span></div>
         <div class="stat" role="listitem"><b>~40</b><span>engineers and QA across 5 teams on my roadmap</span></div>
       </div>
@@ -78,6 +78,28 @@
             <div><h4>Key trade-off</h4><p>Evaluated a multi-agent supervisor architecture and <b>deferred it because of latency</b>. Single-agent first, with complexity added only when the data asks for it.</p></div>
           </div>
           <p class="result"><b>Result:</b> GA across 60 eligible top-tier accounts, with an objective go/no-go bar and a regression net for every prompt change.</p>
+        </article>
+
+        <article class="fcase" id="case-self-serve">
+          <span class="tag">Platform strategy</span><span class="tag">Self-serve</span><span class="tag">Change management</span>
+          <h3>Moving safety settings from internal teams to customer self-serve</h3>
+          <p class="ctx">Role: co-developed the strategy and led its execution.</p>
+          <div class="fcols">
+            <div><h4>Customer problem</h4><p>Customers wanted to run their own safety programs. Instead, changing a safety setting meant raising a request and waiting for an internal team to make the change in a back-end tool.</p></div>
+            <div><h4>What went self-serve first</h4><p>We started with safety and risk settings, which customers wanted to control and internal teams were changing for them. Many of the internal tools were workarounds that suited trained staff but weren't stable enough for customers, so <b>we rebuilt them for customers instead of exposing them as they were</b>.</p></div>
+            <div><h4>Phased rollout</h4><ul>
+              <li>Released settings one at a time, not as one big launch</li>
+              <li>Built a reusable framework alongside, so other teams could make their own features self-serve from day one</li>
+              <li>Held each release until its impact messages, role access and guardrails were agreed with legal</li></ul></div>
+          </div>
+          <div class="fcols fcols-next">
+            <div><h4>How the drop was measured</h4><p>For two targeted settings, we compared January–July 2026 with the same months of 2025. Provisioning requests for one and support tickets for the other each fell by about 25%. This is a year-over-year comparison, not a controlled test, so other changes may have contributed.</p></div>
+            <div><h4>My contribution</h4><ul>
+              <li>Co-developed the strategy, then led delivery of the releases</li>
+              <li>Worked through each team's concerns, from engineering to legal, until they backed the move</li>
+              <li>Turned legal's concerns into a standard: every new self-serve feature now gets a legal review before release</li></ul></div>
+          </div>
+          <p class="result"><b>Result:</b> 4+ releases to GA in 2026, self-serve settings made available to 5,000+ companies, and about 25% fewer requests and tickets for the targeted settings, year over year.</p>
         </article>
 
         <article class="fcase" id="case-token-cost">
@@ -138,13 +160,29 @@
         <div><h4>AI products</h4><ul>
           <li><b>Streaming chat UX for tables</b><span>Stream prose at once and hold each table until it's complete, based on evidence that tables add no latency</span></li>
           <li><b>Policy-to-settings GenAI feature</b><span>Recommends settings from a customer's safety policy document; cleared AI risk and legal review</span></li></ul></div>
-        <div><h4>Admin &amp; self-serve platforms</h4><ul>
-          <li><b>Roles &amp; permissions gap analysis</b><span>48 requirements across 9 story areas; found a critical missing story; ruled out composite roles</span></li>
-          <li><b>Cross-hierarchy settings view</b><span>Originated from 700+ feature requests, with privacy-safe peer benchmarks covering 79% of customer cohorts</span></li>
-          <li><b>Self-serve strategy</b><span>4+ releases to GA in 2026 moved safety and risk settings to self-serve for 5,300+ companies, cutting targeted tickets 25–27% YoY</span></li></ul></div>
+        <div><h4>Admin platforms</h4><ul>
+          <li><b>Cross-hierarchy settings view</b><span>Originated from 700+ feature requests, with privacy-safe peer benchmarks designed to cover 79% of customer cohorts. Not launched yet</span></li></ul></div>
         <div><h4>Strategy &amp; leadership</h4><ul>
           <li><b>3-tier pricing &amp; packaging</b><span>Classified 50+ features and designed a 3-phase rollout where no customer lost access; Phase 1 shipped Q3 2026</span></li></ul></div>
       </div>
+    </div>
+  </section>
+
+  <section id="leadership" aria-labelledby="lead-h">
+    <div class="wrap">
+      <h2 id="lead-h">Leading across teams</h2>
+      <p class="sub">One example of how I get teams with different priorities to a shared decision.</p>
+      <article class="fcase" id="lead-self-serve">
+        <span class="tag">Cross-team alignment</span><span class="tag">Influence</span>
+        <h3>Getting every team, from engineering to legal, behind self-serve</h3>
+        <p class="ctx">Role: co-developed the self-serve strategy and led its execution.</p>
+        <div class="fcols">
+          <div><h4>Conflicting priorities</h4><p>Customers wanted direct control of their safety settings, which internal teams had been changing for them. Legal had a different priority: would customers understand the impact of a change, was the wording clear enough, and which roles should have access at all?</p></div>
+          <div><h4>How I built alignment</h4><p>I worked through each concern one by one until the teams agreed. That gave us clear impact messages, legal-approved wording on every customer-facing screen, defined role access and guardrails at each step.</p></div>
+          <div><h4>The difficult decision</h4><p>As the product team, we chose to get complete legal approval across all processes, because a safety company has to be very careful about legal. <b>We did it without pausing engineering.</b> I worked with the cross-functional stakeholders while the build was under way, and we planned what could start early and what had dependencies and came later.</p></div>
+        </div>
+        <p class="result"><b>Result:</b> once teams were on board, delivery sped up: 4+ releases to GA in 2026, available to 5,000+ companies, with about 25% fewer requests and tickets for the targeted settings, year over year. Every release still needed legal approval, but once legal had approved the framework, it was mostly a confirmation.</p>
+      </article>
     </div>
   </section>
 
@@ -157,7 +195,7 @@
         <li><b><a href="signal-desk/">Signal Desk</a></b><br>Turns scattered customer requests into grouped, owned and tracked work. It sorted 300 synthetic requests into 33 groups and sent 97% of groups to the right product line. The one it missed was 80% confident, which is why PMs can correct it. A fictional roadmap scenario demonstrates why a five-customer compliance requirement can outweigh a 21-customer feature request when revenue risk, capacity and strategic alignment are considered.<div class="meta">B2B workflow · <a href="signal-desk/">Try it ▶</a> · <a href="https://github.com/LakshmiPrasanna93/signal-desk#decision-scenario-why-the-most-requested-feature-waits-a-quarter">Decision scenario</a> · <a href="https://github.com/LakshmiPrasanna93/signal-desk">GitHub</a></div></li>
         <li><b><a href="ai-run-calculator/">AI Run Calculator</a></b><br>Shows what an AI feature will cost over 12 months and whether it pays back. In the sample 5,000-person rollout, it breaks even at 13% adoption and returns an estimated 243% in productivity value in year 1 (time freed up, not cash savings).<div class="meta">AI economics · <a href="ai-run-calculator/">Try it ▶</a> · <a href="https://github.com/LakshmiPrasanna93/ai-run-calculator">GitHub</a></div></li>
         <li><b><a href="prompt-diff/">Prompt Diff</a></b><br>Compares two versions of an AI's instructions rule by rule and flags any rule that was removed, weakened or reversed, so a small edit doesn't quietly drop a safeguard.<div class="meta">AI reliability · <a href="prompt-diff/">Try it ▶</a> · <a href="https://github.com/LakshmiPrasanna93/prompt-diff">GitHub</a></div></li>
-        <li><b><a href="golden-set-gaps/">Golden Set Gaps</a></b><br>Shows which situations an AI test set never covers, and which ten cases to write next. Risk counts for more than traffic, so a rare but serious request comes first.<div class="meta">AI reliability · <a href="golden-set-gaps/">Try it ▶</a> · <a href="https://github.com/LakshmiPrasanna93/golden-set-gaps">GitHub</a></div></li>
+        <li><b><a href="golden-set-gaps/">Golden Set Gaps</a></b><br>Shows which situations an AI test set never covers, and which ten cases to write next. Risk counts for more than traffic, so a rare but serious request comes first. Its Release Check adds Prompt Diff, Handoff Point and eval results to make one release call.<div class="meta">AI reliability · <a href="golden-set-gaps/">Try it ▶</a> · <a href="golden-set-gaps/release.html">Release Check ▶</a> · <a href="https://github.com/LakshmiPrasanna93/golden-set-gaps">GitHub</a></div></li>
         <li><b><a href="prd-lint/">PRD Lint</a></b><br>Marks vague words, untested assumptions and missing sections in a product spec. Against a general-purpose AI model it caught more wording problems (93% vs 88%) but none of the deeper ones (0% vs 83%), so it works best as a first pass.<div class="meta">PM tools · <a href="prd-lint/">Try it ▶</a> · <a href="https://github.com/LakshmiPrasanna93/prd-lint/blob/main/BENCHMARK.md">Benchmark</a> · <a href="https://github.com/LakshmiPrasanna93/prd-lint">GitHub</a></div></li>
       </ul>
       <p class="sub" style="margin:24px 0 0"><b>Also built:</b> <a href="https://github.com/LakshmiPrasanna93/handoff-point">Handoff Point</a> (<a href="handoff-point/" aria-label="Try Handoff Point">Try it ▶</a>), which finds when an AI agent should hand over to a person · <a href="https://github.com/LakshmiPrasanna93/pm-workbench">PM Workbench</a>, reusable agent skills for PM work, 2 of 5 built · <a href="ux-teardown/">UX Teardown</a>, an agent skill for evidence-based UX reviews</p>
@@ -170,10 +208,11 @@
       <h2 id="exp-h">Experience</h2>
       <p class="sub">7+ years in B2B technology, 5+ in product management. <a href="Lakshmi_Prasanna_Resume.pdf">Full resume (PDF)</a></p>
       <ul class="exp">
-        <li><time>Jun 2025 – now</time><div><b>Senior Product Manager</b>, fleet safety / video telematics SaaS<p>LLM-powered admin agent to GA, self-serve strategy for 5,300+ companies, 3-tier packaging, audit logs and roles &amp; permissions. Roadmap across 5 engineering teams (~40 engineers and QA); mentored 3 PMs.</p></div></li>
+        <li><time>Jun 2025 – now</time><div><b>Senior Product Manager</b>, fleet safety / video telematics SaaS<p>LLM-powered admin agent to GA, self-serve strategy for 5,000+ companies, 3-tier packaging, audit logs and roles &amp; permissions. Roadmap across 5 engineering teams (~40 engineers and QA); mentored 3 PMs.</p></div></li>
         <li><time>Apr 2023 – Jun 2025</time><div><b>Junior Product Manager</b>, restaurant tech / online-ordering integrations SaaS<p>Reporting API for 10,000+ restaurant locations with 10+ KPIs in one view; cut onboarding time per location 70%+; admin self-serve user management, integration-health monitoring and outage alerts.</p></div></li>
         <li><time>Mar 2022 – Jan 2023</time><div><b>Customer Success Manager</b>, marketing analytics SaaS<p>Turned customer feedback into prioritized features and PRDs; drove multi-data-source support and designed a bulk upload system that removed manual errors.</p></div></li>
         <li><time>Aug 2020 – Mar 2022</time><div><b>Consultant (Product Manager)</b>, IT services &amp; consulting<p>Managed a data and insights marketplace: sector roadmaps (Energy, Sustainability, HR), 50+ use cases onboarded, go-to-market roadmaps co-created with cloud data partners.</p></div></li>
+        <li><time>Jul 2015 – Sep 2016</time><div><b>Trainee Decision Scientist</b>, analytics services<p>Automated deliverables for a key client, cutting wait time by 10 days; ran social-media KPI and sentiment analysis.</p></div></li>
       </ul>
     </div>
   </section>
