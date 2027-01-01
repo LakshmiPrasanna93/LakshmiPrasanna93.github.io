@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Fit Check · Lakshmi Prasanna</title>
+<meta name="description" content="Should this feature be AI at all? Score it on value, data, risk and cost, and get the lowest tier that does the job.">
+<meta property="og:title" content="AI Fit Check · Lakshmi Prasanna">
+<meta property="og:description" content="Should this feature be AI at all? Score it on value, data, risk and cost, and get the lowest tier that does the job.">
+<meta property="og:image" content="https://lakshmiprasanna93.github.io/headshot.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23b4532a%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22system-ui%22 font-weight=%22700%22%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../site.css">
+<style>
+  /* AI Fit Check prototype */
+  .afc-stats{margin-top:32px}
+  .afc{margin-top:36px;padding:20px;gap:18px;--t0:#8a8478;--t1:#257de0;--t2:#00a37f;--t3:#8b5cf6;--t4:#e0662a}
+  @media (prefers-color-scheme: dark){.afc{--t0:#a9a399;--t1:#4b97ee;--t2:#1fbf98;--t3:#a685fa;--t4:#ee8250}}
+  .afc *{min-width:0}
+  .afc [hidden]{display:none!important}
+  .afc-top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end}
+  .afc-pick{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--muted);flex:0 1 340px}
+  .afc-blurb{margin:0;color:var(--muted);font-size:15px;flex:1 1 260px}
+  .afc select{font:inherit;font-size:15px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:42px;width:100%}
+  .afc select:focus-visible,.afc input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .afc-twist{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;border:1px dashed var(--accent);border-radius:10px;background:var(--accent-soft)}
+  .afc-twist span{font-weight:600;font-size:14px}
+  .afc-seg{display:flex;flex-wrap:wrap;gap:6px}
+  .afc-seg button,.afc-btn{font:inherit;font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--muted);padding:8px 14px;border-radius:999px;min-height:36px}
+  .afc-seg button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .afc-seg button:hover,.afc-btn:hover{color:var(--text)}
+  .afc-seg button[aria-pressed="true"]:hover{color:var(--bg)}
+  .afc-grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .afc-out{position:sticky;top:76px;display:flex;flex-direction:column;gap:10px}
+  .afc fieldset{border:0;margin:0;padding:0}
+  .afc legend{font-weight:600;font-size:15px;padding:0 0 8px}
+  .afc-shape label{display:flex;gap:8px;align-items:flex-start;font-size:14px;padding:5px 0;cursor:pointer}
+  .afc-shape input{margin-top:4px;accent-color:var(--accent)}
+  .afc details{border-top:1px solid var(--line);padding:10px 0 4px;margin-top:10px}
+  .afc summary{cursor:pointer;font-weight:600;font-size:15px;padding:4px 0 10px}
+  .afc summary em{font-style:normal;font-weight:500;color:var(--muted);font-size:13px;margin-left:6px}
+  .afc-q{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);margin-bottom:12px}
+  .afc-wr{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;font-size:13px;color:var(--muted);margin-top:10px}
+  .afc-wr input{accent-color:var(--accent);width:100%}
+  .afc-wr b{font-variant-numeric:tabular-nums;color:var(--text);text-align:right}
+  .afc-verdict{border-top:3px solid var(--tc,var(--accent));padding-top:10px}
+  .afc-k{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .afc-verdict b{display:block;font-size:clamp(26px,3.4vw,34px);letter-spacing:-.02em;line-height:1.15;margin:2px 0;color:var(--tc)}
+  .afc-status{font-size:14px;color:var(--muted)}
+  .afc-ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;list-style:none;margin:6px 0 4px;padding:0}
+  .afc-ladder li{font-size:11px;font-weight:600;text-align:center;padding:8px 2px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--muted);line-height:1.2}
+  .afc-ladder li.now{background:var(--tc);border-color:var(--tc);color:#fff}
+  .afc-ladder li.target{border:2px dashed var(--tc);color:var(--text)}
+  .afc-dims{display:grid;gap:6px;margin:4px 0}
+  .afc-dim{display:grid;grid-template-columns:110px 1fr 34px;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+  .afc-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+  .afc-bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+  .afc-dim b{font-variant-numeric:tabular-nums;color:var(--text);text-align:right}
+  .afc-out h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:8px 0 0}
+  .afc-out ul{margin:0;padding-left:18px;font-size:14px}
+  .afc-out li{margin:3px 0}
+  .afc-out li.down{color:var(--muted)}
+  .afc-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+  .afc-msg{font-size:13px;color:var(--muted)}
+  @media (max-width:760px){.afc-grid{grid-template-columns:1fr}.afc-out{position:static;order:-1}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="../">Lakshmi Prasanna</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="../#work">Work</a></li>
+        <li><a href="../#builds">Prototypes</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="project" id="ai-fit-check" aria-labelledby="afc-h">
+    <div class="wrap">
+      <div class="crumbs"><a href="../#builds">← All prototypes</a><a href="https://github.com/LakshmiPrasanna93/ai-fit-check">Code on GitHub →</a></div>
+      <p class="eyebrow">Prototype · AI product judgement</p>
+      <h1 id="afc-h">AI Fit Check: should this feature be AI at all?</h1>
+      <p class="sub">Most AI feature ideas arrive with the answer already decided: "let's add AI." The harder product call is what kind of solution the problem needs. Sometimes that's a better page, sometimes a rule, a classic model, an assistant with a person in the loop, or, rarely, an agent that acts on its own. AI Fit Check scores a feature on value, data, risk and cost, applies four hard gates, and recommends the lowest tier that does the job, along with what is blocking a higher one and what would unlock it.</p>
+      <div class="stats afc-stats" role="list">
+        <div class="stat" role="listitem"><b>5</b><span>tiers, from No AI to a fully autonomous agent</span></div>
+        <div class="stat" role="listitem"><b>4</b><span>hard gates that override the weighted score</span></div>
+        <div class="stat" role="listitem"><b>8</b><span>B2B SaaS scenarios, two of them interactive twists</span></div>
+        <div class="stat" role="listitem"><b>15/15</b><span>tests pass on the scoring engine</span></div>
+      </div>
+
+      <div class="card afc" id="afc">
+        <div class="afc-top">
+          <label class="afc-pick">Scenario
+            <select id="afc-scen" aria-label="Choose a scenario"></select>
+          </label>
+          <p class="afc-blurb" id="afc-blurb"></p>
+        </div>
+        <div class="afc-twist" id="afc-twist" hidden>
+          <span id="afc-twist-label"></span>
+          <div class="afc-seg" id="afc-twist-opts" role="group"></div>
+        </div>
+        <div class="afc-grid">
+          <form class="afc-in" id="afc-form" onsubmit="return false">
+            <fieldset class="afc-shape">
+              <legend>What does the feature have to do?</legend>
+              <div id="afc-shapes"></div>
+            </fieldset>
+            <div id="afc-qs"></div>
+            <details class="afc-w">
+              <summary>Dimension weights</summary>
+              <div class="afc-seg" role="group" aria-label="Weight presets">
+                <button type="button" data-preset="balanced">Balanced</button>
+                <button type="button" data-preset="cost">Cost-first</button>
+                <button type="button" data-preset="risk">Risk-first</button>
+              </div>
+              <div id="afc-weights"></div>
+            </details>
+          </form>
+          <div class="afc-out" aria-live="polite">
+            <div class="afc-verdict">
+              <span class="afc-k">Recommended now</span>
+              <b id="afc-tier"></b>
+              <span class="afc-status" id="afc-status"></span>
+            </div>
+            <ol class="afc-ladder" id="afc-ladder" aria-label="Tiers"></ol>
+            <div class="afc-dims" id="afc-dims"></div>
+            <h4>Top blockers</h4>
+            <ul id="afc-blockers"></ul>
+            <h4>What would change the verdict</h4>
+            <ul id="afc-whatif"></ul>
+            <div class="afc-row">
+              <button type="button" class="afc-btn" id="afc-copy">Copy verdict memo</button>
+              <span class="afc-msg" id="afc-msg"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fcols" style="margin-top:28px">
+        <div><h4>Key decisions</h4><ul>
+          <li>A tier ladder, not yes/no: "use AI?" is the wrong question</li>
+          <li>Hard gates beat weights: a high average can't buy past a risk the business won't take</li>
+          <li>Every verdict names what would change it, so a "not yet" becomes a plan</li></ul></div>
+        <div><h4>What the scenarios show</h4><p>Only one of the eight lands on Agent. The same admin copilot is an assist while it suggests changes and drops to Rules once it applies them unreviewed. Ticket routing moves from Rules to Classic ML once there is a labelled set, and support reply drafts fall from GenAI assist to Rules when you weight cost first.</p></div>
+        <div><h4>How I tested it</h4><p>15/15 unit tests on the engine: every gate, the fallback path, weight sensitivity, both twists, and a check that each suggested change really flips the verdict when applied.</p></div>
+      </div>
+      <div class="btns" style="margin-top:24px">
+        <a class="btn primary" href="https://github.com/LakshmiPrasanna93/ai-fit-check">View the repo</a>
+        <a class="btn" href="https://github.com/LakshmiPrasanna93/ai-fit-check/blob/main/docs/DECISIONS.md">Read the decision log</a>
+      </div>
+      <p class="sub" style="margin-top:16px;font-size:15px">Scenarios are synthetic and generic. Everything runs in your browser; nothing you enter is sent anywhere.</p>
+    </div>
+  </section>
+</main>
+
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>Open to conversations about AI product management, agent design and B2B SaaS platforms.</p>
+    <div class="contact">
+      <a class="btn primary" href="mailto:lakshmi.dsce@gmail.com">Email me</a>
+      <a class="btn" href="../Lakshmi_Prasanna_Resume.pdf">Resume (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/lakshmi-prasanna-33449879/">LinkedIn</a>
+      <a class="btn" href="https://github.com/LakshmiPrasanna93">GitHub</a>
+    </div>
+    <p style="margin-top:40px">© 2026 Lakshmi Prasanna · Plain HTML/CSS on GitHub Pages. <a href="https://github.com/LakshmiPrasanna93/LakshmiPrasanna93.github.io">How I built this</a></p>
+  </div>
+</footer>
+<script>
+// AI Fit Check: scoring engine. No UI code, so it runs in the browser and in Node tests.
+(function (root) {
+  'use strict';
+
+  const TIERS = ['No AI', 'Rules', 'Classic ML', 'GenAI assist', 'Agent'];
+  const NO_AI = 0, RULES = 1, ML = 2, GENAI = 3, AGENT = 4;
+
+  // Minimum weighted score (1–5) for each tier. Rules and No AI have none.
+  const MIN_SCORE = { 2: 3.0, 3: 3.3, 4: 3.6 };
+
+  // What the feature has to do decides the highest tier that makes sense.
+  const SHAPES = [
+    { id: 'lookup',   label: 'Return an answer that is fixed or can be looked up', tier: NO_AI },
+    { id: 'decision', label: 'Make a yes/no call against clear thresholds',        tier: RULES },
+    { id: 'predict',  label: 'Predict, score or classify from structured history', tier: ML },
+    { id: 'language', label: 'Read or write language: summarise, draft, interpret', tier: GENAI },
+    { id: 'workflow', label: 'Carry out multi-step actions across systems',       tier: AGENT },
+  ];
+
+  // If the target tier is blocked, step down along this path.
+  const FALLBACK = {
+    lookup: [NO_AI],
+    decision: [RULES],
+    predict: [ML, RULES],
+    language: [GENAI, RULES],
+    workflow: [AGENT, GENAI, RULES],
+  };
+
+  const DIMS = [
+    { id: 'value', label: 'Value fit' },
+    { id: 'data',  label: 'Data and evals' },
+    { id: 'risk',  label: 'Risk' },
+    { id: 'ops',   label: 'Cost and ops' },
+  ];
+
+  // 12 questions, 3 per dimension. Every answer scores 1–5, where 5 is always the
+  // answer that makes AI easier to justify (so for risk, 5 = safest).
+  const QUESTIONS = [
+    { id: 'v_pain', dim: 'value', short: 'User pain', q: 'How painful is the problem today?',
+      opts: ['Nice to have', 'Minor friction', 'A noticeable time sink', 'A frequent blocker', 'A top customer complaint'] },
+    { id: 'v_lift', dim: 'value', short: 'Lift over a non-AI fix', q: 'How much better is AI than the best non-AI fix (better UX, a rule, a report)?',
+      opts: ['No better', 'Slightly better', 'Meaningfully better', 'Much better', 'Only AI can do it'] },
+    { id: 'v_freq', dim: 'value', short: 'How often it is used', q: 'How often will people use it?',
+      opts: ['A few times a year', 'Monthly', 'Weekly', 'Daily', 'Many times a day'] },
+
+    { id: 'd_data', dim: 'data', short: 'Data to build on', q: 'Is there data to build and ground it?',
+      opts: ['None', 'Scattered and unlabelled', 'Exists but messy', 'Clean and accessible', 'Clean, labelled and historical'] },
+    { id: 'd_golden', dim: 'data', short: 'Golden set', q: 'Can you build a golden set of known-good answers to test against?',
+      opts: ['No', 'Only with great effort', 'About 50 examples', '200 or more examples', 'One already exists'] },
+    { id: 'd_measure', dim: 'data', short: 'Measurable quality', q: 'How measurable is a "good" answer?',
+      opts: ['Purely subjective', 'Needs expert judgement', 'A rubric works', 'Mostly objective', 'Exact match or a clear label'] },
+
+    { id: 'r_cost', dim: 'risk', short: 'Cost of a wrong answer', q: 'What does a wrong answer cost (money, access, legal or compliance)?',
+      opts: ['Severe', 'High', 'Moderate', 'Low', 'Trivial'] },
+    { id: 'r_review', dim: 'risk', short: 'Human review', q: 'Does a person review the output before it takes effect?',
+      opts: ['No, it acts directly', 'Rarely', 'Sometimes', 'Usually', 'Always, it is only a suggestion'] },
+    { id: 'r_reverse', dim: 'risk', short: 'Reversibility', q: 'How easy is it to undo a wrong action?',
+      opts: ['Irreversible', 'Costly to undo', 'Can be undone with effort', 'One-click undo', 'Nothing to undo'] },
+
+    { id: 'o_econ', dim: 'ops', short: 'Unit economics', q: 'Does the running cost work at the expected volume?',
+      opts: ['Clearly not', 'Unclear', 'Roughly break-even', 'Comfortably', 'Cost is negligible'] },
+    { id: 'o_latency', dim: 'ops', short: 'Latency needs', q: 'How fast must it respond?',
+      opts: ['Instantly (under 200 ms)', 'Under a second', 'A few seconds', 'Minutes are fine', 'Async or overnight'] },
+    { id: 'o_team', dim: 'ops', short: 'Team and monitoring', q: 'Can the team monitor and maintain it?',
+      opts: ['No AI skills or monitoring', 'Limited', 'Some', 'Solid', 'Mature evals and monitoring in place'] },
+  ];
+
+  const QMAP = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+  const WEIGHT_PRESETS = {
+    balanced: { value: 25, data: 25, risk: 25, ops: 25 },
+    cost:     { value: 15, data: 15, risk: 15, ops: 55 },
+    risk:     { value: 15, data: 15, risk: 55, ops: 15 },
+  };
+
+  function clampScore(x) {
+    const n = Math.round(Number(x));
+    return Number.isFinite(n) ? Math.min(5, Math.max(1, n)) : 1;
+  }
+
+  function dimAverages(ans) {
+    const out = {};
+    for (const d of DIMS) {
+      const qs = QUESTIONS.filter(q => q.dim === d.id);
+      out[d.id] = qs.reduce((s, q) => s + clampScore(ans[q.id]), 0) / qs.length;
+    }
+    return out;
+  }
+
+  function weightedScore(avgs, weights) {
+    let tw = 0, ts = 0;
+    for (const d of DIMS) {
+      const w = Math.max(0, Number(weights && weights[d.id]) || 0);
+      tw += w; ts += w * avgs[d.id];
+    }
+    if (tw === 0) return DIMS.reduce((s, d) => s + avgs[d.id], 0) / DIMS.length;
+    return ts / tw;
+  }
+
+  // Each check returns null when it passes, or a reason when it fails.
+  function checkTier(tier, a, avgs, score) {
+    const fails = [];
+    if (tier === RULES || tier === NO_AI) return fails;
+    if (tier === ML) {
+      if (a.d_data < 3) fails.push({ gate: 'data', text: 'Classic ML needs usable historical data (data score is ' + a.d_data + '/5)' });
+      if (a.d_golden < 3) fails.push({ gate: 'evals', text: 'No labelled examples to train and test on' });
+      if (a.d_measure < 3) fails.push({ gate: 'evals', text: 'There is no clear label to predict' });
+    }
+    if (tier === GENAI || tier === AGENT) {
+      if (a.d_golden < 3) fails.push({ gate: 'evals', text: 'No golden set, so quality cannot be measured before launch' });
+    }
+    if (tier === GENAI && a.r_review < 3) {
+      fails.push({ gate: 'review', text: 'An assist needs a person in the loop, but nobody reviews the output' });
+    }
+    if (tier === AGENT) {
+      if (avgs.risk < 4) fails.push({ gate: 'agent-risk', text: 'An agent needs a risk score of 4 or more (it is ' + avgs.risk.toFixed(1) + ')' });
+      if (avgs.ops < 4) fails.push({ gate: 'agent-ops', text: 'An agent needs a cost and ops score of 4 or more (it is ' + avgs.ops.toFixed(1) + ')' });
+    }
+    if (MIN_SCORE[tier] && score < MIN_SCORE[tier]) {
+      fails.push({ gate: 'score', text: TIERS[tier] + ' needs a weighted score of ' + MIN_SCORE[tier].toFixed(1) + ' (it is ' + score.toFixed(2) + ')' });
+    }
+    return fails;
+  }
+
+  function normalise(input) {
+    const a = {};
+    for (const q of QUESTIONS) a[q.id] = clampScore(input.answers ? input.answers[q.id] : undefined);
+    const shape = SHAPES.find(s => s.id === input.shape) ? input.shape : 'language';
+    return { a, shape, weights: input.weights || WEIGHT_PRESETS.balanced };
+  }
+
+  // Core decision, without the explanation.
+  function decide(input) {
+    const { a, shape, weights } = normalise(input);
+    const avgs = dimAverages(a);
+    const score = weightedScore(avgs, weights);
+    const target = SHAPES.find(s => s.id === shape).tier;
+    const gates = [];
+
+    // Gate 1: no real value over a non-AI fix means no AI, whatever the shape.
+    if (target === NO_AI) {
+      gates.push({ gate: 'shape', text: 'The answer is fixed or can be looked up, so a better flow or page solves it' });
+      return { tier: NO_AI, target, score, avgs, gates, shape };
+    }
+    if (avgs.value < 2 || a.v_lift === 1) {
+      gates.push({ gate: 'value', text: a.v_lift === 1
+        ? 'AI is no better than a non-AI fix'
+        : 'Value fit is too low to justify AI (' + avgs.value.toFixed(1) + '/5)' });
+      return { tier: NO_AI, target, score, avgs, gates, shape };
+    }
+
+    // Gate 2: a costly wrong answer that nobody reviews is capped at Rules.
+    const riskCap = a.r_cost <= 2 && a.r_review <= 2;
+    if (riskCap) gates.push({ gate: 'risk-cap', text: 'A wrong answer is costly and nobody reviews it, so it is capped at Rules' });
+
+    let tier = RULES;
+    for (const t of FALLBACK[shape]) {
+      if (riskCap && t > RULES) continue;
+      const fails = checkTier(t, a, avgs, score);
+      if (fails.length === 0) { tier = t; break; }
+      if (t > RULES) gates.push(...fails.map(f => ({ ...f, tier: t })));
+    }
+    return { tier, target, score, avgs, gates, shape };
+  }
+
+  // Single-answer changes that would move the verdict, in either direction.
+  function whatIf(input, base) {
+    const { a } = normalise(input);
+    const ups = [], downs = [];
+    for (const q of QUESTIONS) {
+      const cur = a[q.id];
+      for (let v = cur + 1; v <= 5; v++) {
+        const r = decide({ ...input, answers: { ...a, [q.id]: v } });
+        if (r.tier > base.tier) { ups.push({ id: q.id, from: cur, to: v, tier: r.tier, steps: v - cur }); break; }
+      }
+      for (let v = cur - 1; v >= 1; v--) {
+        const r = decide({ ...input, answers: { ...a, [q.id]: v } });
+        if (r.tier < base.tier) { downs.push({ id: q.id, from: cur, to: v, tier: r.tier, steps: cur - v }); break; }
+      }
+    }
+    ups.sort((x, y) => y.tier - x.tier || x.steps - y.steps);
+    downs.sort((x, y) => x.steps - y.steps || x.tier - y.tier);
+    return { ups: ups.slice(0, 3), downs: downs.slice(0, 2) };
+  }
+
+  function evaluate(input) {
+    const { a } = normalise(input);
+    const r = decide(input);
+    const seen = new Set();
+    const blockers = [];
+    for (const g of r.gates) {
+      if (seen.has(g.text)) continue;
+      seen.add(g.text); blockers.push(g.text);
+    }
+    // Fill to three with the weakest answers.
+    // For a No AI verdict only the value answers matter; the rest would be noise.
+    const GATE_QS = { 'risk-cap': ['r_cost', 'r_review'], evals: ['d_golden', 'd_measure'], data: ['d_data'], review: ['r_review'], value: ['v_pain', 'v_lift', 'v_freq'] };
+    const covered = new Set(r.gates.flatMap(g => GATE_QS[g.gate] || []));
+    const weak = QUESTIONS.filter(q => (r.tier !== 0 || q.dim === 'value') && !covered.has(q.id))
+      .map(q => ({ q, v: a[q.id] })).filter(x => x.v <= 2).sort((x, y) => x.v - y.v);
+    for (const w of weak) {
+      if (blockers.length >= 3) break;
+      blockers.push('Weak answer on ' + w.q.short.charAt(0).toLowerCase() + w.q.short.slice(1) + ': "' + w.q.opts[w.v - 1] + '"');
+    }
+    const wi = whatIf(input, r);
+    return {
+      tier: r.tier,
+      tierName: TIERS[r.tier],
+      target: r.target,
+      targetName: TIERS[r.target],
+      ready: r.tier === r.target,
+      score: r.score,
+      avgs: r.avgs,
+      blockers: blockers.slice(0, 3),
+      ups: wi.ups.map(u => ({ ...u, text: 'Move "' + QMAP[u.id].short + '" to "' + QMAP[u.id].opts[u.to - 1] + '" → ' + TIERS[u.tier] })),
+      downs: wi.downs.map(d => ({ ...d, text: 'If "' + QMAP[d.id].short + '" drops to "' + QMAP[d.id].opts[d.to - 1] + '" → ' + TIERS[d.tier] })),
+    };
+  }
+
+  function memo(name, input, res) {
+    const L = [];
+    L.push('# AI Fit Check: ' + (name || 'Untitled feature'));
+    L.push('');
+    L.push('**Recommended now:** ' + res.tierName + (res.ready ? ' (ready)' : ' · **Target:** ' + res.targetName + ' (not yet)'));
+    L.push('**Weighted score:** ' + res.score.toFixed(2) + ' / 5');
+    L.push('');
+    L.push('| Dimension | Score | Weight |');
+    L.push('|---|---:|---:|');
+    for (const d of DIMS) L.push('| ' + d.label + ' | ' + res.avgs[d.id].toFixed(1) + ' | ' + (input.weights ? input.weights[d.id] : 25) + '% |');
+    L.push('');
+    L.push('## Top blockers');
+    if (res.blockers.length) res.blockers.forEach(b => L.push('- ' + b)); else L.push('- None');
+    L.push('');
+    L.push('## What would change the verdict');
+    if (res.ups.length) res.ups.forEach(u => L.push('- ' + u.text));
+    else if (!res.ready) L.push('- No single change is enough. Several answers have to improve together.');
+    res.downs.forEach(d => L.push('- Risk: ' + d.text));
+    if (!res.ups.length && !res.downs.length && res.ready) L.push('- The verdict is stable against any single change.');
+    return L.join('\n');
+  }
+
+  const SCENARIOS = [
+    { id: 'status-bot', name: 'Order and ticket status chatbot', expect: 'No AI',
+      blurb: 'A chatbot that answers "where is my order / ticket?"',
+      shape: 'lookup', answers: { v_pain: 3, v_lift: 1, v_freq: 4, d_data: 4, d_golden: 4, d_measure: 5, r_cost: 4, r_review: 3, r_reverse: 5, o_econ: 3, o_latency: 2, o_team: 3 } },
+    { id: 'auto-suspend', name: 'Auto-suspend accounts on suspicious login', expect: 'Rules',
+      blurb: 'A model that spots unusual logins and locks the account on its own.',
+      shape: 'predict', answers: { v_pain: 4, v_lift: 3, v_freq: 3, d_data: 4, d_golden: 4, d_measure: 4, r_cost: 1, r_review: 1, r_reverse: 2, o_econ: 4, o_latency: 2, o_team: 3 } },
+    { id: 'churn', name: 'Churn-risk scoring for customer success', expect: 'Classic ML',
+      blurb: 'A weekly risk score per account, for customer success managers to act on.',
+      shape: 'predict', answers: { v_pain: 4, v_lift: 4, v_freq: 3, d_data: 4, d_golden: 4, d_measure: 5, r_cost: 4, r_review: 5, r_reverse: 5, o_econ: 5, o_latency: 5, o_team: 3 } },
+    { id: 'reply-drafts', name: 'Draft replies for support agents', expect: 'GenAI assist',
+      blurb: 'Drafts a reply to each ticket; the agent edits and sends it. Try the cost-first weights.',
+      shape: 'language', answers: { v_pain: 4, v_lift: 4, v_freq: 5, d_data: 4, d_golden: 3, d_measure: 3, r_cost: 3, r_review: 5, r_reverse: 4, o_econ: 2, o_latency: 3, o_team: 3 } },
+    { id: 'scheduler', name: 'Internal meeting-scheduling agent', expect: 'Agent',
+      blurb: 'Finds a slot across calendars and books internal meetings by itself.',
+      shape: 'workflow', answers: { v_pain: 3, v_lift: 4, v_freq: 4, d_data: 4, d_golden: 3, d_measure: 4, r_cost: 5, r_review: 3, r_reverse: 5, o_econ: 4, o_latency: 4, o_team: 4 } },
+    { id: 'provisioning', name: 'Autonomous user provisioning', expect: 'Not yet: Agent',
+      blurb: 'Creates users and assigns roles and access from an HR feed, end to end.',
+      shape: 'workflow', answers: { v_pain: 5, v_lift: 4, v_freq: 4, d_data: 4, d_golden: 3, d_measure: 4, r_cost: 1, r_review: 3, r_reverse: 2, o_econ: 4, o_latency: 4, o_team: 3 } },
+    { id: 'copilot', name: 'Admin-settings copilot', expect: 'GenAI assist ↔ Not yet: Agent',
+      blurb: 'Same feature, two levels of autonomy. Flip the toggle and watch the verdict move.',
+      shape: 'language', answers: { v_pain: 3, v_lift: 4, v_freq: 3, d_data: 4, d_golden: 3, d_measure: 3, r_cost: 3, r_review: 5, r_reverse: 4, o_econ: 4, o_latency: 3, o_team: 3 },
+      twist: { label: 'What does the copilot do?', options: [
+        { label: 'Suggests changes', shape: 'language', answers: { r_cost: 3, r_review: 5, r_reverse: 4 } },
+        { label: 'Applies changes itself', shape: 'workflow', answers: { r_cost: 2, r_review: 1, r_reverse: 2 } },
+      ] } },
+    { id: 'routing', name: 'Support ticket routing: the unlock path', expect: 'Rules → Classic ML',
+      blurb: 'Routing starts as rules because nothing is labelled. Add a labelled set and see what unlocks.',
+      shape: 'predict', answers: { v_pain: 4, v_lift: 4, v_freq: 5, d_data: 3, d_golden: 1, d_measure: 3, r_cost: 4, r_review: 3, r_reverse: 5, o_econ: 5, o_latency: 3, o_team: 3 },
+      twist: { label: 'Labelled data', options: [
+        { label: 'No labelled tickets', answers: { d_golden: 1, d_measure: 3 } },
+        { label: '500 labelled tickets', answers: { d_golden: 4, d_measure: 4 } },
+      ] } },
+  ];
+
+  const api = { TIERS, SHAPES, DIMS, QUESTIONS, WEIGHT_PRESETS, MIN_SCORE, SCENARIOS, evaluate, decide, memo, dimAverages, weightedScore };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.AFC = api;
+})(this);
+</script>
+<script>
+(function () {
+  'use strict';
+  const E = window.AFC;
+  const $ = s => document.querySelector(s);
+  const el = (tag, attrs, text) => {
+    const n = document.createElement(tag);
+    for (const k in attrs || {}) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const TIER_VARS = ['var(--t0)', 'var(--t1)', 'var(--t2)', 'var(--t3)', 'var(--t4)'];
+  const BLANK = { id: 'own', name: 'Your own feature', blurb: 'Answer the questions for a feature you are weighing up.', shape: 'language',
+    answers: Object.fromEntries(E.QUESTIONS.map(q => [q.id, 3])) };
+
+  const state = { scen: null, twist: 0, shape: 'language', answers: {}, weights: { ...E.WEIGHT_PRESETS.balanced } };
+
+  // Scenario picker
+  const pick = $('#afc-scen');
+  E.SCENARIOS.concat([BLANK]).forEach((s, i) => {
+    const o = el('option', { value: s.id }, (i < E.SCENARIOS.length ? (i + 1) + '. ' : '') + s.name);
+    pick.appendChild(o);
+  });
+
+  // Shape radios
+  E.SHAPES.forEach(s => {
+    const l = el('label');
+    const r = el('input', { type: 'radio', name: 'afc-shape', value: s.id });
+    r.addEventListener('change', () => { state.shape = s.id; render(); });
+    l.append(r, el('span', null, s.label));
+    $('#afc-shapes').appendChild(l);
+  });
+
+  // Questions, grouped by dimension
+  E.DIMS.forEach((d, i) => {
+    const det = el('details', { 'data-dim': d.id });
+    if (i === 0) det.open = true;
+    const sum = el('summary', null, d.label);
+    sum.appendChild(el('em', { id: 'afc-sum-' + d.id }));
+    det.appendChild(sum);
+    E.QUESTIONS.filter(q => q.dim === d.id).forEach(q => {
+      const lab = el('label', { class: 'afc-q' }, q.q);
+      const sel = el('select', { id: 'afc-' + q.id });
+      q.opts.forEach((t, k) => sel.appendChild(el('option', { value: String(k + 1) }, t)));
+      sel.addEventListener('change', () => { state.answers[q.id] = Number(sel.value); render(); });
+      lab.appendChild(sel);
+      det.appendChild(lab);
+    });
+    $('#afc-qs').appendChild(det);
+  });
+
+  // Weights
+  E.DIMS.forEach(d => {
+    const row = el('label', { class: 'afc-wr' });
+    const r = el('input', { type: 'range', min: '0', max: '60', step: '5', id: 'afc-w-' + d.id, 'aria-label': d.label + ' weight' });
+    r.addEventListener('input', () => { state.weights[d.id] = Number(r.value); render(); });
+    row.append(el('span', null, d.label), r, el('b', { id: 'afc-wv-' + d.id }));
+    $('#afc-weights').appendChild(row);
+  });
+  document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+    state.weights = { ...E.WEIGHT_PRESETS[b.dataset.preset] };
+    render();
+  }));
+
+  function scenario(id) { return E.SCENARIOS.find(s => s.id === id) || BLANK; }
+
+  function load(id) {
+    const s = scenario(id);
+    state.scen = s; state.twist = 0;
+    state.shape = s.shape;
+    state.answers = { ...s.answers };
+    if (s.twist) applyTwist(0, false);
+    $('#afc-blurb').textContent = s.blurb;
+    $('.afc-w').open = s.id === 'reply-drafts';
+    const tw = $('#afc-twist');
+    tw.hidden = !s.twist;
+    const box = $('#afc-twist-opts');
+    box.innerHTML = '';
+    if (s.twist) {
+      $('#afc-twist-label').textContent = s.twist.label;
+      s.twist.options.forEach((o, i) => {
+        const b = el('button', { type: 'button' }, o.label);
+        b.addEventListener('click', () => applyTwist(i, true));
+        box.appendChild(b);
+      });
+    }
+    render();
+  }
+
+  function applyTwist(i, rerender) {
+    const o = state.scen.twist.options[i];
+    state.twist = i;
+    if (o.shape) state.shape = o.shape;
+    Object.assign(state.answers, o.answers || {});
+    if (rerender) render();
+  }
+
+  function render() {
+    // Inputs
+    document.querySelectorAll('input[name="afc-shape"]').forEach(r => { r.checked = r.value === state.shape; });
+    E.QUESTIONS.forEach(q => { $('#afc-' + q.id).value = String(state.answers[q.id]); });
+    E.DIMS.forEach(d => { $('#afc-w-' + d.id).value = state.weights[d.id]; });
+    const tw = state.weights; const total = E.DIMS.reduce((s, d) => s + tw[d.id], 0) || 1;
+    E.DIMS.forEach(d => { $('#afc-wv-' + d.id).textContent = Math.round(100 * tw[d.id] / total) + '%'; });
+    document.querySelectorAll('[data-preset]').forEach(b => {
+      const p = E.WEIGHT_PRESETS[b.dataset.preset];
+      b.setAttribute('aria-pressed', String(E.DIMS.every(d => p[d.id] === tw[d.id])));
+    });
+    document.querySelectorAll('#afc-twist-opts button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === state.twist)));
+
+    // Result
+    const input = { shape: state.shape, answers: state.answers, weights: normWeights() };
+    const r = E.evaluate(input);
+    const box = $('#afc');
+    box.style.setProperty('--tc', TIER_VARS[r.tier]);
+    $('#afc-tier').textContent = r.tierName;
+    $('#afc-status').textContent = r.ready
+      ? 'Ready · weighted score ' + r.score.toFixed(2) + ' / 5'
+      : 'Not yet: ' + r.targetName + ' · weighted score ' + r.score.toFixed(2) + ' / 5';
+
+    const lad = $('#afc-ladder'); lad.innerHTML = '';
+    E.TIERS.forEach((t, i) => {
+      const li = el('li', null, t);
+      if (i === r.tier) { li.className = 'now'; li.setAttribute('aria-current', 'true'); }
+      else if (i === r.target) li.className = 'target';
+      lad.appendChild(li);
+    });
+
+    const dims = $('#afc-dims'); dims.innerHTML = '';
+    E.DIMS.forEach(d => {
+      const v = r.avgs[d.id];
+      const row = el('div', { class: 'afc-dim' });
+      const bar = el('div', { class: 'afc-bar', role: 'img', 'aria-label': d.label + ' ' + v.toFixed(1) + ' out of 5' });
+      const fill = el('i'); fill.style.width = (v / 5 * 100) + '%'; bar.appendChild(fill);
+      row.append(el('span', null, d.label), bar, el('b', null, v.toFixed(1)));
+      dims.appendChild(row);
+      $('#afc-sum-' + d.id).textContent = v.toFixed(1) + ' / 5';
+    });
+
+    const bl = $('#afc-blockers'); bl.innerHTML = '';
+    if (r.blockers.length) r.blockers.forEach(b => bl.appendChild(el('li', null, b)));
+    else bl.appendChild(el('li', null, 'None. Every gate for this tier passes.'));
+
+    const wi = $('#afc-whatif'); wi.innerHTML = '';
+    r.ups.forEach(u => wi.appendChild(el('li', null, u.text)));
+    if (!r.ups.length && !r.ready) wi.appendChild(el('li', null, 'No single change is enough. Several answers have to improve together.'));
+    r.downs.forEach(d => wi.appendChild(el('li', { class: 'down' }, d.text)));
+    if (!wi.children.length) wi.appendChild(el('li', null, 'The verdict holds against any single change.'));
+    $('#afc-msg').textContent = '';
+    state.last = { input, r };
+  }
+
+  function normWeights() {
+    const t = E.DIMS.reduce((s, d) => s + state.weights[d.id], 0) || 1;
+    return Object.fromEntries(E.DIMS.map(d => [d.id, Math.round(100 * state.weights[d.id] / t)]));
+  }
+
+  pick.addEventListener('change', () => load(pick.value));
+  $('#afc-copy').addEventListener('click', () => {
+    const name = state.scen.name + (state.scen.twist ? ' (' + state.scen.twist.options[state.twist].label.toLowerCase() + ')' : '');
+    const text = E.memo(name, state.last.input, state.last.r);
+    const done = () => ($('#afc-msg').textContent = 'Copied as Markdown.');
+    const fail = () => ($('#afc-msg').textContent = 'Your browser blocked the copy.');
+    try { navigator.clipboard.writeText(text).then(done, fail); } catch (e) { fail(); }
+  });
+
+  load(E.SCENARIOS[0].id);
+})();
+</script>
+</body>
+</html>
