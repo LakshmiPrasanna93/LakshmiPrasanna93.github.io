@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Small Print</title>
 <meta name="description" content="Paste a rental or service contract and see the clauses that cost people money.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E🔎%3C/text%3E%3C/svg%3E">
@@ -14,23 +15,31 @@
   h1 { margin:0; line-height:1; font-size:15px; font-weight:400 } h1 b { font-size:clamp(54px,9vw,104px); letter-spacing:-.04em; margin-left:.08em }
   .intro { max-width:60ch; margin:10px 0 22px }
   h2 { font-size:24px; margin:0 0 10px }
-  button, textarea, input { font:inherit; color:inherit }
+  button, textarea, input, select { font:inherit; color:inherit }
   button { background:#fff; border:1.5px solid var(--ink); border-radius:3px; padding:8px 16px; cursor:pointer; font-weight:700 } button.go { background:var(--ink); color:#fff }
   :focus-visible { outline:3px solid #2b62ff; outline-offset:2px }
   textarea { width:100%; height:300px; border:1.5px solid var(--line); border-radius:3px; padding:16px; resize:vertical }
   .bar { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0 30px }
   .two { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr); gap:46px; align-items:start }
-  .doc { font-size:11px; line-height:1.55; color:var(--quiet) } .doc .ln { display:block; min-height:.7em }
+  .doc { font-size:13px; line-height:1.6; color:var(--quiet); white-space:pre-wrap; overflow-wrap:anywhere }
   .doc button { all:unset; cursor:pointer; display:inline; color:var(--ink); line-height:1.35; box-decoration-break:clone; -webkit-box-decoration-break:clone }
   .doc .l3 { font-size:25px; background:var(--hi); padding:0 4px } .doc .l2 { font-size:18px; border-bottom:3px solid var(--hi) } .doc .l1 { font-size:15px; border-bottom:1px solid var(--ink) }
   .doc .unsure { border-bottom-style:dashed }
   .doc button:focus-visible, .doc .on { outline:3px solid #2b62ff }
-  aside { position:sticky; top:20px }
+  .doc .yes { font-size:20px; line-height:1.4; color:var(--ink); background:var(--hi); cursor:pointer } .doc .yes button { background:var(--hi); padding:0; border-bottom:0 } .doc .yes .l2, .doc .yes .l1 { font-size:inherit }
+  .doc .head { color:var(--ink); font-weight:700 } .doc .unread { border-bottom:2px dashed var(--ink); color:var(--ink) } .doc .now { outline:2px solid var(--line); outline-offset:2px }
+  .role { margin:0 0 14px } select { border:1.5px solid var(--ink); border-radius:3px; padding:6px 10px; background:#fff; max-width:100% }
+  .ai { border:1.5px solid var(--ink); border-radius:3px; padding:14px 16px; margin:0 0 24px } .ai h2 { font-size:20px; margin:0 0 6px } .ai p { margin:0 0 10px } #stop { margin-top:4px } .ai .small { font-size:15px; color:var(--quiet) }
+  progress { width:100%; height:10px; accent-color:var(--ink); margin:0 0 10px }
+  ol { list-style:none; padding:0; margin:10px 0 0; max-height:320px; overflow:auto } ol li { border-top:1.5px solid var(--line); margin:0 } ol button { all:unset; box-sizing:border-box; display:block; width:100%; cursor:pointer; padding:9px 0; font-size:15px; line-height:1.4 } ol button:hover { text-decoration:underline } ol button:focus-visible { outline:3px solid #2b62ff; outline-offset:-3px }
+  [hidden] { display:none !important }
+  aside { position:sticky; top:20px; max-height:calc(100vh - 40px); overflow:auto }
+.tag { margin:0; font-size:15px; color:var(--quiet) }
   .card { border-top:4px solid var(--ink); padding:14px 0 18px } .card h3 { margin:0 0 4px; font-size:20px } .card p { margin:0 0 8px } .card q { font-style:italic }
   ul { padding-left:20px; margin:0 0 18px } li { margin-bottom:6px }
   .date { display:flex; flex-wrap:wrap; gap:10px; align-items:center } .date input { border:1.5px solid var(--line); border-radius:3px; padding:6px 10px }
   .warn { color:var(--quiet); max-width:70ch; margin-top:34px; font-size:15px }
-  @media (max-width:820px) { .two { grid-template-columns:1fr; gap:26px } aside { position:static } .doc { font-size:12px } .doc .l3 { font-size:21px } }
+  @media (max-width:820px) { .two { grid-template-columns:1fr; gap:26px } aside { position:static; max-height:none; order:-1 } .doc .l3 { font-size:21px } .doc .yes { font-size:18px } }
 </style>
 <style>.lp-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:8px 20px;font:600 14px/1.5 system-ui,sans-serif;border-bottom:1px solid rgba(128,128,128,.35)}.lp-bar a{color:inherit;padding:4px 0;text-underline-offset:3px}@media print{.lp-bar{display:none}}</style>
 </head>
@@ -38,7 +47,8 @@
 <nav class="lp-bar" aria-label="Project links"><a href="https://lakshmiprasanna93.github.io/#builds">← Portfolio</a><a href="https://github.com/LakshmiPrasanna93/small-print">Code on GitHub →</a></nav>
 <main>
   <h1>small <b>Print</b></h1>
-  <p class="intro">Paste an English rental agreement, gym contract or consumer terms of service. Common risk patterns grow; uncertain wording is marked for review. Nothing you paste leaves this page.</p>
+  <p class="intro">Paste an English rental agreement, gym contract or consumer terms of service. Lines worth a closer look grow. What you paste stays on this device.</p>
+  <p class="role"><label for="role">In this contract, I am the</label> <select id="role"></select></p>
   <div id="edit">
     <textarea id="text" aria-label="Your contract" placeholder="Paste the contract here" spellcheck="false" aria-describedby="input-error"></textarea>
     <p id="input-error" role="alert" hidden>Please paste the contract text first.</p>
@@ -46,11 +56,13 @@
   </div>
   <div id="view" hidden>
     <div class="bar"><button id="back">Paste another</button><button id="copy">Copy questions to ask</button></div>
-    <div class="two"><div class="doc" id="doc"></div><aside id="side" aria-live="polite"></aside></div>
+    <div class="two"><div class="doc" id="doc"></div><aside><div id="ai" class="ai"><div id="ai-body"></div><button id="stop" hidden>Stop</button><ol id="ai-list"></ol></div><div id="side" aria-live="polite"></div></aside></div>
   </div>
-  <p class="warn">It looks for common wording. It can miss clauses and it isn’t legal advice. For anything big, ask someone qualified to read the whole thing.</p>
+  <p class="warn"><strong>A small line isn’t a safe line.</strong> Both the wording rules and the AI can miss clauses, and neither notices when two clauses conflict. This isn’t legal advice. For anything big, ask someone qualified to read the whole thing.</p>
 </main>
 <script src="engine.js"></script>
+<script src="reader.js"></script>
+<script src="ai.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const SAMPLE = `RENTAL AGREEMENT (made-up example)
@@ -68,14 +80,14 @@ const SAMPLE = `RENTAL AGREEMENT (made-up example)
 12. The owner shall not be liable for loss or damage to the tenant's belongings.`;
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const nice = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-let r, end = '', verifiedNotice = false;
+let r, end = '', verifiedNotice = false, text = '', parts = [];
 function summary() {
   const top = r.found.filter((f) => f.level === 3).length, rest = r.found.length - top;
   const n = r.notice, plural = n && n.n !== 1 ? 's' : '';
   const noticeHelp = r.noticeStatus === 'ambiguous' ? 'More than one possible notice period or unclear scope was found. Check which provision and party apply. No date is calculated.' :
     r.noticeStatus === 'unsupported' ? 'The notice may use hours, business days, an unsupported language, or another unsupported duration. No date is calculated.' :
     r.noticeStatus === 'unresolved' ? 'Notice wording was found, but the exact duration is unclear. No date is calculated.' : '';
-  $('side').innerHTML = `<h2>${r.found.length ? `Review ${top || rest} part${(top || rest) === 1 ? '' : 's'} ${top ? 'first' : 'closely'}` : 'No recognised risk patterns matched'}</h2>
+  $('side').innerHTML = `<p class="tag">Wording rules</p><h2>${r.found.length ? `Review ${top || rest} part${(top || rest) === 1 ? '' : 's'} ${top ? 'first' : 'closely'}` : 'No recognised risk patterns matched'}</h2>
     <p>${r.found.length ? `${top && rest ? `Another ${rest} ${rest === 1 ? 'is' : 'are'} worth reviewing. ` : ''}Pick any enlarged line to read the question. A dashed underline means the wording may be protective, conditional or unclear.` : 'This does not mean the agreement is safe. The scan may miss costly clauses or unfamiliar wording.'}</p>
     ${r.warnings.length ? `<div class="card"><h3>Check before relying on this scan</h3><ul>${r.warnings.map((w) => `<li>${esc(w.text)}</li>`).join('')}</ul></div>` : ''}
     ${n ? `<div class="card"><h3>Possible notice deadline</h3><p>Detected ${n.n} ${n.unit}${plural} in this wording:</p><p><q>${esc(n.source)}</q></p>
@@ -90,37 +102,118 @@ function summary() {
     $('end').oninput = (e) => { end = e.target.value; show(); }; show();
   }
 }
+const numbers = (f) => { const n = [...f.money, ...f.percent, ...f.time.map((t) => t.text)]; return n.length ? `<p>Numbers in this line: ${esc(n.join(', '))}</p>` : ''; };
 function explain(i) {
   const f = r.found[i];
   summary();
-  $('side').insertAdjacentHTML('afterbegin', f.clauses.map((c) => `<div class="card"><h3>${esc(c.name)}</h3><p>${esc(c.plain)}</p><p>Ask: <q>${esc(c.ask)}</q></p></div>`).join('') + ([...f.facts.money, ...f.facts.percent, ...f.facts.time.map((t) => t.text)].length ? `<p>Numbers in this line: ${esc([...f.facts.money, ...f.facts.percent, ...f.facts.time.map((t) => t.text)].join(', '))}</p>` : ''));
+  $('side').insertAdjacentHTML('afterbegin', f.clauses.map((c) => `<div class="card"><h3>${esc(c.name)}</h3><p>${esc(c.plain)}</p><p>Ask: <q>${esc(c.ask)}</q></p></div>`).join('') + numbers(f.facts));
   document.querySelectorAll('.doc .on').forEach((b) => b.classList.remove('on'));
   document.querySelector(`.doc [data-i="${i}"]`).classList.add('on');
   if (innerWidth <= 820) $('side').scrollIntoView({ block: 'start' });
 }
+const words = (p) => text.slice(p.start, p.end).replace(/\s+/g, ' ').trim();
+const rulesIn = (p) => r.found.map((f, i) => ({ f, i })).filter(({ f }) => f.start >= p.start && f.end <= p.end);
+function explainPart(n) {
+  const p = parts[n], mine = rulesIn(p);
+  if (mine.length) explain(mine[0].i);
+  else {
+    summary();
+    $('side').insertAdjacentHTML('afterbegin', `<div class="card"><h3>${answers[n] === null ? 'The AI couldn’t read this' : 'Worth reading closely'}</h3><p><q>${esc(words(p))}</q></p><p>${answers[n] === null ? 'Read it yourself.' : 'The AI picked this line out. It doesn’t say why here, because it sometimes explains clauses backwards.'}</p>${numbers(Print.facts(words(p)))}<p>Ask: <q>What exactly does this mean for me, and when would it apply?</q></p></div>`);
+    document.querySelectorAll('.doc .on').forEach((b) => b.classList.remove('on'));
+  }
+  const s = document.querySelector(`.doc [data-p="${n}"]`);
+  s.classList.add('on'); s.scrollIntoView({ block: 'center' });
+}
+
+// The AI reading. ai.js decides where it runs, and the page looks the same everywhere.
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const SCORE = 'On 8 made-up contracts it picked out all 32 risky clauses, and also 9 of 32 harmless ones.';
+let place = { where: 'looking', message: '' }, answers = [], took = [], stop = null, state = 'idle', problem = '';
+function drawAI() {
+  const real = (list) => list.filter((p) => !p.heading).length, all = real(parts), done = real(parts.slice(0, answers.length));
+  const picked = answers.map((a, i) => a === true ? i : -1).filter((i) => i >= 0), failed = answers.map((a, i) => a === null ? i : -1).filter((i) => i >= 0);
+  const say = (m) => m ? `<p class="small">${esc(m)}</p>` : '';
+  let html = '', list = '';
+  if (state === 'reading' || state === 'done') {
+    const each = took.length ? took.reduce((a, b) => a + b, 0) / took.length : 20, left = Math.ceil(each * (all - done) / 60);
+    html = `<h2>${picked.length ? `The AI picked out ${plural(picked.length, 'part')}` : state === 'reading' ? 'The AI is reading…' : 'The AI picked nothing out'}</h2>`;
+    html += state === 'reading' ? `<progress value="${done}" max="${all || 1}" aria-label="Parts read"></progress><p class="small">${done} of ${all} parts read. ${left <= 1 ? 'About a minute left.' : `About ${left} minutes left.`}</p>`
+      : `<p class="small">${done < all ? `Stopped after ${done} of ${all} parts. Parts with a dashed line weren’t read.` : `All ${all} parts were read.`}${failed.length ? ` ${plural(failed.length, 'part')} couldn’t be read.` : ''}${picked.length ? '' : ' That doesn’t mean the contract is safe.'} ${SCORE}</p>${done < all ? '<p><button id="start">Read it again</button></p>' : ''}`;
+    html += say(problem); list = [...picked, ...failed].sort((a, b) => a - b).map((i) => { const w = words(parts[i]); return `<li><button data-go="${i}">${answers[i] === null ? 'Couldn’t be read: ' : ''}${esc(w.length > 110 ? w.slice(0, 107) + '…' : w)}</button></li>`; }).join('');
+  } else if (place.where === 'looking') html = '<h2>AI reading</h2><p class="small">Checking whether this device can run it…</p>';
+  else if (place.where === 'none') html = `<h2>AI reading isn’t available here</h2><p class="small">${esc(place.message)}</p>${place.setup ? '<p class="small"><a href="https://github.com/LakshmiPrasanna93/small-print#on-your-own-laptop">Set it up on your computer</a>. It’s this same page, free, with an AI that reads every line.</p>' : ''}<p class="small">The wording rules below still work, but they miss many clauses written in plain words.</p>`;
+  else html = `<h2>Have an AI read every line</h2><p>It catches plainly worded clauses that the rules below miss. It runs on this computer, so your contract isn’t sent anywhere.</p>
+    ${say(place.message)}${say(problem)}
+    <p><button class="go" id="start">Read with AI</button></p>`;
+  // Stop stays put while the rest is redrawn, so a click on it is never lost.
+  const at = document.activeElement?.dataset?.go;
+  $('ai-body').innerHTML = html; $('ai-list').innerHTML = list; $('stop').hidden = !stop;
+  if (at) document.querySelector(`#ai [data-go="${at}"]`)?.focus({ preventScroll: true });
+}
+function mark(i) {
+  const s = document.querySelector(`.doc [data-p="${i}"]`), a = answers[i];
+  s.className = a === true ? 'yes' : a === null || (a === undefined && state === 'done') ? (parts[i].heading ? 'head' : 'unread') : parts[i].heading ? 'head' : '';
+  if (state === 'reading' && i === answers.length) s.classList.add('now');
+}
+function reset() { stop?.abort(); stop = null; answers = []; took = []; state = 'idle'; problem = ''; }
+async function readWithAI() {
+  reset(); parts.forEach((_, i) => mark(i));
+  const mine = stop = new AbortController();
+  state = 'reading';
+  drawAI();
+  try {
+    await AI.read({ text, role: $('role').value, signal: mine.signal, send: (e) => {
+      if (mine !== stop) return;
+      if (e.type === 'part') { answers[e.i] = e.point; if (!parts[e.i].heading) took.push(e.seconds); mark(e.i); }
+      if (e.type !== 'done') { if (state === 'reading' && answers.length < parts.length) mark(answers.length); drawAI(); }
+    } });
+  } catch (e) { if (mine === stop) problem = e.message; }
+  if (mine === stop) finish();
+}
+function finish() {
+  stop = null; state = answers.length ? 'done' : 'idle';
+  parts.forEach((_, i) => mark(i)); drawAI();
+}
+$('ai').onclick = (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'start') readWithAI();
+  else if (b.id === 'stop') { const s = stop; finish(); s?.abort(); }
+  else if (b.dataset.go) explainPart(Number(b.dataset.go));
+};
+$('role').innerHTML = Object.entries(Reader.ROLES).map(([id, x]) => `<option value="${id}">${x.label}</option>`).join('');
+$('role').onchange = () => { if (state !== 'idle') { reset(); parts.forEach((_, i) => mark(i)); drawAI(); } };
 function read() {
-  const text = $('text').value;
-  if (!text.trim()) { $('input-error').hidden = false; $('text').setAttribute('aria-invalid', 'true'); $('text').focus(); return; }
+  const pasted = $('text').value.replace(/\r\n?/g, '\n');
+  if (!pasted.trim()) { $('input-error').hidden = false; $('text').setAttribute('aria-invalid', 'true'); $('text').focus(); return; }
   $('input-error').hidden = true; $('text').removeAttribute('aria-invalid');
   end = ''; verifiedNotice = false;
-  r = Print.read(text);
-  let html = '', at = 0;
-  r.found.forEach((f, i) => { html += esc(text.slice(at, f.start)) + `<button data-i="${i}" class="l${f.level}${f.clauses.every((c) => c.unsure) ? ' unsure' : ''}">${esc(text.slice(f.start, f.end))}</button>`; at = f.end; });
-  html += esc(text.slice(at));
-  $('doc').innerHTML = html.split('\n').map((l) => `<span class="ln">${l}</span>`).join('');
+  reset(); text = pasted; r = Print.read(text); parts = Reader.parts(text);
+  let html = '', at = 0, next = 0;
+  const upTo = (to) => { // the contract's words, with a button around each line the rules found
+    for (; next < r.found.length && r.found[next].end <= to; next++) {
+      const f = r.found[next];
+      html += esc(text.slice(at, f.start)) + `<button data-i="${next}" class="l${f.level}${f.clauses.every((c) => c.unsure) ? ' unsure' : ''}">${esc(text.slice(f.start, f.end))}</button>`; at = f.end;
+    }
+    html += esc(text.slice(at, to)); at = to;
+  };
+  parts.forEach((p, i) => { upTo(p.start); html += `<span data-p="${i}"${p.heading ? ' class="head"' : ''}>`; upTo(p.end); html += '</span>'; });
+  upTo(text.length);
+  $('doc').innerHTML = html;
   $('edit').hidden = true; $('view').hidden = false;
-  summary();
+  summary(); drawAI();
 }
-$('read').onclick = read;
+$('read').onclick = () => { read(); if (!$('view').hidden && place.where === 'laptop') readWithAI(); };
 $('sample').onclick = () => { $('text').value = SAMPLE; read(); };
-$('back').onclick = () => { $('view').hidden = true; $('edit').hidden = false; $('text').value = ''; end = ''; verifiedNotice = false; $('input-error').hidden = true; $('text').removeAttribute('aria-invalid'); $('text').focus(); };
-$('doc').onclick = (e) => { const b = e.target.closest('button'); if (b) explain(b.dataset.i); };
+$('back').onclick = () => { reset(); $('view').hidden = true; $('edit').hidden = false; $('text').value = ''; end = ''; verifiedNotice = false; $('input-error').hidden = true; $('text').removeAttribute('aria-invalid'); $('text').focus(); };
+$('doc').onclick = (e) => { const b = e.target.closest('button'); if (b) return explain(b.dataset.i); const p = e.target.closest('.yes, .unread'); if (p && answers.length) explainPart(Number(p.dataset.p)); };
 $('copy').onclick = async () => {
-  const q = Print.questions(r).map((x) => `${x.name}: ${x.ask}`).join('\n') || 'No questions found.';
+  const more = parts.filter((p, i) => answers[i] === true && !rulesIn(p).length).map((p) => `“${words(p)}” What exactly does this mean for me, and when would it apply?`);
+  const q = [...Print.questions(r).map((x) => `${x.name}: ${x.ask}`), ...more].join('\n') || 'No questions found.';
   try { await navigator.clipboard.writeText(q); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = 'Couldn’t copy'; }
   setTimeout(() => { $('copy').textContent = 'Copy questions to ask'; }, 1500);
 };
 $('text').value = SAMPLE; read();
+AI.find().then((p) => { place = p; drawAI(); });
 </script>
 </body>
 </html>
