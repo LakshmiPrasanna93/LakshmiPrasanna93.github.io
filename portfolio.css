@@ -175,7 +175,7 @@
 
 /* home page: use wide screens, and run sections together instead of stacking full-width bands */
 .nb{white-space:nowrap}
-.portfolio{--max:1400px}
+.portfolio,.portfolio-page{--max:1400px}
 .portfolio .side{display:grid;grid-template-columns:minmax(0,1fr);padding-block:40px 8px;row-gap:34px}
 .portfolio .side>section{padding:0;border:0}
 .portfolio .side #approach{padding:0;border:0}
@@ -198,7 +198,8 @@
   .portfolio .exp .old summary{grid-template-columns:184px minmax(0,1fr) auto;column-gap:24px}
   .portfolio .exp .old p{margin-left:208px}
 }
-@media(max-width:1448px){.portfolio .call>.wrap{margin-inline:24px}}
+@media(max-width:1399px){.portfolio .call>.wrap{margin-inline:24px}}
+@media(min-width:1100px){.portfolio-page .cgrid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.portfolio-page .ctext p,.portfolio-page .ctext ul{max-width:72ch}}
 @media(max-width:760px){
   .portfolio .side{padding-top:30px}
   .portfolio .call>.wrap{margin-inline:8px;padding:22px 14px}
