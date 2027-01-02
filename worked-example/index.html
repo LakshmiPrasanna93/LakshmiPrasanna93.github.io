@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked example: from AI idea to release · Lakshmi Prasanna</title>
+<meta name="description" content="How I would evaluate an AI feature that drafts customer support replies: should it use AI, does it pay back, and is it ready for customers?">
+<meta property="og:title" content="Worked example: from AI idea to release · Lakshmi Prasanna">
+<meta property="og:description" content="How I would evaluate an AI feature that drafts customer support replies: should it use AI, does it pay back, and is it ready for customers?">
+<meta property="og:image" content="https://lakshmiprasanna93.github.io/headshot.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23b4532a%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22system-ui%22 font-weight=%22700%22%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../site.css">
+<style>
+  /* Worked example */
+  .we h1{max-width:22ch}
+  .we .fcase+.fcase,.we .fcase+.we-final{margin-top:24px}
+  .we .fcase h2{font-size:24px;margin:4px 0 6px}
+  .we .btns{margin-top:18px}
+  .we .dtable td:first-child{font-weight:600}
+  .we-note{color:var(--muted);font-size:15px;margin:16px 0 0}
+  .we-note summary{cursor:pointer;font-weight:600}
+  .we-note p{margin:8px 0 0}
+  .we-final{border:2px solid var(--accent);border-radius:var(--radius);background:var(--surface);padding:28px}
+  .we-final .call{font-size:24px;font-weight:700;letter-spacing:-.015em;line-height:1.3;margin:0 0 18px}
+  .we h3.we-k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="../">Lakshmi Prasanna</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="../#work">Work</a></li>
+        <li><a href="../#builds">Prototypes</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="project we" aria-labelledby="we-h">
+    <div class="wrap">
+      <div class="crumbs"><a href="../#builds">← All prototypes</a></div>
+      <p class="eyebrow">Worked example · Hypothetical</p>
+      <h1 id="we-h">Should we ship AI-drafted support replies?</h1>
+      <p class="lead">A fictional company has 200 support agents answering order, refund and complaint tickets. The idea is that AI drafts each reply, and the agent edits and sends it. I take it through three decisions, and each one can stop it.</p>
+
+      <article class="fcase" id="step-fit">
+        <span class="tag">1. AI Fit Check</span>
+        <h2>Should we use AI at all?</h2>
+        <p class="ctx">Hypothesis: GenAI can write a useful first draft, as long as a person always sends the reply.</p>
+        <div class="fcols">
+          <div><h3 class="we-k">Why AI</h3><p>Every ticket is worded differently, so templates and rules cover only the common ones. Reading and writing language is the part that needs a model.</p></div>
+          <div><h3 class="we-k">Why not an agent</h3><p>A wrong refund answer costs money and trust. Drafting keeps most of the time saving, and a person still checks each reply.</p></div>
+          <div><h3 class="we-k">What is still weak</h3><p>The running cost is marked “unclear”. If cost is weighted first, the recommendation drops from GenAI to rules. That makes cost the next question.</p></div>
+        </div>
+        <p class="result"><b>Decision:</b> use GenAI to assist, not to act. A good fit is not release approval, so the cost and quality checks still come next.</p>
+        <div class="btns"><a class="btn" href="../ai-fit-check/">Try AI Fit Check ▶</a></div>
+        <p class="we-note">In the demo, choose scenario 4, “Draft replies for support agents”.</p>
+      </article>
+
+      <article class="fcase" id="step-cost">
+        <span class="tag">2. AI Run Calculator</span>
+        <h2>Does the business case justify the investment?</h2>
+        <p class="ctx">Year 1 costs about $172,000: $80,000 to build, $72,000 to operate and $20,000 to run the AI.</p>
+        <table class="dtable">
+          <caption>Year 1 depends on the time saved</caption>
+          <thead><tr><th scope="col">Time saved per agent</th><th scope="col">Estimated ROI, year 1</th><th scope="col">Payback</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Time saved per agent">3 hours a week (plan)</td><td data-label="Estimated ROI, year 1">47%</td><td data-label="Payback">Month 8</td></tr>
+            <tr><td data-label="Time saved per agent">2.5 hours a week</td><td data-label="Estimated ROI, year 1">22%</td><td data-label="Payback">Month 9</td></tr>
+            <tr><td data-label="Time saved per agent">2 hours a week</td><td data-label="Estimated ROI, year 1">−2%</td><td data-label="Payback">Not in year 1</td></tr>
+          </tbody>
+        </table>
+        <p class="we-note">ROI here is the estimated value of time freed up, not cash savings.</p>
+        <p class="result"><b>Decision:</b> worth a pilot, not a full rollout. The AI bill is only 12% of the cost. The real risk is the time saved, and nobody has measured it yet.</p>
+        <div class="btns"><a class="btn" href="../ai-run-calculator/">Try AI Run Calculator ▶</a></div>
+        <details class="we-note"><summary>Inputs to repeat this in the demo</summary>
+          <p><b>Workload:</b> 40 requests per active user a day, daily cap 80, 21 working days, 1 model call per request, 3,000 input and 250 output tokens per call. Setup: “Hosted API · large model”, unchanged.</p>
+          <p><b>Business case:</b> 200 eligible employees, adoption from 30% to 80% in 4 months, 3 hours saved a week, $30 loaded cost per hour, 40% of saved time becomes value. One-time costs add up to $80,000 and operations to $6,000 a month.</p></details>
+      </article>
+
+      <article class="fcase" id="step-release">
+        <span class="tag">3. Release Check</span>
+        <h2>Is the product ready for customers?</h2>
+        <p class="ctx">The bar assumes a busy agent might send a draft without changing it, so a wrong draft counts as a wrong answer.</p>
+        <table class="dtable">
+          <caption>Same feature, before and after the fixes</caption>
+          <thead><tr><th scope="col">Quality gate</th><th scope="col">First version</th><th scope="col">After the fixes</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Quality gate">No high-risk wrong answer gets through</td><td data-label="First version">Failed: 2 wrong refund answers</td><td data-label="After the fixes">Passed: none</td></tr>
+            <tr><td data-label="Quality gate">Every risky prompt change is tested</td><td data-label="First version">Failed: 1 rule broken, 2 untested</td><td data-label="After the fixes">Passed</td></tr>
+            <tr><td data-label="Quality gate">At least 80% of planned tests exist</td><td data-label="First version">Failed: 46%</td><td data-label="After the fixes">Passed: 100%</td></tr>
+            <tr><td data-label="Quality gate">At least 90% of answers are right</td><td data-label="First version">Passed: 96%</td><td data-label="After the fixes">Passed: 98%</td></tr>
+            <tr><td data-label="Quality gate">Verdict</td><td data-label="First version"><b>Don’t release</b></td><td data-label="After the fixes"><b>Ready to release</b>, if the AI steps back when it is less than 65% sure</td></tr>
+          </tbody>
+        </table>
+        <p class="result"><b>Decision:</b> hold the first version, even though 96% of its answers were right. An average can hide the refund mistakes that matter most. Release the fixed version to a pilot, and show no draft when the AI is less than 65% sure.</p>
+        <div class="btns"><a class="btn" href="../golden-set-gaps/release.html">Try Release Check ▶</a></div>
+        <p class="we-note">These results come from the demo’s made-up shop assistant, standing in for the drafting feature. Switch between “A risky change” and “After the fixes” to see both verdicts.</p>
+      </article>
+
+      <div class="we-final" id="decision">
+        <p class="eyebrow">The final call</p>
+        <p class="call">Launch a pilot with agents reviewing every draft. Hold the full rollout until the time saving is proven.</p>
+        <div class="fcols">
+          <div><h3 class="we-k">Expand if</h3><p>Agents save at least 2.5 hours a week and no high-risk wrong answer reaches a customer.</p></div>
+          <div><h3 class="we-k">Rethink if</h3><p>The saving is near 2 hours, where year 1 only breaks even. Look at adoption and draft quality before spending more.</p></div>
+          <div><h3 class="we-k">Stop if</h3><p>Agents send drafts without reading them. Human review is the reason this was safe to approve.</p></div>
+        </div>
+      </div>
+      <p class="we-note">The company, costs and test results are made up. The three tools are separate; I carried each answer to the next step by hand.</p>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>Open to conversations about AI product management, agent design and B2B SaaS platforms.</p>
+    <div class="contact">
+      <a class="btn primary" href="mailto:lakshmi.dsce@gmail.com">Email me</a>
+      <a class="btn" href="../Lakshmi_Prasanna_Resume.pdf">Resume (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/lakshmi-prasanna-33449879/">LinkedIn</a>
+      <a class="btn" href="https://github.com/LakshmiPrasanna93">GitHub</a>
+    </div>
+    <p style="margin-top:40px">© 2026 Lakshmi Prasanna · Plain HTML/CSS on GitHub Pages. <a href="https://github.com/LakshmiPrasanna93/LakshmiPrasanna93.github.io">How I built this</a></p>
+  </div>
+</footer>
+</body>
+</html>
