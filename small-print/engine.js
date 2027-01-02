@@ -48,13 +48,15 @@
   const rx = (source) => new RegExp(source, 'i');
   // "We will refund unused fees if you cancel early" isn't a charge. "The keys are returned" isn't money.
   const MONEY_BACK = rx(`\\b(?:refund\\w*|reimburs\\w*|credited|paid back)\\b|\\b(?:fees?|money|payments?|balance|sums?|amounts?)\\b[^.;]{0,30}\\breturned\\b|\\b${THEM}\\b (?:shall |will |must )?(?:pays?|owes?|compensates?)\\b`);
+  // "A new term starts only if you sign" needs your yes, so it isn't a renewal by default.
+  const NEEDS_YOUR_YES = /^(?!.*\b(?:unless|not|without)\b|.*n[’']t\b).*\b(?:(?:only )?(?:if|when|once|after|where)\b[^.;]{0,50}\b(?:sign|agree|accept|request|ask|choose|order|confirm|consent|appl|re-?join)(?:s|es|ed|ies|ied|ing)?\b(?! up to)|(?:requires?|needs?|subject to)\b[^.;]{0,40}\b(?:signatures?|consent|agreement|approval|request))/i;
   const ALSO = {
     renewal: [
-      { re: rx('\\b(?:continu(?:e|es|ing)|carr(?:y|ies) on|roll(?:s|ed|ing)?(?: on| over| forward)?|runs? on)\\b[^.;]{0,60}\\b(?:until (?:you|it is|either|cancel\\w*|terminated|ended)|month[ -](?:to|by)[ -]month|(?:for|into) (?:a |an )?(?:further|another|new|successive|additional|next|fresh))\\b') },
-      { re: rx('\\b(?:new|further|another|next|fresh|successive) (?:[\\w-]+ ){0,2}(?:term|period|year|membership|subscription|contract)\\b[^.;]{0,25}\\b(?:starts?|begins?|commences?)\\b') },
-      { re: rx('\\b(?:renew|extend|prolong)(?:s|ed)?\\b[^.;]{0,80}\\bunless\\b[^.;]{0,80}\\b(?:cancel|notice|tell|told|notif|writ|object|opt|terminat|inform)\\w*') },
-      { re: rx('\\bunless\\b[^;]{0,60}\\b(?:cancel|notice|tell|told|notif|writ|object|opt|terminat|inform)\\w*\\b[^;]{0,60}\\b(?:renews?|renewed|extends?|extended|continues?)\\b') },
-      { re: rx('\\b(?:treated|regarded|considered|taken) as (?:having been )?(?:renewed|extended)\\b') },
+      { re: rx('\\b(?:continu(?:e|es|ing)|carr(?:y|ies) on|roll(?:s|ed|ing)?(?: on| over| forward)?|runs? on)\\b[^.;]{0,60}\\b(?:until (?:you|it is|either|cancel\\w*|terminated|ended)|month[ -](?:to|by)[ -]month|(?:for|into) (?:a |an )?(?:further|another|new|successive|additional|next|fresh))\\b'), skip: NEEDS_YOUR_YES },
+      { re: rx('\\b(?:new|further|another|next|fresh|successive) (?:[\\w-]+ ){0,2}(?:term|period|year|membership|subscription|contract)\\b[^.;]{0,25}\\b(?:starts?|begins?|commences?)\\b'), skip: NEEDS_YOUR_YES },
+      { re: rx('\\b(?:renew|extend|prolong)(?:s|ed)?\\b[^.;]{0,80}\\bunless\\b[^.;]{0,80}\\b(?:cancel|notice|tell|told|notif|writ|object|opt|terminat|inform)\\w*'), skip: NEEDS_YOUR_YES },
+      { re: rx('\\bunless\\b[^;]{0,60}\\b(?:cancel|notice|tell|told|notif|writ|object|opt|terminat|inform)\\w*\\b[^;]{0,60}\\b(?:renews?|renewed|extends?|extended|continues?)\\b'), skip: NEEDS_YOUR_YES },
+      { re: rx('\\b(?:treated|regarded|considered|taken) as (?:having been )?(?:renewed|extended)\\b'), skip: NEEDS_YOUR_YES },
     ],
     lockin: [
       { re: rx(`\\b(?:commit\\w*|bound|tied(?: in)?|sign(?:s|ed|ing)? up|locked(?: in)?|(?:agree\\w*|required|must) (?:to )?(?:stay|remain))\\b[^.;]{0,30}\\b(?:for|to|into|of)\\s+(?:(?:a|an|the|at least|(?:no|not) less than|minimum|of|first|initial|full|fixed|period)\\s+){0,5}${LONG}`) },
@@ -139,7 +141,7 @@
   const LATER = '^(?:(?!\\b(?:if|when|where|unless|until|because|but|during|which|you|we|they|and (?:the|an?|no|this))\\b)(?:[^.,;]|[.,](?=\\d))){0,60}?';
   const DENIED_AFTER = new RegExp(LATER + '(?:(?:\\bnot|n[’\']t|\\bcannot|\\bnever) (?:be )?(?:appl(?:y|ied|icable)|charged?|required|payable|levied|imposed|collected|taken|due|needed|permitted|allowed|owed|enforced|enforceable)\\b|\\b(?:never applies|no longer appl(?:y|ies))\\b|\\b(?:waived|nil|none|n/a|disabled|turned off|switched off)(?!\\w))', 'i');
   const KEPT_AFTER = new RegExp(LATER + '(?:\\bnot|n[’\']t|\\bcannot|\\bnever) (?:be )?(?:waived|disabled|turned off|switched off)\\b', 'i');
-  const READER = /\b(?:tenant|lessee|customer|member|subscriber|user|client|you)s? (?:(?:shall|will|is|are|may|would) )?$/i;
+  const READER = rx(`\\b(?:${YOU}|homeowners?|purchasers?|buyers?|guests?|employees?)\\s+(?:(?:shall|will|is|are|may|would)\\s+)?$`);
 
   // Does the negative at n still apply by the time we reach position `to`?
   function reaches(text, n, to) {
@@ -185,6 +187,9 @@
 
   // Lines where the other side does the thing, so our usual explanation would point the wrong way.
   const THEIR_NOTICE = rx(`\\b${THEM}\\b[^.;]{0,30}\\b(?:giv(?:e|es|ing)|provid(?:e|es|ing)|send(?:s|ing)?) (?:the |all |each )?${YOU}\\b[^.;]{0,60}\\bnotice\\b`);
+  // "The owner must give one month's notice", "we may end this by giving 30 days' notice". Not when you give it too.
+  const THEY_GIVE_NOTICE = rx(`\\b${THEM}\\s+(?:(?:must|shall|will|may|can|cannot|agrees? to|undertakes? to|(?:has|have|needs?|is|are) (?:required |obliged )?to)\\b)[^.;]{0,80}\\b(?:giv(?:e|es|ing)|provid(?:e|es|ing)|serv(?:e|es|ing)|send(?:s|ing)?|with|on|without)\\b[^.;]{0,60}\\bnotice\\b|\\bnotice (?:from|by) (?:the |your )?${THEM}\\b`);
+  const YOU_GIVE_NOTICE = rx(`\\b${YOU}\\b[^.;]{0,40}\\b(?:giv(?:e|es|ing)|provid(?:e|es|ing)|serv(?:e|es|ing)|send(?:s|ing)?)\\b|\\b${YOU}\\b[^.;]{0,12}\\b(?:and|or)\\b[^.;]{0,8}\\b${THEM}\\b|\\b${THEM}\\b[^.;]{0,8}\\b(?:and|or)\\b[^.;]{0,8}\\b${YOU}\\b|\\b(?:either|both|each) (?:party|parties|side|sides)\\b|\\b(?:require|ask|expect)s?\\b[^.;]{0,30}\\bnotice\\b`);
   const THEIR_REPAIRS = rx(`\\b${THEM}\\b[^.;]{0,40}\\b(?:bear|meet|cover|pay|pays|responsible|repair|maintain|fix|carry out|replace|arrange|keep)\\b|\\b(?:landlord|owner|lessor)[’']s (?:own )?(?:cost|expense|responsibility)\\b|\\bby (?:the )?(?:landlord|owner|lessor)\\b`);
   const YOUR_REPAIRS = rx(`\\b${YOU}\\b[^.;]{0,25}\\b(?:bear|meet|cover|pay|pays|reimburse|responsible|liable)\\b|\\b(?:by|to|from) (?:the )?${YOU}\\b|\\b(?:your|their|tenant[’']s) (?:own )?(?:cost|expense|responsibility)\\b`);
   // "Reported by the tenant" says who reports a repair, not who pays for it.
@@ -246,7 +251,7 @@
       ask: 'Can you put in writing what applies to me, and who decides?',
     } : null;
     if (!hits.some((h) => !negated(clause, text, h.start, h.end, h.neg))) return unclear(clause);
-    if (clause.id === 'notice' && THEIR_NOTICE.test(text)) return { ...clause, theirs: true, level: 1, name: 'Notice they give you', plain: 'This is about notice they give you, not notice you give them.', ask: 'What can I do if I don’t agree when the notice arrives?' };
+    if (clause.id === 'notice' && (THEIR_NOTICE.test(text) || (THEY_GIVE_NOTICE.test(text) && !YOU_GIVE_NOTICE.test(text)))) return { ...clause, theirs: THEIR_NOTICE.test(text) ? 'told' : 'duty', level: 1, name: 'Notice they give you', plain: 'This is about notice they give you, not notice you give them.', ask: 'What can I do if I don’t agree when the notice arrives?' };
     if (clause.id === 'repairs' && THEIR_REPAIRS.test(text) && !YOUR_REPAIRS.test(text.replace(REPORTED, ''))) return unclear(clause);
     const said = clause.id === 'deposit' ? deposit(clause, text) : clause;
     if (LEFT_OPEN.test(text) && !['exception', 'only'].includes(condition(text)?.kind)) return { ...said, plain: `${said.plain} This line leaves open when or how that applies, so check the conditions.` };
@@ -331,30 +336,33 @@
     new RegExp('\\bnotice\\b[^.;]{0,40}\\b(?:is|of)\\s+' + DURATION, 'gi'),
   ];
   function noticeDetails(found) {
-    const candidates = [];
+    const candidates = [], theirs = [];
     let unclear = false;
     for (const f of found) {
       const c = f.clauses.find((c) => c.id === 'notice');
       if (!c) continue;
-      if (c.theirs) continue;
+      // Their notice is never your deadline. If you have one too, show both and work out no date, in case you're the other side.
+      if (c.theirs === 'told' || (c.theirs && /\b(?:enter|entry|inspect\w*|visit\w*|access|chang\w*|increas\w*|clos(?:e|es|ing|ure))\b/i.test(f.text))) continue;
       if (c.unsure) { unclear = true; continue; }
       let linked = false;
       for (const re of NOTICE_PATTERNS) {
         for (const m of f.text.matchAll(re)) {
           const raw = m[1];
           if (!raw) continue;
-          if (PART_OF_NUMBER.test(f.text.slice(0, m.index + m[0].lastIndexOf(raw)))) { unclear = true; linked = true; continue; }
+          if (PART_OF_NUMBER.test(f.text.slice(0, m.index + m[0].lastIndexOf(raw)))) { if (!c.theirs) unclear = true; linked = true; continue; }
           const number = raw.match(/^\d+|^[a-z]+/i)?.[0];
           const unit = raw.match(/(hour|day|week|month|year)s?$/i)?.[1].toLowerCase();
           const n = number && (WORDS[number.toLowerCase()] || Number(number));
           if (!n || !unit || !Number.isSafeInteger(n)) continue;
           const candidate = { text: raw, n, unit, qualifier: /\b(?:business|working)\s/i.test(raw) ? 'workday' : 'calendar', source: f.text, start: f.start };
-          if (!candidates.some((x) => x.start === candidate.start && x.text === raw)) candidates.push(candidate);
+          const list = c.theirs ? theirs : candidates;
+          if (!list.some((x) => x.start === candidate.start && x.text === raw)) list.push(candidate);
           linked = true;
         }
       }
-      if (!linked) unclear = true;
+      if (!linked && !c.theirs) unclear = true;
     }
+    if (candidates.length && theirs.length) return { candidates: [...theirs, ...candidates].sort((a, b) => a.start - b.start), notice: null, status: 'ambiguous' };
     if (!candidates.length) return { candidates, notice: null, status: unclear ? 'unresolved' : 'none' };
     if (unclear || candidates.length !== 1) return { candidates, notice: null, status: 'ambiguous' };
     const n = candidates[0];
