@@ -46,6 +46,13 @@
   .afc-k{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
   .afc-verdict b{display:block;font-size:clamp(26px,3.4vw,34px);letter-spacing:-.02em;line-height:1.15;margin:2px 0;color:var(--tc)}
   .afc-status{font-size:14px;color:var(--muted)}
+  .afc-ready{--rc:#a5630a;border:1px solid var(--line);border-left:4px solid var(--rc);border-radius:10px;background:var(--bg);padding:12px 14px}
+  .afc-ready[data-status="blocked"]{--rc:#c0362c}
+  .afc-ready[data-status="eligible"]{--rc:#0b7a5f}
+  @media (prefers-color-scheme: dark){.afc-ready{--rc:#e0a04a}.afc-ready[data-status="blocked"]{--rc:#f0857b}.afc-ready[data-status="eligible"]{--rc:#3cc4a0}}
+  .afc-ready b{display:block;font-size:20px;letter-spacing:-.01em;line-height:1.25;margin:2px 0 4px;color:var(--rc)}
+  .afc-ready ul{margin:0 0 8px}
+  .afc-ready p{margin:0;font-size:13px;color:var(--muted)}
   .afc-ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;list-style:none;margin:6px 0 4px;padding:0}
   .afc-ladder li{font-size:11px;font-weight:600;text-align:center;padding:8px 2px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--muted);line-height:1.2}
   .afc-ladder li.now{background:var(--tc);border-color:var(--tc);color:#fff}
@@ -86,12 +93,12 @@
       <div class="crumbs"><a href="../#builds">← All prototypes</a><a href="https://github.com/LakshmiPrasanna93/ai-fit-check">Code on GitHub →</a></div>
       <p class="eyebrow">Prototype · AI product judgement</p>
       <h1 id="afc-h">AI Fit Check: should this feature be AI at all?</h1>
-      <p class="sub">Most AI feature ideas arrive with the answer already decided: "let's add AI." The harder product call is what kind of solution the problem needs. Sometimes that's a better page, sometimes a rule, a classic model, an assistant with a person in the loop, or, rarely, an agent that acts on its own. AI Fit Check scores a feature on value, data, risk and cost, applies four hard gates, and recommends the lowest tier that does the job, along with what is blocking a higher one and what would unlock it.</p>
+      <p class="sub">Most AI feature ideas arrive with the answer already decided: "let's add AI." The harder product call is what kind of solution the problem needs. Sometimes that's a better page, sometimes a rule, a classic model, an assistant with a person in the loop, or, rarely, an agent that acts on its own. AI Fit Check scores a feature on value, data, risk and cost, applies four hard gates, and recommends the lowest tier that does the job, along with what is blocking a higher one and what would unlock it. A separate readiness verdict says whether the feature may act without a person, whatever technology it uses.</p>
       <div class="stats afc-stats" role="list">
         <div class="stat" role="listitem"><b>5</b><span>tiers, from No AI to a fully autonomous agent</span></div>
         <div class="stat" role="listitem"><b>4</b><span>hard gates that override the weighted score</span></div>
         <div class="stat" role="listitem"><b>8</b><span>B2B SaaS scenarios, two of them interactive twists</span></div>
-        <div class="stat" role="listitem"><b>15/15</b><span>tests pass on the scoring engine</span></div>
+        <div class="stat" role="listitem"><b>19/19</b><span>tests pass on the scoring engine</span></div>
       </div>
 
       <div class="card afc" id="afc">
@@ -124,15 +131,24 @@
           </form>
           <div class="afc-out" aria-live="polite">
             <div class="afc-verdict">
-              <span class="afc-k">Recommended now</span>
+              <span class="afc-k">Recommended technology</span>
               <b id="afc-tier"></b>
               <span class="afc-status" id="afc-status"></span>
             </div>
+            <div class="afc-ready" id="afc-ready">
+              <span class="afc-k">Autonomous execution</span>
+              <b id="afc-ready-label"></b>
+              <ul id="afc-ready-why"></ul>
+              <span class="afc-k">Required safeguards</span>
+              <ul id="afc-ready-safe"></ul>
+              <p id="afc-ready-note"></p>
+            </div>
+            <h4>Why this technology</h4>
             <ol class="afc-ladder" id="afc-ladder" aria-label="Tiers"></ol>
             <div class="afc-dims" id="afc-dims"></div>
-            <h4>Top blockers</h4>
+            <h4>Technology blockers</h4>
             <ul id="afc-blockers"></ul>
-            <h4>What would change the verdict</h4>
+            <h4>What would change the technology</h4>
             <ul id="afc-whatif"></ul>
             <div class="afc-row">
               <button type="button" class="afc-btn" id="afc-copy">Copy verdict memo</button>
@@ -146,9 +162,10 @@
         <div><h4>Key decisions</h4><ul>
           <li>A tier ladder, not yes/no: "use AI?" is the wrong question</li>
           <li>Hard gates beat weights: a high average can't buy past a risk the business won't take</li>
-          <li>Every verdict names what would change it, so a "not yet" becomes a plan</li></ul></div>
-        <div><h4>What the scenarios show</h4><p>Only one of the eight lands on Agent. The same admin copilot is an assist while it suggests changes and drops to Rules once it applies them unreviewed. Ticket routing moves from Rules to Classic ML once there is a labelled set, and support reply drafts fall from GenAI assist to Rules when you weight cost first.</p></div>
-        <div><h4>How I tested it</h4><p>15/15 unit tests on the engine: every gate, the fallback path, weight sensitivity, both twists, and a check that each suggested change really flips the verdict when applied.</p></div>
+          <li>Every verdict names what would change it, so a "not yet" becomes a plan</li>
+          <li>Choosing the technology and approving it to act alone are two separate verdicts</li></ul></div>
+        <div><h4>What the scenarios show</h4><p>Only one of the eight lands on Agent. The same admin copilot is an assist while it suggests changes and drops to Rules once it applies them unreviewed. Ticket routing moves from Rules to Classic ML once there is a labelled set, and support reply drafts fall from GenAI assist to Rules when you weight cost first. Suspending accounts on suspicious logins gets Rules as the technology and is still not approved to run on its own, because a wrong suspension is severe and costly to undo.</p></div>
+        <div><h4>How I tested it</h4><p>19/19 unit tests on the engine: every gate, the fallback path, weight sensitivity, both twists, the separation between the two verdicts, and a check that each suggested change really flips the verdict when applied.</p></div>
       </div>
       <div class="btns" style="margin-top:24px">
         <a class="btn primary" href="https://github.com/LakshmiPrasanna93/ai-fit-check">View the repo</a>
@@ -358,6 +375,45 @@
     return { ups: ups.slice(0, 3), downs: downs.slice(0, 2) };
   }
 
+  const RELEASE_NOTE = 'Architecture suitability does not constitute production release approval.';
+  const READINESS = {
+    blocked:  { label: 'Not approved', until: 'It can flag or recommend. A person takes the action.' },
+    pilot:    { label: 'Limited pilot only', until: 'It can act on a small, monitored group once the safeguards are in place.' },
+    eligible: { label: 'Eligible for release review', until: 'The release owner still has to sign it off.' },
+  };
+
+  // Second verdict: may this act without a person? It takes only the answers. The tier, task
+  // shape and weights are left out on purpose, because a rule can do as much harm as a model.
+  // Human review does not change the status either. It is the safeguard, not a reason to remove it.
+  function readiness(answers) {
+    const { a } = normalise({ answers });
+    const opt = id => '"' + QMAP[id].opts[a[id] - 1] + '"';
+    const reasons = [], safeguards = [];
+    const severe = a.r_cost <= 2;
+    const hardToUndo = a.r_reverse <= 2;
+    const blocked = severe || (hardToUndo && a.r_cost === 3);
+
+    if (a.r_cost <= 3) reasons.push('Cost of a wrong answer: ' + opt('r_cost'));
+    if (hardToUndo) reasons.push('Reversibility: ' + opt('r_reverse'));
+    if (a.d_golden <= 2) reasons.push('Golden set: ' + opt('d_golden') + ', so the error rate is unknown');
+    if (a.o_team <= 2) reasons.push('Team and monitoring: ' + opt('o_team'));
+    const status = blocked ? 'blocked' : reasons.length ? 'pilot' : 'eligible';
+
+    if (blocked) {
+      safeguards.push({ id: 'review', met: a.r_review === 5, text: 'Human review before every action',
+        note: a.r_review === 5 ? 'in place, keep it' : 'missing, today\'s answer is ' + opt('r_review') });
+    } else if (a.r_cost === 3 || hardToUndo) {
+      safeguards.push({ id: 'review', met: a.r_review >= 3, text: 'Human review of a sample of actions',
+        note: a.r_review >= 3 ? 'in place, keep it' : 'missing, today\'s answer is ' + opt('r_review') });
+    }
+    if (a.d_golden <= 2) safeguards.push({ id: 'evals', met: false, text: 'A tested error rate', note: 'missing, build a golden set first' });
+    if (a.o_team <= 2) safeguards.push({ id: 'monitoring', met: false, text: 'Monitoring with a named owner', note: 'missing' });
+    if (status === 'eligible') safeguards.push({ id: 'stop', met: null, text: 'Monitoring and an off switch', note: 'confirm in the release review' });
+    if (!reasons.length) reasons.push('Mistakes are cheap, can be undone and can be measured');
+
+    return { status, label: READINESS[status].label, until: READINESS[status].until, reasons, safeguards, note: RELEASE_NOTE };
+  }
+
   function evaluate(input) {
     const { a } = normalise(input);
     const r = decide(input);
@@ -383,7 +439,8 @@
       tierName: TIERS[r.tier],
       target: r.target,
       targetName: TIERS[r.target],
-      ready: r.tier === r.target,
+      ready: r.tier === r.target, // the technology fits; says nothing about release
+      readiness: readiness(a),
       score: r.score,
       avgs: r.avgs,
       blockers: blockers.slice(0, 3),
@@ -396,17 +453,28 @@
     const L = [];
     L.push('# AI Fit Check: ' + (name || 'Untitled feature'));
     L.push('');
-    L.push('**Recommended now:** ' + res.tierName + (res.ready ? ' (ready)' : ' · **Target:** ' + res.targetName + ' (not yet)'));
+    L.push('**Recommended technology:** ' + res.tierName + (res.ready ? ' (fits the task)' : ' · **Target:** ' + res.targetName + ' (not yet)'));
     L.push('**Weighted score:** ' + res.score.toFixed(2) + ' / 5');
     L.push('');
     L.push('| Dimension | Score | Weight |');
     L.push('|---|---:|---:|');
     for (const d of DIMS) L.push('| ' + d.label + ' | ' + res.avgs[d.id].toFixed(1) + ' | ' + (input.weights ? input.weights[d.id] : 25) + '% |');
     L.push('');
-    L.push('## Top blockers');
+    L.push('## Operational readiness');
+    L.push('**Autonomous execution:** ' + res.readiness.label);
+    L.push('');
+    L.push('Why:');
+    res.readiness.reasons.forEach(x => L.push('- ' + x));
+    L.push('');
+    L.push('Required safeguards:');
+    res.readiness.safeguards.forEach(x => L.push('- ' + x.text + ' (' + x.note + ')'));
+    L.push('');
+    L.push(res.readiness.until + ' ' + res.readiness.note);
+    L.push('');
+    L.push('## Technology blockers');
     if (res.blockers.length) res.blockers.forEach(b => L.push('- ' + b)); else L.push('- None');
     L.push('');
-    L.push('## What would change the verdict');
+    L.push('## What would change the technology');
     if (res.ups.length) res.ups.forEach(u => L.push('- ' + u.text));
     else if (!res.ready) L.push('- No single change is enough. Several answers have to improve together.');
     res.downs.forEach(d => L.push('- Risk: ' + d.text));
@@ -449,7 +517,7 @@
       ] } },
   ];
 
-  const api = { TIERS, SHAPES, DIMS, QUESTIONS, WEIGHT_PRESETS, MIN_SCORE, SCENARIOS, evaluate, decide, memo, dimAverages, weightedScore };
+  const api = { TIERS, SHAPES, DIMS, QUESTIONS, WEIGHT_PRESETS, MIN_SCORE, SCENARIOS, evaluate, decide, readiness, memo, dimAverages, weightedScore };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.AFC = api;
 })(this);
@@ -571,8 +639,15 @@
     box.style.setProperty('--tc', TIER_VARS[r.tier]);
     $('#afc-tier').textContent = r.tierName;
     $('#afc-status').textContent = r.ready
-      ? 'Ready · weighted score ' + r.score.toFixed(2) + ' / 5'
+      ? 'Fits the task · weighted score ' + r.score.toFixed(2) + ' / 5'
       : 'Not yet: ' + r.targetName + ' · weighted score ' + r.score.toFixed(2) + ' / 5';
+
+    const rd = r.readiness;
+    $('#afc-ready').dataset.status = rd.status;
+    $('#afc-ready-label').textContent = rd.label;
+    $('#afc-ready-why').replaceChildren(...rd.reasons.map(t => el('li', null, t)));
+    $('#afc-ready-safe').replaceChildren(...rd.safeguards.map(g => el('li', null, g.text + ' (' + g.note + ')')));
+    $('#afc-ready-note').textContent = rd.until + ' ' + rd.note;
 
     const lad = $('#afc-ladder'); lad.innerHTML = '';
     E.TIERS.forEach((t, i) => {
