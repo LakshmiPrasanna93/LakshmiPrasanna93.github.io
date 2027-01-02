@@ -23,7 +23,8 @@ The 30-second target is a design goal: the hero and stats put who I am, what I d
 | Hosting | GitHub Pages vs Netlify/Notion | Shows up on my GitHub profile, free, versioned |
 | Stack | React/Next vs plain HTML/CSS | No build step, loads instantly, anyone can edit it |
 | Content | Full case studies vs high-level summaries | Keeps employer detail out while still showing how I decide |
-| First screen | Statement only vs a decision to make | The visitor makes a release call on a fictional AI assistant, then sees what the headline score hides |
+| First screen | Interactive demo vs plain introduction | Who I am, what I do and proof come first; the release decision to try sits further down |
+| Colour | Large colour fields vs mostly neutral | White and soft grey carry the page; one accent is kept for links, buttons and key marks |
 | Case studies | All on the home page vs a page each | The home page shows the problem and the key decision; the full story is one click away and can be linked to |
 | Dark mode | Toggle vs system preference | No script needed; follows the reader's OS setting |
 

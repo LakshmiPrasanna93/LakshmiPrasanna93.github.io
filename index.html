@@ -8,7 +8,7 @@
 <meta property="og:title" content="Lakshmi Prasanna — Senior Product Manager, AI & B2B SaaS">
 <meta property="og:image" content="https://lakshmiprasanna93.github.io/headshot.jpg">
 <meta property="og:description" content="Case studies in AI agents, evals and enterprise admin platforms, plus AI builds.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%233a0f2c%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22%23ffc02e%22 font-family=%22system-ui%22 font-weight=%22700%22%3EL%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23163f30%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22system-ui%22 font-weight=%22700%22%3EL%3C/text%3E%3C/svg%3E">
 <script>/* old links to sections that now have their own page */
 (function(){var h=location.hash.slice(1),m={"signal-desk":"signal-desk/","ai-run-calculator":"ai-run-calculator/","ux-teardown":"ux-teardown/","case-ai-assistant":"work/ai-assistant/","case-self-serve":"work/self-serve/","case-policy-settings":"work/policy-settings/","case-audit-logs":"work/audit-logs/","lead-self-serve":"work/self-serve/#leadership"};if(Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h])})();</script>
 <link rel="stylesheet" href="site.css">
@@ -35,7 +35,7 @@
   <section class="hero" id="top">
     <div class="wrap">
       <div>
-        <div class="who"><img class="avatar" src="headshot.jpg" alt="Lakshmi Prasanna" width="84" height="84"><span><b>Senior Product Manager</b>AI agents and enterprise B2B SaaS, Bengaluru<br>Open to AI PM roles</span></div>
+        <p class="role">Senior Product Manager, AI agents and enterprise B2B SaaS</p>
         <h1>I build AI assistants enterprises can actually trust.</h1>
         <p class="lead">I work in fleet safety and video telematics SaaS. I take AI agents from scoping to GA with eval gates, guardrails and cost discipline. I also own the trust layer they depend on: permissions, audit trails and self-serve configuration.</p>
         <div class="btns">
@@ -45,28 +45,11 @@
         </div>
         <ul class="reach" aria-label="Contact">
           <li><a href="mailto:lakshmi.dsce@gmail.com">lakshmi.dsce@gmail.com</a></li>
-          <li><a href="https://www.linkedin.com/in/lakshmi-prasanna-33449879/">LinkedIn</a></li>
+          <li><a href="https://www.linkedin.com/in/lakshmiprasanna-in/">LinkedIn</a></li>
           <li><a href="https://github.com/LakshmiPrasanna93">GitHub</a></li>
         </ul>
       </div>
-      <div class="call">
-        <h2>Would you release this?</h2>
-        <p>An online shop's AI support assistant has a new version ready.</p>
-        <div class="score"><b>96%</b><span>of the answers customers see are right</span></div>
-        <div class="bar" aria-hidden="true"><i></i><u></u><em>The bar is 90%</em></div>
-        <div class="pick" role="group" aria-label="Your decision" id="pick" hidden><button type="button" aria-pressed="false" data-say="Not yet.">Release it</button><button type="button" aria-pressed="false" data-say="Good call.">Hold it</button></div>
-        <div aria-live="polite"><div class="why" id="why">
-          <strong id="say">Hold it.</strong>
-          <p>The 96% hides three things:</p>
-          <ul>
-            <li>The new prompt dropped "Never share another customer's details", and no test checks it.</li>
-            <li>Two wrong answers on high-risk refund requests would reach customers.</li>
-            <li>"Delete my account" is high-risk and has no tests at all.</li>
-          </ul>
-          <p><a href="golden-set-gaps/release.html">See the full check, and the version that passes</a></p>
-        </div></div>
-        <p class="note">Fictional example from Release Check, one of my prototypes.</p>
-      </div>
+      <figure><img class="portrait" src="headshot.jpg" alt="Lakshmi Prasanna" width="400" height="400"><figcaption><b>Lakshmi Prasanna</b>Bengaluru. Open to AI PM roles.</figcaption></figure>
     </div>
   </section>
 
@@ -198,7 +181,32 @@
     </div>
   </section>
 
-  <section id="experience" aria-labelledby="exp-h" style="padding-top:0">
+  <section class="call" id="decision" aria-labelledby="call-h">
+    <div class="wrap">
+      <div>
+        <h2 id="call-h">Would you release this?</h2>
+        <p>An online shop's AI support assistant has a new version ready.</p>
+        <div class="score"><b>96%</b><span>of the answers customers see are right</span></div>
+        <div class="bar" aria-hidden="true"><i></i><u></u><em>The bar is 90%</em></div>
+        <p class="note">Fictional example from Release Check, one of my prototypes.</p>
+      </div>
+      <div>
+        <div class="pick" role="group" aria-label="Your decision" id="pick" hidden><button type="button" aria-pressed="false" data-say="Not yet.">Release it</button><button type="button" aria-pressed="false" data-say="Good call.">Hold it</button></div>
+        <div aria-live="polite"><div class="why" id="why">
+          <strong id="say">Hold it.</strong>
+          <p>The 96% hides three things:</p>
+          <ul>
+            <li>The new prompt dropped "Never share another customer's details", and no test checks it.</li>
+            <li>Two wrong answers on high-risk refund requests would reach customers.</li>
+            <li>"Delete my account" is high-risk and has no tests at all.</li>
+          </ul>
+          <p><a href="golden-set-gaps/release.html">See the full check, and the version that passes</a></p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="exp-h">
     <div class="wrap">
       <h2 id="exp-h">Experience</h2>
       <p class="sub">7+ years in B2B technology, 5+ in product management. <a href="Lakshmi_Prasanna_Resume.pdf">Full resume (PDF)</a></p>
@@ -232,7 +240,7 @@
     <div class="contact">
       <a class="btn primary" href="mailto:lakshmi.dsce@gmail.com">Email me</a>
       <a class="btn" href="Lakshmi_Prasanna_Resume.pdf">Resume (PDF)</a>
-      <a class="btn" href="https://www.linkedin.com/in/lakshmi-prasanna-33449879/">LinkedIn</a>
+      <a class="btn" href="https://www.linkedin.com/in/lakshmiprasanna-in/">LinkedIn</a>
       <a class="btn" href="https://github.com/LakshmiPrasanna93">GitHub</a>
     </div>
     <p class="fine">© 2027 Lakshmi Prasanna · Plain HTML and CSS on GitHub Pages. <a href="https://github.com/LakshmiPrasanna93/LakshmiPrasanna93.github.io">How I built this</a></p>
