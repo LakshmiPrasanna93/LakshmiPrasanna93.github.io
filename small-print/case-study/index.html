@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding the contract clause that costs you, without trusting AI to explain it · Lakshmi Prasanna</title>
+<meta name="description" content="Rules missed most risky clauses. AI found them but sometimes explained them backwards. So Small Print lets AI point to a line, and shows the contract's own words.">
+<meta property="og:title" content="Finding the contract clause that costs you, without trusting AI to explain it · Lakshmi Prasanna">
+<meta property="og:image" content="https://lakshmiprasanna93.github.io/headshot.jpg">
+<meta property="og:description" content="Rules missed most risky clauses. AI found them but sometimes explained them backwards. So Small Print lets AI point to a line, and shows the contract's own words.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23163f30%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22system-ui%22 font-weight=%22700%22%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../site.css">
+<style>.four th,.four td{width:25%}.chead h1{max-width:24ch}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="../../">Lakshmi Prasanna</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="../../#work">Work</a></li>
+        <li><a href="../../#builds">Prototypes</a></li>
+        <li class="opt"><a href="../../#experience">Experience</a></li>
+        <li class="opt"><a href="../../#approach">How I work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article>
+    <header class="chead">
+      <div class="wrap">
+        <div class="crumbs"><a href="../../#builds">← All prototypes</a></div>
+        <h1>Finding the contract clause that costs you, without trusting AI to explain it</h1>
+        <p>Small Print, a personal prototype. Role: product direction, from my own paperwork problem to the release calls. Development was AI-assisted. Status: working prototype, not yet tried with users.</p>
+        <div class="btns" style="margin-top:20px"><a class="btn primary" href="../">Try it ▶</a> <a class="btn" href="https://github.com/LakshmiPrasanna93/small-print">GitHub</a></div>
+      </div>
+    </header>
+    <div class="wrap cbody">
+      <div class="cgrid">
+        <div class="ctext">
+        <div><h2>Customer problem</h2><p>Since getting my own home, I read one document after another before signing. A contract gives every line the same weight, so the line about the garden looks just like the one that signs you up for another eleven months. People need to know <b>which lines deserve their time</b> while they can still ask for a change.</p></div>
+        <div><h2>Why not a summary</h2><p>You sign the original, not the summary. If a summary drops a condition or gets a clause wrong, you can't see it. So Small Print makes the lines worth reading bigger and keeps the contract's own words in front of you.</p></div>
+        <div><h2>Rules came first, and weren't enough</h2><p>The first version matched common wording. It was private and free to run, but it read some clauses backwards and missed plain wording. I set pass marks before each test and used clauses it had never seen. It failed three rounds. Each fix helped with known wording, and each new set brought phrases it didn't know.</p></div>
+        <div><h2>AI found the risks, then explained some backwards</h2><p>I tried five small AI models that run on a laptop, so no contract leaves the device. The best found all 30 risky clauses, where the rules had found 17. But every model got 3 to 5 clauses backwards, such as saying the tenant repays the deposit to the landlord. In a contract, a confident wrong explanation is worse than none.</p></div>
+        <div><h2>The call: AI points, the contract speaks</h2><p>I kept what the model is good at and removed what it isn't. <b>It can only say which lines to read.</b> Its own words never reach the page. The rules still explain the wording they recognise, and lines the model couldn't read are marked.</p></div>
+        </div>
+        <div class="cside">
+          <figure class="fig" aria-label="The AI answers yes or no for each line. The page shows the contract's own words, and the reader decides what to ask.">
+            <span class="chip">Your contract, line by line, on your device</span><i class="down"></i>
+            <span class="chip">AI answers one thing: worth reading, yes or no</span><i class="down"></i>
+            <span class="chip dark">You read the contract's own words and decide what to ask</span>
+          </figure>
+        </div>
+      </div>
+
+      <h2 style="margin-top:56px">What the latest test showed</h2>
+      <p class="sub" style="margin-bottom:18px">Six made-up rental, membership and subscription agreements that neither version had seen. The pass marks were set before the run.</p>
+      <table class="dtable four">
+        <thead><tr><th scope="col">Clauses</th><th scope="col">Rules</th><th scope="col">AI that points</th><th scope="col">Pass mark</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Clauses">Risky, found</td><td data-label="Rules">4 of 24</td><td data-label="AI that points"><b>24 of 24</b></td><td data-label="Pass mark">At least 20</td></tr>
+          <tr><td data-label="Clauses">Unclear, found</td><td data-label="Rules">0 of 12</td><td data-label="AI that points"><b>11 of 12</b></td><td data-label="Pass mark">At least 9</td></tr>
+          <tr><td data-label="Clauses">Harmless, flagged by mistake</td><td data-label="Rules">0 of 24</td><td data-label="AI that points">7 of 24 (missed)</td><td data-label="Pass mark">At most 4</td></tr>
+        </tbody>
+      </table>
+      <p style="max-width:72ch;margin-top:18px"><b>It still doesn't pass, because it flags too many harmless lines.</b> I accepted that for a prototype and say so on the page: an extra line costs a few seconds, and a missed one can cost money.</p>
+
+      <div class="cgrid" style="margin-top:48px">
+        <div class="ctext">
+        <div><h2>A fix I tested and rejected</h2><p>I tried a second AI question to drop the harmless lines. I set the limit first: it could lose at most 1 of 76 risky lines. One wording lost 8 and the other lost 3, so neither is used.</p></div>
+        <div><h2>One app, wherever it's opened</h2><p>The website and the laptop version had grown apart, so a fix in one could be missing from the other. Now they share the same files and pick the best option available: <!--AI-->a model on the laptop, the same model inside the browser, or the wording rules with a note saying why the AI isn't available<!--/AI-->. The contract stays on the device in every case. The trade-off is speed: about 14 seconds a line on my laptop.</p></div>
+        <div><h2>What I can't claim yet</h2><p>No users have tried it, so I don't know if it helps people find costly clauses faster. The agreements are made up, were written and labelled with AI help, and nobody independent has checked them. It reads each line on its own, so it misses clauses that conflict. It isn't legal advice.</p></div>
+        <div><h2>How I would measure it</h2><p>I would compare Small Print with the plain contract, with 6 to 8 people. The main measure is how many costly clauses they find and understand correctly, then how long it takes. Faster with the wrong meaning isn't a win.</p></div>
+        </div>
+        <div class="cside"></div>
+      </div>
+    </div>
+  </article>
+  <div class="wrap"><nav class="cnext" aria-label="More"><a href="https://github.com/LakshmiPrasanna93/small-print#evaluation">All tests and results →</a><a href="../../#builds">All prototypes</a></nav></div>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>Open to conversations about AI product management, agent design and B2B SaaS platforms.</p>
+    <div class="contact">
+      <a class="btn primary" href="mailto:lakshmi.dsce@gmail.com">Email me</a>
+      <a class="btn" href="../../Lakshmi_Prasanna_Resume.pdf">Resume (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/lakshmiprasanna-in/">LinkedIn</a>
+      <a class="btn" href="https://github.com/LakshmiPrasanna93">GitHub</a>
+    </div>
+    <p class="fine">© 2027 Lakshmi Prasanna · Plain HTML and CSS on GitHub Pages. <a href="https://github.com/LakshmiPrasanna93/LakshmiPrasanna93.github.io">How I built this</a></p>
+  </div>
+</footer>
+</body>
+</html>
