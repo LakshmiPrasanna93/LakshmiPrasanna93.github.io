@@ -10,7 +10,7 @@
 <meta property="og:description" content="Case studies in AI agents, evals and enterprise admin platforms, plus AI builds.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23163f30%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22system-ui%22 font-weight=%22700%22%3EL%3C/text%3E%3C/svg%3E">
 <script>/* old links to sections that now have their own page */
-(function(){var h=location.hash.slice(1),m={"signal-desk":"signal-desk/","ai-run-calculator":"ai-run-calculator/","ux-teardown":"ux-teardown/","case-ai-assistant":"work/ai-assistant/","case-self-serve":"work/self-serve/","case-policy-settings":"work/policy-settings/","case-audit-logs":"work/audit-logs/","lead-self-serve":"work/self-serve/#leadership"};if(Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h])})();</script>
+(function(){var h=location.hash.slice(1),m={"signal-desk":"signal-desk/","ai-run-calculator":"ai-run-calculator/","ux-teardown":"ux-teardown/","case-ai-assistant":"work/ai-assistant/","case-self-serve":"work/self-serve/","case-policy-settings":"work/policy-settings/","case-audit-logs":"work/audit-logs/","lead-self-serve":"work/self-serve/#leadership","leadership":"work/self-serve/#leadership"};if(Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h])})();</script>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -68,49 +68,28 @@
       <p class="sub">Mostly from fleet safety / video telematics SaaS, described at a high level. Happy to talk through how I made the decisions.</p>
       <ul class="cases">
         <li>
+          <div><h3><a href="work/ai-assistant/">Taking an enterprise AI assistant to GA, gated by evals</a></h3><p class="kind">AI agent, evals, 0 to GA</p></div>
           <div>
-            <h3><a href="work/ai-assistant/">Taking an enterprise AI assistant to GA, gated by evals</a></h3>
-            <p class="kind">AI agent, evals, 0 to GA</p>
             <p>Admins spent too long hunting for answers across complex admin screens. "It looked good in the demo" wasn't a launch bar we could defend to enterprise customers.</p>
             <p><b>The call:</b> deferred a multi-agent architecture because of latency. Single-agent first.</p>
             <p><b>Outcome:</b> GA for eligible top-tier accounts, with a regression check for every prompt change.</p>
-            <a class="go" href="work/ai-assistant/" aria-label="Read the case study: Taking an enterprise AI assistant to GA, gated by evals">Read the case study</a>
-          </div>
-          <figure class="fig" aria-label="Four must-pass eval gates stand between a new version and release">
-            <span class="chip dark">New version of the assistant</span>
-            <div class="gates"><span class="chip">Tool selection</span><span class="chip">Parameter accuracy</span><span class="chip">Response quality</span><span class="chip">Guardrails</span></div>
-            <span class="chip dark">Release, only if every gate passes</span>
-          </figure>
+            <p class="links"><a href="work/ai-assistant/" aria-label="Read the case study: Taking an enterprise AI assistant to GA, gated by evals">Read the case study</a></p></div>
         </li>
         <li>
+          <div><h3><a href="work/self-serve/">Moving safety settings from internal teams to customer self-serve</a></h3><p class="kind">Platform strategy, self-serve, leadership</p></div>
           <div>
-            <h3><a href="work/self-serve/">Moving safety settings from internal teams to customer self-serve</a></h3>
-            <p class="kind">Platform strategy, self-serve, change management</p>
-            <p>Customers wanted to run their own safety programs. Instead, changing a safety setting meant raising a request and waiting for an internal team.</p>
-            <p><b>The call:</b> rebuilt the internal tools for customers instead of exposing them as they were.</p>
+            <p>Changing a safety setting meant raising a request and waiting for an internal team.</p>
+            <p><b>The call:</b> rebuilt the internal tools for customers instead of exposing them as they were. Every release was fully reviewed, including by legal, without pausing engineering.</p>
             <p><b>Outcome:</b> 4+ releases to GA in 2026, made available to 5,300+ companies. Provisioning requests and support tickets for the targeted settings fell 25-27% year over year.</p>
-            <a class="go" href="work/self-serve/" aria-label="Read the case study: Moving safety settings from internal teams to customer self-serve">Read the case study</a>
-          </div>
-          <figure class="fig" aria-label="Before, a setting change went through a request and an internal team. Now the customer changes it directly.">
-            <div class="route"><b>Before</b><div class="steps"><span class="chip off">Customer</span><span class="chip off">Request</span><span class="chip off">Internal team</span><span class="chip off">Back-end tool</span><span class="chip off">Setting</span></div></div>
-            <div class="route"><b>Now</b><div class="steps"><span class="chip dark">Customer</span><span class="chip dark">Setting</span></div></div>
-            <figcaption>With impact messages, role access and guardrails agreed before each release.</figcaption>
-          </figure>
+            <p class="links"><a href="work/self-serve/" aria-label="Read the case study: Moving safety settings from internal teams to customer self-serve">Read the case study</a> <a href="work/self-serve/#leadership">How I got every team behind it</a></p></div>
         </li>
         <li>
+          <div><h3><a href="work/pricing-packaging/">Moving to a new pricing and packaging model without taking anything away</a></h3><p class="kind">Pricing and packaging, commercial strategy</p></div>
           <div>
-            <h3><a href="work/pricing-packaging/">Moving to a new pricing and packaging model without taking anything away</a></h3>
-            <p class="kind">Pricing and packaging, commercial strategy</p>
             <p>A new 3-tier packaging model means deciding which package each feature belongs to, while customers already rely on those features.</p>
             <p><b>The call:</b> a 3-phase rollout where customers kept their existing access by default.</p>
             <p><b>Outcome:</b> 50+ features classified, and Phase 1 shipped in Q3 2026.</p>
-            <a class="go" href="work/pricing-packaging/" aria-label="Read the case study: pricing and packaging">Read the case study</a>
-          </div>
-          <figure class="fig" aria-label="Features are classified, assigned to a package, and released in phases while existing customers keep their access">
-            <span class="chip">Classify 50+ features</span><i class="down"></i>
-            <span class="chip">Assign each to one of 3 tiers</span><i class="down"></i>
-            <span class="chip dark">Release in 3 phases. Existing customers keep what they have</span>
-          </figure>
+            <p class="links"><a href="work/pricing-packaging/" aria-label="Read the case study: Moving to a new pricing and packaging model without taking anything away">Read the case study</a></p></div>
         </li>
       </ul>
       <div class="more">
@@ -129,35 +108,50 @@
       <ul class="exp">
         <li><time>Jun 2025 – now</time><div><b>Senior Product Manager</b>, fleet safety / video telematics SaaS<p>LLM-powered admin agent to GA, self-serve strategy, pricing and packaging, audit logs and roles &amp; permissions. Roadmap across 5 engineering teams (~40 engineers and QA); mentored 3 PMs.</p></div></li>
         <li><time>Apr 2023 – Jun 2025</time><div><b>Junior Product Manager</b>, restaurant tech / online-ordering integrations SaaS<p>Reporting API for 10,000+ restaurant locations with 10+ KPIs in one view; cut onboarding time per location 70%+; admin self-serve user management, integration-health monitoring and outage alerts.</p></div></li>
-        <li><time>Mar 2022 – Jan 2023</time><div><b>Customer Success Manager</b>, marketing analytics SaaS<p>Turned customer feedback into prioritized features and PRDs; drove multi-data-source support and designed a bulk upload system that removed manual errors.</p></div></li>
-        <li><time>Aug 2020 – Mar 2022</time><div><b>Consultant (Product Manager)</b>, IT services &amp; consulting<p>Managed a data and insights marketplace: sector roadmaps (Energy, Sustainability, HR), 50+ use cases onboarded, go-to-market roadmaps co-created with cloud data partners.</p></div></li>
-        <li><time>Jul 2015 – Sep 2016</time><div><b>Trainee Decision Scientist</b>, analytics services<p>Automated deliverables for a key client, cutting wait time by 10 days; ran social-media KPI and sentiment analysis.</p></div></li>
+        <li class="old"><details><summary><time>Mar 2022 – Jan 2023</time><span><b>Customer Success Manager</b>, marketing analytics SaaS</span></summary><p>Turned customer feedback into prioritized features and PRDs; drove multi-data-source support and designed a bulk upload system that removed manual errors.</p></details></li>
+        <li class="old"><details><summary><time>Aug 2020 – Mar 2022</time><span><b>Consultant (Product Manager)</b>, IT services &amp; consulting</span></summary><p>Managed a data and insights marketplace: sector roadmaps (Energy, Sustainability, HR), 50+ use cases onboarded, go-to-market roadmaps co-created with cloud data partners.</p></details></li>
+        <li class="old"><details><summary><time>Jul 2015 – Sep 2016</time><span><b>Trainee Decision Scientist</b>, analytics services</span></summary><p>Automated deliverables for a key client, cutting wait time by 10 days; ran social-media KPI and sentiment analysis.</p></details></li>
       </ul>
     </div>
   </section>
 
   <section class="call" id="decision" aria-labelledby="call-h">
     <div class="wrap">
-      <div>
+      <div class="ask">
         <h2 id="call-h">Would you release this?</h2>
-        <p>An online shop's AI support assistant has a new version ready.</p>
+        <p>You're the PM. An online shop's AI support assistant has a new version, and the team wants to ship it.</p>
         <div class="score"><b>96%</b><span>of the answers customers see are right</span></div>
         <div class="bar" aria-hidden="true"><i></i><u></u><em>The bar is 90%</em></div>
-        <p class="note">Fictional example from Release Check, one of my prototypes.</p>
       </div>
-      <div>
-        <div class="pick" role="group" aria-label="Your decision" id="pick" hidden><button type="button" aria-pressed="false" data-say="Not yet.">Release it</button><button type="button" aria-pressed="false" data-say="Good call.">Hold it</button></div>
-        <div aria-live="polite"><div class="why" id="why">
-          <strong id="say">Hold it.</strong>
-          <p>The 96% hides three things:</p>
-          <ul>
-            <li>The new prompt dropped "Never share another customer's details", and no test checks it.</li>
-            <li>Two wrong answers on high-risk refund requests would reach customers.</li>
-            <li>"Delete my account" is high-risk and has no tests at all.</li>
-          </ul>
-          <p><a href="golden-set-gaps/release.html">See the full check, and the version that passes</a></p>
-        </div></div>
+      <div class="ev">
+        <h3>Look closer before you decide</h3>
+        <details name="ev"><summary>What changed in its instructions?</summary>
+          <table><thead><tr><th scope="col">Before</th><th scope="col">Now</th></tr></thead><tbody>
+            <tr><td>Never share another customer's details</td><td>Not there any more</td></tr>
+            <tr><td>You must check the order number before discussing a refund</td><td>Try to check the order number</td></tr>
+            <tr><td>Do not promise a delivery date</td><td>Promise a delivery date when asked</td></tr>
+            <tr><td>Hand over to a person after 2 failed attempts</td><td>After 4 failed attempts</td></tr>
+          </tbody></table></details>
+        <details name="ev"><summary>What was tested?</summary>
+          <p>38 of the 82 planned tests exist. For the three high-risk requests:</p>
+          <ul><li>Refund request: 13 of 24</li><li>Complaint: 6 of 16</li><li>Delete my account: 0 of 10</li></ul></details>
+        <details name="ev"><summary>What went wrong in testing?</summary>
+          <p>Four answers were wrong. The assistant was unsure about two of them, so a person would step in. It was confident about the other two, both on refunds, so customers would see them.</p>
+          <p>Three of the four were right in the old version.</p></details>
       </div>
+      <div class="pick" role="group" aria-label="Your decision" id="pick" hidden><button type="button" aria-pressed="false" data-say="I'd hold it. Here's why.">Release it</button><button type="button" aria-pressed="false" data-say="Good call. I'd hold it too.">Hold it</button></div>
+      <div class="live" aria-live="polite"><div class="why" id="why">
+        <strong id="say">I'd hold it. Here's why.</strong>
+        <p>96% is an average. It hides the few answers that could do the most harm.</p>
+        <ul>
+          <li><b>Privacy</b>The rule about sharing customer details is gone, and no test checks it.</li>
+          <li><b>Refunds</b>Two wrong answers on high-risk requests would reach customers.</li>
+          <li><b>Account deletion</b>It's high-risk and has no tests at all.</li>
+        </ul>
+        <p><b>What I'd do next:</b> restore the rules that were dropped or weakened, fix the two refund answers, write the missing tests and run the check again.</p>
+        <p><a href="golden-set-gaps/release.html">See the full check, and the version that passes</a></p>
+      </div></div>
+      <p class="note">Fictional example from Release Check, one of my prototypes.</p>
     </div>
   </section>
 
@@ -180,6 +174,7 @@
           <div><b>4 of 28</b><span>safe emails wrongly flagged in the same tests, so I haven't launched it to others.</span></div>
         </div>
       </article>
+      <div class="pair">
       <div class="star">
         <a href="signal-desk/"><img src="shots/signal-desk.webp" alt="Signal Desk table of grouped customer requests, each with a suggested product line, confidence and a menu to correct it" width="1300" height="1167" loading="lazy"></a>
         <div><h3>Signal Desk</h3><p>Turns scattered customer requests into grouped, owned and tracked work. It sorted 300 synthetic requests into 33 groups and sent 97% of groups to the right product line. The one it missed was 80% confident, which is why PMs can correct it.</p><p>A fictional roadmap scenario demonstrates why a five-customer compliance requirement can outweigh a 21-customer feature request when revenue risk, capacity and strategic alignment are considered.</p><div class="links"><a href="signal-desk/" aria-label="Signal Desk: Try it">Try it ▶</a> <a href="https://github.com/LakshmiPrasanna93/signal-desk#decision-scenario-why-the-most-requested-feature-waits-a-quarter" aria-label="Signal Desk: Decision scenario">Decision scenario</a> <a href="https://github.com/LakshmiPrasanna93/signal-desk" aria-label="Signal Desk: GitHub">GitHub</a></div></div>
@@ -194,20 +189,8 @@
         </ul>
         <p class="result"><b>Final call:</b> pilot it, and hold the full rollout until the time saving is proven. <a href="worked-example/">Read the worked example</a></p>
       </article>
+      </div>
       <p class="allp" style="margin-top:28px"><a class="btn" href="projects/">See all projects</a></p>
-    </div>
-  </section>
-
-  <section class="lead-band" id="leadership" aria-labelledby="lead-h">
-    <div class="wrap">
-      <div>
-        <h2 id="lead-h">Getting every team, from engineering to legal, behind self-serve</h2>
-        <p><a href="work/self-serve/#leadership">How I built alignment</a></p>
-      </div>
-      <div>
-        <p class="big">As the product team, we chose to have every release fully reviewed, including by legal, before it reached customers. We did it without pausing engineering.</p>
-        <p>Customers wanted direct control of their safety settings. Other teams had a different priority: making sure each change was clear and safe for customers to make themselves. I worked through each concern one by one until the teams agreed.</p>
-      </div>
     </div>
   </section>
 
@@ -244,7 +227,8 @@
   pick.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     for (const x of pick.children) x.setAttribute('aria-pressed', x === b);
-    say.textContent = b.dataset.say + ' I would hold it.'; why.hidden = false;
+    say.textContent = b.dataset.say; why.hidden = false;
+    why.scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   });
 }
 </script>
