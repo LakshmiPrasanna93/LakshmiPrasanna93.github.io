@@ -1,0 +1,134 @@
+/* Shared look for the small demos, loaded after each page's own styles. Matches site.css. */
+@font-face{font-family:"Schibsted Grotesk";src:url("fonts/schibsted-grotesk.woff2") format("woff2");font-weight:400 900;font-display:swap}
+body.demo{
+  --ink:#18201c; --quiet:#55605a; --line:#dbe0da; --deep:#163f30; --accent:#1d5c43; --soft:#e6efe9; --field:#f3f5f1; --edge:#7d8a82;
+  color-scheme:light; background:#fff; color:var(--ink);
+  font-family:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:16px; line-height:1.5;
+}
+body.demo h1{font-family:inherit;font-size:clamp(32px,4vw,44px);font-weight:800;line-height:1.08;letter-spacing:-.03em;color:inherit}
+body.demo :is(h2,h3){font-family:inherit;letter-spacing:-.015em}
+body.demo h2{font-weight:750}
+body.demo :is(button,input,select,textarea){font-family:inherit}
+body.demo :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+body.demo a{color:var(--accent)}
+body.demo :is(main,.wrap){max-width:1180px;padding-inline:22px}
+
+/* Top bar and page switcher line up with the content */
+body.demo :is(.lp-bar,.tabs:not([id])){font:600 16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;background:#fff;border-bottom:1px solid var(--line);padding-inline:max(22px,calc((100% - 1180px)/2 + 22px))}
+body.demo .lp-bar{min-height:64px;align-items:center;padding-block:8px}
+body.demo .lp-bar a{color:var(--ink);text-decoration:none;padding:8px 0}
+body.demo .lp-bar a:first-child{font-weight:800}
+body.demo .lp-bar a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+body.demo .tabs:not([id]) a{color:var(--quiet);text-decoration:none}
+body.demo .tabs:not([id]) a[aria-current]{color:var(--accent)}
+
+/* Fridge Roulette */
+.d-fridge{--mint:var(--soft);--door:#fff;--red:var(--accent)}
+body.d-fridge .fridge{border-radius:14px;box-shadow:none;border:1px solid #cddcd3}
+body.d-fridge .fridge::after{display:none}
+body.d-fridge .shelf{padding-right:0;border-bottom:1px solid #cddcd3}
+body.d-fridge .shelf:last-of-type{border:0}
+body.d-fridge h1{max-width:none}
+body.d-fridge .chip span{border:1px solid #cddcd3}
+body.d-fridge .chip input:checked+span{border-color:var(--deep)}
+body.d-fridge select{border:1px solid var(--edge)}
+body.d-fridge #spin{font-size:20px;font-weight:700;border-radius:10px;padding:14px;box-shadow:none}
+body.d-fridge #spin:hover{background:var(--deep)}
+body.d-fridge #spin:active{transform:none;box-shadow:none}
+body.d-fridge #spin:disabled{background:#66726c;box-shadow:none}
+body.d-fridge .dish b{font-size:clamp(30px,4vw,42px);font-weight:800;line-height:1.08}
+body.d-fridge .tip{border-top:1px solid var(--line)}
+
+/* Week Menu */
+.d-week{--leaf:var(--accent);--light:var(--field);--turmeric:var(--accent)}
+body.d-week .top{background:var(--field);border-bottom:1px solid var(--line)}
+body.d-week .top>div{max-width:1180px}
+body.d-week :is(select,input[type=number]){border:1px solid var(--edge)}
+body.d-week button{background:var(--accent);border-color:var(--accent)}
+body.d-week button:hover{background:var(--deep)}
+body.d-week .meal button,body.d-week .meal button:hover{background:none;color:var(--accent)}
+body.d-week .week{border:1px solid var(--line);background:var(--line);gap:1px;border-radius:14px}
+body.d-week .shelves h3{border-bottom:1px solid var(--line)}
+
+/* Story Bank */
+.d-story{--desk:var(--accent);--rule:#dfe6e1;--red:var(--accent);--pale:var(--quiet)}
+body.d-story #tabrow button{color:var(--ink);border:1px solid var(--line);border-bottom:0;background:var(--field)}
+body.d-story #tabrow [aria-selected=true]{background:#fff;color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+body.d-story #tabrow .new{border:0;background:none;color:var(--accent);text-decoration:underline}
+body.d-story .card{border:1px solid var(--line);border-radius:0 12px 12px 12px}
+body.d-story .card input[type=text]{font-family:inherit;border-bottom-width:2px}
+body.d-story .tags button{border-color:#a9b5ae}
+body.d-story .tags .auto{background:var(--soft);border-color:#8fb3a0}
+body.d-story .tags [aria-pressed=true]{border-color:var(--accent)}
+body.d-story .qs li{border-top:1px solid var(--line)}
+body.d-story .qs .gap{color:#8a5a00}
+body.d-story .qs button{color:var(--accent)}
+
+/* Handoff Point */
+.d-handoff{--ai:var(--accent);--hum:#a84a0a;--bg:#fff}
+body.d-handoff figure{border:1px solid var(--line);border-radius:12px}
+body.d-handoff button{border-color:var(--accent);color:var(--accent);border-radius:8px}
+body.d-handoff button:hover{background:var(--soft)}
+body.d-handoff .split{border-radius:10px;overflow:hidden}
+body.d-handoff [stroke="#1f6fb2"]{stroke:var(--ai)}
+body.d-handoff [stroke="#b8560f"]{stroke:var(--hum)}
+body.d-handoff [stroke="#12343b"]{stroke:var(--ink)}
+body.d-handoff [fill="#12343b"]{fill:var(--ink)}
+body.d-handoff [stroke="#d5e0e3"]{stroke:var(--line)}
+
+/* PRD Lint */
+.d-prd{--desk:#fff;--blue:var(--accent)}
+body.d-prd .paper{border:1px solid var(--line);border-radius:12px;box-shadow:none;overflow:hidden}
+body.d-prd .paper>*{font-family:inherit}
+body.d-prd :is(.score b,.proof dd){font-family:inherit;font-weight:800;letter-spacing:-.03em}
+body.d-prd .note{background:var(--field)}
+body.d-prd header button{border-color:var(--accent);color:var(--accent);border-radius:8px}
+
+/* Golden Set Gaps and Release Check */
+.d-golden{--gold:#f1cf7d;--pale:var(--field);--stop:#a3161d;--ok:var(--accent)}
+body.d-golden :is(textarea,input){border-color:var(--edge)}
+body.d-golden :is(td.c i,#grid td i){background:#a9cfba}
+body.d-golden .sum b{font-weight:800}
+body.d-golden ol li{border-left-color:var(--accent)}
+body.d-golden #verdict ol li{border:0}
+body.d-golden :is(button,.file){border-color:var(--accent);color:var(--accent);border-radius:8px}
+body.d-golden button[aria-pressed=true]{background:var(--accent);color:#fff}
+body.d-golden section{border-top:1px solid var(--line);padding-top:26px}
+body.d-golden label small{font-size:14px}
+body.d-golden #verdict .call{font-weight:800;letter-spacing:-.03em}
+body.d-golden #verdict :focus-visible{outline-color:#fff}
+
+/* Prompt Diff */
+.d-prompt{--bg:#fff}
+body.d-prompt .top{background:var(--field);color:var(--ink);border-bottom:1px solid var(--line)}
+body.d-prompt .top p{color:var(--quiet)}
+body.d-prompt :is(textarea,.call,.change){border-radius:10px}
+body.d-prompt textarea{border-color:var(--edge)}
+body.d-prompt :is(.row,.change){border:1px solid var(--line)}
+body.d-prompt button{border-color:var(--accent);color:var(--accent);border-radius:8px;background:#fff}
+body.d-prompt button:hover{background:var(--soft)}
+body.d-prompt .tag{background:var(--soft)}
+body.d-prompt .tag.Critical{background:#a3170f}
+body.d-prompt .tag.High{background:#ffdcd8}
+body.d-prompt .tag.Medium{background:#ffe28a}
+
+/* Style Compass and Trip Packer */
+.d-style{--a:var(--accent)}
+body.d-style h1{margin-top:34px}
+body.d-style .buy{background:var(--field)}
+body.d-style .buy input:not([type=checkbox]){border:1px solid var(--edge)}
+body.d-style .opts input:checked+span{background:var(--accent);border-color:var(--accent)}
+body.d-style .rail{border-top:1px solid var(--line)}
+body.d-style .tools button{border:1px solid var(--accent);color:var(--accent);border-radius:8px}
+.d-trip{--sky:#fff;--navy:var(--deep);--tag:var(--soft);--red:#b3261e}
+body.d-trip .tag{clip-path:none;border-radius:14px;padding:26px}
+body.d-trip .tag::before{display:none}
+body.d-trip :is(input[type=number],select){border:1px solid var(--edge)}
+body.d-trip :is(.scale,.group){border:1px solid var(--line);border-radius:12px}
+body.d-trip button{background:var(--accent)}
+body.d-trip .meter{background:var(--soft)}
+
+@media (max-width:520px){
+  body.demo .lp-bar{min-height:54px;padding-block:4px;font-size:15px}
+}
+@media print{body.demo .lp-bar{display:none}}

@@ -256,7 +256,7 @@ footer .fine{margin:44px 0 0;font-size:15px}
   body{font-size:16px}
   .wrap{padding:0 20px}
   section{padding:34px 0}
-  nav ul{gap:13px} nav li.opt{display:none}
+  nav ul{gap:12px}
   .logo{font-size:15px} header.nav nav a{font-size:14px}
   .hero{padding:26px 0 30px}
   .hero .role{font-size:16px;margin-bottom:10px}
@@ -288,8 +288,8 @@ footer .fine{margin:44px 0 0;font-size:15px}
 @media (max-width:520px){
   header.nav .wrap{flex-wrap:wrap;height:auto;padding-block:10px 4px}
   header.nav nav{width:100%}
-  nav ul{justify-content:space-between}
-  .logo{font-size:17px} header.nav nav a{font-size:15px;padding:8px 0}
+  nav ul{justify-content:space-between;gap:6px}
+  .logo{font-size:17px} header.nav nav a{font-size:clamp(12.5px,3.85vw,15px);padding:8px 0;white-space:nowrap}
   html{scroll-padding-top:96px}
 }
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
