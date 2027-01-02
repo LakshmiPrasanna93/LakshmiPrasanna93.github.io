@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit logs, from zero to GA · Lakshmi Prasanna</title>
+<meta name="description" content="Customers couldn't answer &quot;who changed what, and when?&quot; Any history that existed was spread across legacy modules.">
+<meta property="og:title" content="Audit logs, from zero to GA · Lakshmi Prasanna">
+<meta property="og:image" content="https://lakshmiprasanna93.github.io/headshot.jpg">
+<meta property="og:description" content="Customers couldn't answer &quot;who changed what, and when?&quot; Any history that existed was spread across legacy modules.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23163f30%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22system-ui%22 font-weight=%22700%22%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="../../">Lakshmi Prasanna</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="../../#work">Work</a></li>
+        <li><a href="../../#builds">Prototypes</a></li>
+        <li class="opt"><a href="../../#experience">Experience</a></li>
+        <li class="opt"><a href="../../#approach">How I work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article>
+    <header class="chead">
+      <div class="wrap">
+        <div class="crumbs"><a href="../../#work">← All case studies</a></div>
+        <h1>Audit logs, from zero to GA</h1>
+        <p>Role: PM owner across discovery, PRDs and phased delivery.</p>
+      </div>
+    </header>
+    <div class="wrap cbody">
+      <div class="cgrid">
+        <div class="ctext">
+        <div><h2>Problem</h2><p>Customers couldn't answer "who changed what, and when?" Any history that existed was spread across legacy modules.</p></div>
+        <div><h2>What I did</h2><ul>
+              <li>Ran discovery on customer needs and usage patterns</li>
+              <li>Wrote PRDs for field-level diffs, bulk-update grouping and tombstones for deleted entities</li></ul></div>
+        <div><h2>Why it mattered</h2><p>An audit trail is the precondition for letting an AI agent make changes. It is the trust layer the AI work builds on.</p></div>
+        <div><table class="dtable">
+            <caption>How customer feedback shaped the next phase</caption>
+            <thead><tr><th scope="col">Customer insight</th><th scope="col">Product decision</th><th scope="col">Trade-off</th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="Customer insight">After launch, several customers asked to see the previous and new value of a change, not only that something had changed.</td>
+                <td data-label="Product decision">Made before-and-after values a focus of the next phase, across the admin modules.</td>
+                <td data-label="Trade-off"><b>Simplicity versus detail.</b> With limited time and technical constraints, we chose to release a simpler history first and add field-level detail one phase later.</td>
+              </tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="cside">
+          <figure class="fig" aria-label="Example audit log entry showing who changed what, with the previous and new value">
+            <div class="log"><span class="h">Who</span><span class="h">Before</span><span class="h">After</span><span>Admin A</span><span><s>Viewer</s></span><span>Editor</span><span>Admin B</span><span><s>Active</s></span><span>Inactive</span></div>
+            <figcaption>Made-up entries. First release: that something changed. Next phase: the value before and after.</figcaption>
+          </figure>
+        <p class="outcome" style="margin:0"><b>Result</b>GA, giving customers change history for users, vehicles and devices.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+  <div class="wrap"><nav class="cnext" aria-label="More case studies"><a href="../ai-assistant/">Next: Taking an enterprise AI assistant to GA, gated by evals →</a><a href="../../#work">All case studies</a></nav></div>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>Open to conversations about AI product management, agent design and B2B SaaS platforms.</p>
+    <div class="contact">
+      <a class="btn primary" href="mailto:lakshmi.dsce@gmail.com">Email me</a>
+      <a class="btn" href="../../Lakshmi_Prasanna_Resume.pdf">Resume (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/lakshmiprasanna-in/">LinkedIn</a>
+      <a class="btn" href="https://github.com/LakshmiPrasanna93">GitHub</a>
+    </div>
+    <p class="fine">© 2027 Lakshmi Prasanna · Plain HTML and CSS on GitHub Pages. <a href="https://github.com/LakshmiPrasanna93/LakshmiPrasanna93.github.io">How I built this</a></p>
+  </div>
+</footer>
+</body>
+</html>
