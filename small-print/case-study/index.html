@@ -3,16 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Finding the contract clause that costs you, without trusting AI to explain it · Lakshmi Prasanna</title>
-<meta name="description" content="Rules missed most risky clauses. AI found them but sometimes explained them backwards. So Small Print lets AI point to a line, and shows the contract's own words.">
-<meta property="og:title" content="Finding the contract clause that costs you, without trusting AI to explain it · Lakshmi Prasanna">
-<meta property="og:image" content="https://lakshmiprasanna93.github.io/headshot.jpg">
-<meta property="og:description" content="Rules missed most risky clauses. AI found them but sometimes explained them backwards. So Small Print lets AI point to a line, and shows the contract's own words.">
+<title>Small Print · Evaluating local AI for contract review · Lakshmi Prasanna</title>
+<meta name="description" content="A local AI model found 24 of 24 risky clauses in six synthetic contracts but flagged 7 harmless clauses. Why I kept the original wording.">
+<link rel="canonical" href="https://lakshmiprasanna93.github.io/small-print/case-study/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lakshmiprasanna93.github.io/small-print/case-study/">
+<meta property="og:title" content="Small Print · Evaluating local AI for contract review · Lakshmi Prasanna">
+<meta property="og:description" content="A local AI model found 24 of 24 risky clauses in six synthetic contracts but flagged 7 harmless clauses. Why I kept the original wording.">
+<meta property="og:image" content="https://lakshmiprasanna93.github.io/previews/small-print.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Small Print · 24 of 24 risky clauses found · 7 false alarms in six synthetic agreements">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23163f30%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22system-ui%22 font-weight=%22700%22%3EL%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../site.css">
 <style>.four th,.four td{width:25%}.chead h1{max-width:24ch}</style>
+<link rel="stylesheet" href="../../portfolio.css">
 </head>
-<body>
+<body class="portfolio-page">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
@@ -35,8 +43,9 @@
     <header class="chead">
       <div class="wrap">
         <div class="crumbs"><a href="../../projects/">← All projects</a></div>
-        <h1>Finding the contract clause that costs you, without trusting AI to explain it</h1>
-        <p>Small Print, a personal prototype. Role: product direction, from my own paperwork problem to the release calls. Development was AI-assisted. Status: working prototype, not yet tried with users.</p>
+        <div class="stage">Personal prototype · Local AI</div><h1>Why Small Print highlights clauses in the original wording</h1>
+        <p class="finding">Across six synthetic agreements, the local model flagged all 24 risky clauses and 7 of 24 harmless ones. That missed my limit of four false alarms.</p>
+        <p>I led the product decisions and used AI to help build it. I haven’t tested it with users yet. The web demo uses rules, while the laptop version adds local AI.</p>
         <div class="btns" style="margin-top:20px"><a class="btn primary" href="../">Try it ▶</a> <a class="btn" href="https://github.com/LakshmiPrasanna93/small-print">GitHub</a></div>
       </div>
     </header>
@@ -47,7 +56,7 @@
         <div><h2>Why not a summary</h2><p>You sign the original, not the summary. If a summary drops a condition or gets a clause wrong, you can't see it. So Small Print makes the lines worth reading bigger and keeps the contract's own words in front of you.</p></div>
         <div><h2>Rules came first, and weren't enough</h2><p>The first version matched common wording. It was private and free to run, but it read some clauses backwards and missed plain wording. I set pass marks before each test and used clauses it had never seen. It failed three rounds. Each fix helped with known wording, and each new set brought phrases it didn't know.</p></div>
         <div><h2>AI found the risks, then explained some backwards</h2><p>I tried five small AI models that run on a laptop, so no contract leaves the device. The best found all 30 risky clauses, where the rules had found 17. But every model got 3 to 5 clauses backwards, such as saying the tenant repays the deposit to the landlord. In a contract, a confident wrong explanation is worse than none.</p></div>
-        <div><h2>The call: AI points, the contract speaks</h2><p>I kept what the model is good at and removed what it isn't. <b>It can only say which lines to read.</b> Its own words never reach the page. The rules still explain the wording they recognise, and lines the model couldn't read are marked.</p></div>
+        <div><h2>Key decision · Keep the contract’s wording</h2><p>I kept what the model is good at and removed what it isn't. <b>It can only say which lines to read.</b> Its own words never reach the page. The rules still explain the wording they recognise, and lines the model couldn't read are marked.</p></div>
         </div>
         <div class="cside">
           <figure class="fig" aria-label="The AI answers yes or no for each line. The page shows the contract's own words, and the reader decides what to ask.">
@@ -88,14 +97,14 @@
 <footer id="contact">
   <div class="wrap">
     <h2>Let's talk</h2>
-    <p>Open to conversations about AI product management, agent design and B2B SaaS platforms.</p>
+    <p>Based in Bengaluru. Open to Senior and Principal Product Manager roles in enterprise AI and B2B SaaS.</p>
     <div class="contact">
       <a class="btn primary" href="mailto:lakshmi.dsce@gmail.com">Email me</a>
       <a class="btn" href="../../Lakshmi_Prasanna_Resume.pdf">Resume (PDF)</a>
       <a class="btn" href="https://www.linkedin.com/in/lakshmiprasanna-in/">LinkedIn</a>
       <a class="btn" href="https://github.com/LakshmiPrasanna93">GitHub</a>
     </div>
-    <p class="fine">© 2027 Lakshmi Prasanna · Plain HTML and CSS on GitHub Pages. <a href="https://github.com/LakshmiPrasanna93/LakshmiPrasanna93.github.io">How I built this</a></p>
+    <p class="fine">© 2027 Lakshmi Prasanna · <a href="https://github.com/LakshmiPrasanna93/LakshmiPrasanna93.github.io">How I built this</a></p>
   </div>
 </footer>
 </body>

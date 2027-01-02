@@ -3,15 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Taking an enterprise AI assistant to GA, gated by evals · Lakshmi Prasanna</title>
-<meta name="description" content="Admins spent too long hunting for answers across complex admin screens. &quot;It looked good in the demo&quot; wasn't a launch bar we could defend to enterprise customers.">
-<meta property="og:title" content="Taking an enterprise AI assistant to GA, gated by evals · Lakshmi Prasanna">
-<meta property="og:image" content="https://lakshmiprasanna93.github.io/headshot.jpg">
-<meta property="og:description" content="Admins spent too long hunting for answers across complex admin screens. &quot;It looked good in the demo&quot; wasn't a launch bar we could defend to enterprise customers.">
+<title>How we decided an AI assistant was ready to launch · Lakshmi Prasanna</title>
+<meta name="description" content="How I evaluated a read-only AI assistant across 200+ test cases and led its launch for 60 eligible top-tier accounts.">
+<link rel="canonical" href="https://lakshmiprasanna93.github.io/work/ai-assistant/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lakshmiprasanna93.github.io/work/ai-assistant/">
+<meta property="og:title" content="How we decided an AI assistant was ready to launch · Lakshmi Prasanna">
+<meta property="og:description" content="How I evaluated a read-only AI assistant across 200+ test cases and led its launch for 60 eligible top-tier accounts.">
+<meta property="og:image" content="https://lakshmiprasanna93.github.io/previews/ai-assistant.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Launching an AI assistant · 200+ evaluation cases · 60 eligible enterprise accounts">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23163f30%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22system-ui%22 font-weight=%22700%22%3EL%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../portfolio.css">
 </head>
-<body>
+<body class="portfolio-page">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
@@ -34,45 +42,47 @@
     <header class="chead">
       <div class="wrap">
         <div class="crumbs"><a href="../../#work">← All case studies</a></div>
-        <h1>Taking an enterprise AI assistant to GA, gated by evals</h1>
-        <p>Role: PM owner, from scoping through launch.</p>
+        <span class="stage">Live</span>
+        <h1>How we decided an AI assistant was ready to launch</h1>
+        <p class="finding">We launched for 60 eligible enterprise accounts with a suite of 200+ evaluation cases.</p>
+        <p>I owned the assistant from scoping through general availability and defined its release criteria.</p>
+        <div class="labels"><span>AI agents</span><span>LLM evaluation</span><span>Role-based access</span></div>
       </div>
     </header>
     <div class="wrap cbody">
       <div class="cgrid">
         <div class="ctext">
-        <div><h2>Problem</h2><p>Admins spent too long hunting for answers across complex admin screens. "It looked good in the demo" wasn't a launch bar we could defend to enterprise customers.</p></div>
-        <div><h2>What I did</h2><ul>
-              <li>Scoped v1 as a read-only Q&amp;A agent, with access scoped by each user's role</li>
-              <li>Designed an eval suite with must-pass gates for tool selection, parameter accuracy, response quality and guardrails</li>
-              <li>Tracked known bugs separately, so an eval regression always meant a new failure</li></ul></div>
-        <div><h2>Key trade-off</h2><p>Evaluated a multi-agent supervisor architecture and <b>deferred it because of latency</b>. Single-agent first, with complexity added only when the data asks for it.</p></div>
+          <div><h2>What admins needed</h2><p>Fleet admins had to search across several screens for answers. An assistant could shorten that search, but it needed to respect the same permissions as the product.</p></div>
+          <div><h2>Why we started with one agent</h2><p>I scoped the first version to <b>read-only answers within each admin’s role</b>. We evaluated a supervisor coordinating multiple agents and found it added latency. For this first release, a single agent could answer the questions without that extra wait.</p></div>
+          <div><h2>LLM evaluation before launch</h2><p>I designed four checks for every prompt change. Did the assistant choose the right tool and supply the right parameters? Was the answer useful and accurate? Did the safeguards hold? A release had to pass all four checks.</p><p>We made the assistant generally available to 60 eligible top-tier accounts. The first version could answer questions but could not change settings.</p></div>
+          <div id="streaming"><h2>When to display a table</h2><p>We found that tables added no latency. My recommendation was to stream the text immediately and show each table once it was complete, so the admin could read the answer without watching rows shift.</p></div>
+          <div><h2>Try a release decision</h2><p>In this separate, fictional support example, 96% of the answers customers see are correct. Inspect the test results and <a href="../../#decision">decide whether to ship</a>.</p></div>
         </div>
         <div class="cside">
           <figure class="fig" aria-label="Four must-pass eval gates stand between a new version and release">
             <span class="chip dark">New version of the assistant</span>
             <div class="gates"><span class="chip">Tool selection</span><span class="chip">Parameter accuracy</span><span class="chip">Response quality</span><span class="chip">Guardrails</span></div>
-            <span class="chip dark">Release, only if every gate passes</span>
+            <span class="chip dark">Release only when all four checks pass</span>
           </figure>
-        <p class="outcome" style="margin:0"><b>Result</b>GA for eligible top-tier accounts, with an objective go/no-go bar and a regression net for every prompt change.</p>
+          <p class="outcome">Every prompt change went through regression testing. We tracked known issues separately so we could spot new failures.</p>
         </div>
       </div>
     </div>
   </article>
-  <div class="wrap"><nav class="cnext" aria-label="More case studies"><a href="../self-serve/">Next: Moving safety settings from internal teams to customer self-serve →</a><a href="../../#work">All case studies</a></nav></div>
+  <div class="wrap"><nav class="cnext" aria-label="More case studies"><a href="../../#work">← All case studies</a><a href="../pricing-packaging/">Next · Protecting existing access across three pricing tiers →</a></nav></div>
 </main>
 
 <footer id="contact">
   <div class="wrap">
     <h2>Let's talk</h2>
-    <p>Open to conversations about AI product management, agent design and B2B SaaS platforms.</p>
+    <p>Based in Bengaluru. Open to Senior and Principal Product Manager roles in enterprise AI and B2B SaaS.</p>
     <div class="contact">
       <a class="btn primary" href="mailto:lakshmi.dsce@gmail.com">Email me</a>
       <a class="btn" href="../../Lakshmi_Prasanna_Resume.pdf">Resume (PDF)</a>
       <a class="btn" href="https://www.linkedin.com/in/lakshmiprasanna-in/">LinkedIn</a>
       <a class="btn" href="https://github.com/LakshmiPrasanna93">GitHub</a>
     </div>
-    <p class="fine">© 2027 Lakshmi Prasanna · Plain HTML and CSS on GitHub Pages. <a href="https://github.com/LakshmiPrasanna93/LakshmiPrasanna93.github.io">How I built this</a></p>
+    <p class="fine">© 2027 Lakshmi Prasanna · <a href="https://github.com/LakshmiPrasanna93/LakshmiPrasanna93.github.io">How I built this</a></p>
   </div>
 </footer>
 </body>

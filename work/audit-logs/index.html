@@ -3,15 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Audit logs, from zero to GA · Lakshmi Prasanna</title>
-<meta name="description" content="Customers couldn't answer &quot;who changed what, and when?&quot; Any history that existed was spread across legacy modules.">
-<meta property="og:title" content="Audit logs, from zero to GA · Lakshmi Prasanna">
-<meta property="og:image" content="https://lakshmiprasanna93.github.io/headshot.jpg">
-<meta property="og:description" content="Customers couldn't answer &quot;who changed what, and when?&quot; Any history that existed was spread across legacy modules.">
+<title>When a change log needed more detail · Lakshmi Prasanna</title>
+<meta name="description" content="How customer feedback changed the roadmap for audit logs, from a basic history to before-and-after values.">
+<link rel="canonical" href="https://lakshmiprasanna93.github.io/work/audit-logs/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lakshmiprasanna93.github.io/work/audit-logs/">
+<meta property="og:title" content="When a change log needed more detail · Lakshmi Prasanna">
+<meta property="og:description" content="How customer feedback changed the roadmap for audit logs, from a basic history to before-and-after values.">
+<meta property="og:image" content="https://lakshmiprasanna93.github.io/previews/audit-logs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Audit logs · Who changed what? · How customers shaped the next release">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23163f30%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22system-ui%22 font-weight=%22700%22%3EL%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../portfolio.css">
 </head>
-<body>
+<body class="portfolio-page">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
@@ -34,54 +42,45 @@
     <header class="chead">
       <div class="wrap">
         <div class="crumbs"><a href="../../#work">← All case studies</a></div>
-        <h1>Audit logs, from zero to GA</h1>
-        <p>Role: PM owner across discovery, PRDs and phased delivery.</p>
+        <span class="stage">Live</span>
+        <h1>When a change log needed more detail</h1>
+        <p class="finding">Admins gained a history of changes to users, vehicles and devices. Their feedback shaped the next release.</p>
+        <p>I led customer discovery, wrote the product requirements and managed phased delivery.</p>
+        <div class="labels"><span>Customer discovery</span><span>Audit trails</span><span>Prioritisation</span></div>
       </div>
     </header>
     <div class="wrap cbody">
       <div class="cgrid">
         <div class="ctext">
-        <div><h2>Problem</h2><p>Customers couldn't answer "who changed what, and when?" Any history that existed was spread across legacy modules.</p></div>
-        <div><h2>What I did</h2><ul>
-              <li>Ran discovery on customer needs and usage patterns</li>
-              <li>Wrote PRDs for field-level diffs, bulk-update grouping and tombstones for deleted entities</li></ul></div>
-        <div><h2>Why it mattered</h2><p>An audit trail is the precondition for letting an AI agent make changes. It is the trust layer the AI work builds on.</p></div>
-        <div><table class="dtable">
-            <caption>How customer feedback shaped the next phase</caption>
-            <thead><tr><th scope="col">Customer insight</th><th scope="col">Product decision</th><th scope="col">Trade-off</th></tr></thead>
-            <tbody>
-              <tr>
-                <td data-label="Customer insight">After launch, several customers asked to see the previous and new value of a change, not only that something had changed.</td>
-                <td data-label="Product decision">Made before-and-after values a focus of the next phase, across the admin modules.</td>
-                <td data-label="Trade-off"><b>Simplicity versus detail.</b> With limited time and technical constraints, we chose to release a simpler history first and add field-level detail one phase later.</td>
-              </tr>
-            </tbody>
-          </table></div>
+          <div><h2>Who changed what, and when?</h2><p>Customers had to look across older modules to reconstruct an account change. I investigated what they needed to see and how they used the existing tools.</p></div>
+          <div><h2>What we shipped first</h2><p>With limited time and technical constraints, we released a basic history across users, vehicles and devices. We deferred the extra work needed to capture the old and new values for individual fields.</p></div>
+          <div><h2>How feedback changed the roadmap</h2><p>After launch, several customers asked to see the previous and new values. Knowing that a role changed still left them wondering which permissions a person gained or lost. <b>Before-and-after values became a priority for the next phase.</b></p></div>
+          <div><h2>Product requirements</h2><p>I specified how to show field-level differences, group bulk updates and keep a useful record after an item was deleted.</p></div>
         </div>
         <div class="cside">
           <figure class="fig" aria-label="Example audit log entry showing who changed what, with the previous and new value">
             <div class="log"><span class="h">Who</span><span class="h">Before</span><span class="h">After</span><span>Admin A</span><span><s>Viewer</s></span><span>Editor</span><span>Admin B</span><span><s>Active</s></span><span>Inactive</span></div>
-            <figcaption>Made-up entries. First release: that something changed. Next phase: the value before and after.</figcaption>
+            <figcaption>Illustrative entries showing the detail customers asked for after the first release.</figcaption>
           </figure>
-        <p class="outcome" style="margin:0"><b>Result</b>GA, giving customers change history for users, vehicles and devices.</p>
+          <p class="outcome">A change history also gives admins a way to trace future actions by an AI assistant.</p>
         </div>
       </div>
     </div>
   </article>
-  <div class="wrap"><nav class="cnext" aria-label="More case studies"><a href="../policy-settings/">Next: Turning a customer's safety policy into recommended settings →</a><a href="../../#work">All case studies</a></nav></div>
+  <div class="wrap"><nav class="cnext" aria-label="More case studies"><a href="../../#work">← All case studies</a><a href="../policy-settings/">Next · Why AI only recommends safety settings →</a></nav></div>
 </main>
 
 <footer id="contact">
   <div class="wrap">
     <h2>Let's talk</h2>
-    <p>Open to conversations about AI product management, agent design and B2B SaaS platforms.</p>
+    <p>Based in Bengaluru. Open to Senior and Principal Product Manager roles in enterprise AI and B2B SaaS.</p>
     <div class="contact">
       <a class="btn primary" href="mailto:lakshmi.dsce@gmail.com">Email me</a>
       <a class="btn" href="../../Lakshmi_Prasanna_Resume.pdf">Resume (PDF)</a>
       <a class="btn" href="https://www.linkedin.com/in/lakshmiprasanna-in/">LinkedIn</a>
       <a class="btn" href="https://github.com/LakshmiPrasanna93">GitHub</a>
     </div>
-    <p class="fine">© 2027 Lakshmi Prasanna · Plain HTML and CSS on GitHub Pages. <a href="https://github.com/LakshmiPrasanna93/LakshmiPrasanna93.github.io">How I built this</a></p>
+    <p class="fine">© 2027 Lakshmi Prasanna · <a href="https://github.com/LakshmiPrasanna93/LakshmiPrasanna93.github.io">How I built this</a></p>
   </div>
 </footer>
 </body>
