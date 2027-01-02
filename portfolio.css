@@ -172,3 +172,34 @@
   .portfolio header.nav .wrap,.portfolio-page header.nav .wrap{padding-inline:12px}
   .portfolio header.nav ul,.portfolio-page header.nav ul{gap:10px}
 }
+
+/* home page: use wide screens, and run sections together instead of stacking full-width bands */
+.nb{white-space:nowrap}
+.portfolio{--max:1400px}
+.portfolio .side{display:grid;grid-template-columns:minmax(0,1fr);padding-block:40px 8px;row-gap:34px}
+.portfolio .side>section{padding:0;border:0}
+.portfolio .side #approach{padding:0;border:0}
+.portfolio .exp time{white-space:nowrap}
+.portfolio .side section>.wrap{padding:0;max-width:none}
+#about p{margin:0 0 10px;line-height:1.55;max-width:66ch}
+#about h2,#approach h2{margin-bottom:12px}
+.portfolio .call{background:none;padding-block:28px 12px}
+.portfolio .call>.wrap{background:var(--field);border-radius:14px;padding:30px 32px;max-width:calc(var(--max) - 48px)}
+@media(min-width:1100px){
+  .portfolio .side{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:64px}
+  #experience{grid-area:1/1/3/2}
+  #about{grid-area:1/2}
+  #approach{grid-area:2/2}
+  .portfolio .principles{grid-template-columns:minmax(0,1fr);gap:0;margin-top:0;border-top:1px solid var(--muted)}
+  .portfolio .principles li{padding:12px 0;border-bottom:1px solid var(--line)}
+  .portfolio .principles h3{font-size:18px;margin-bottom:2px}
+  .portfolio .exp li{grid-template-columns:184px minmax(0,1fr);column-gap:24px}
+  .portfolio .exp .wins li{grid-template-columns:none}
+  .portfolio .exp .old summary{grid-template-columns:184px minmax(0,1fr) auto;column-gap:24px}
+  .portfolio .exp .old p{margin-left:208px}
+}
+@media(max-width:1448px){.portfolio .call>.wrap{margin-inline:24px}}
+@media(max-width:760px){
+  .portfolio .side{padding-top:30px}
+  .portfolio .call>.wrap{margin-inline:8px;padding:22px 14px}
+}
