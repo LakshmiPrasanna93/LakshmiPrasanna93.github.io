@@ -8,9 +8,9 @@
 <meta property="og:title" content="Lakshmi Prasanna — Senior Product Manager, AI & B2B SaaS">
 <meta property="og:image" content="https://lakshmiprasanna93.github.io/headshot.jpg">
 <meta property="og:description" content="Case studies in AI agents, evals and enterprise admin platforms, plus AI builds.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23b4532a%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22system-ui%22 font-weight=%22700%22%3EL%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23163f30%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22system-ui%22 font-weight=%22700%22%3EL%3C/text%3E%3C/svg%3E">
 <script>/* old links to sections that now have their own page */
-(function(){var h=location.hash.slice(1);if(["signal-desk","ai-run-calculator","ux-teardown"].indexOf(h)>=0)location.replace(h+"/")})();</script>
+(function(){var h=location.hash.slice(1),m={"signal-desk":"signal-desk/","ai-run-calculator":"ai-run-calculator/","ux-teardown":"ux-teardown/","case-ai-assistant":"work/ai-assistant/","case-self-serve":"work/self-serve/","case-policy-settings":"work/policy-settings/","case-audit-logs":"work/audit-logs/","lead-self-serve":"work/self-serve/#leadership"};if(Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h])})();</script>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -24,7 +24,7 @@
         <li><a href="#work">Work</a></li>
         <li><a href="#builds">Prototypes</a></li>
         <li class="opt"><a href="#experience">Experience</a></li>
-        <li class="opt"><a href="#approach">Approach</a></li>
+        <li class="opt"><a href="#approach">How I work</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -34,136 +34,112 @@
 <main id="main">
   <section class="hero" id="top">
     <div class="wrap">
-      <img class="avatar" src="headshot.jpg" alt="Lakshmi Prasanna" width="96" height="96">
-      <p class="open">Open to AI PM roles</p>
-      <p class="eyebrow">Senior Product Manager · AI agents &amp; enterprise B2B SaaS</p>
-      <h1>I build AI assistants enterprises can actually trust.</h1>
-      <p class="lead">I'm Lakshmi Prasanna, a product manager in Bengaluru working in fleet safety and video telematics SaaS. I take AI agents from scoping to GA with eval gates, guardrails and cost discipline. I also own the trust layer they depend on: permissions, audit trails and self-serve configuration.</p>
-      <ul class="reach" aria-label="Contact">
-        <li><a href="mailto:lakshmi.dsce@gmail.com">lakshmi.dsce@gmail.com</a></li>
-        <li><a href="https://www.linkedin.com/in/lakshmiprasanna-in/">LinkedIn</a></li>
-        <li><a href="https://github.com/LakshmiPrasanna93">GitHub</a></li>
-      </ul>
-      <div class="btns">
-        <a class="btn primary" href="#work">Read case studies</a>
-        <a class="btn" href="#builds">Try the prototypes</a>
-        <a class="btn" href="Lakshmi_Prasanna_Resume.pdf">Resume (PDF)</a>
+      <div>
+        <p class="role">Senior Product Manager, AI agents and enterprise B2B SaaS</p>
+        <h1>I build AI assistants enterprises can actually trust.</h1>
+        <p class="lead">I work in fleet safety and video telematics SaaS. I take AI agents from scoping to GA with eval gates, guardrails and cost discipline. I also own the trust layer they depend on: permissions, audit trails and self-serve configuration.</p>
+        <div class="btns">
+          <a class="btn primary" href="#work">Read case studies</a>
+          <a class="btn" href="#builds">Try the prototypes</a>
+          <a class="btn" href="Lakshmi_Prasanna_Resume.pdf">Resume (PDF)</a>
+        </div>
+        <ul class="reach" aria-label="Contact">
+          <li><a href="mailto:lakshmi.dsce@gmail.com">lakshmi.dsce@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/lakshmiprasanna-in/">LinkedIn</a></li>
+          <li><a href="https://github.com/LakshmiPrasanna93">GitHub</a></li>
+        </ul>
       </div>
+      <figure><img class="portrait" src="headshot.jpg" alt="Lakshmi Prasanna" width="400" height="400"><figcaption><b>Lakshmi Prasanna</b>Bengaluru. Open to AI PM roles.</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="proof"><div class="wrap">
       <div class="stats" role="list">
         <div class="stat" role="listitem"><b>7+</b><span>years in B2B technology, 5+ in product management</span></div>
         <div class="stat" role="listitem"><b>~40</b><span>engineers and QA across 5 teams on my roadmap</span></div>
         <div class="stat" role="listitem"><b>10,000+</b><span>restaurant locations served by a reporting API I led, in my previous role</span></div>
         <div class="stat" role="listitem"><b>70%+</b><span>less onboarding time per location, in my previous role</span></div>
       </div>
-    </div>
-  </section>
+  </div></div>
 
   <section id="work" aria-labelledby="work-h">
     <div class="wrap">
       <h2 id="work-h">Featured case studies</h2>
       <p class="sub">From fleet safety / video telematics SaaS, described at a high level. Happy to talk through how I made the decisions.</p>
-      <div class="feature">
-
-        <article class="fcase" id="case-ai-assistant">
-          <span class="tag">AI agent</span><span class="tag">Evals</span><span class="tag">0 → GA</span>
-          <h3>Taking an enterprise AI assistant to GA, gated by evals</h3>
-          <p class="ctx">Role: PM owner, from scoping through launch.</p>
-          <div class="fcols">
-            <div><h4>Problem</h4><p>Admins spent too long hunting for answers across complex admin screens. "It looked good in the demo" wasn't a launch bar we could defend to enterprise customers.</p></div>
-            <div><h4>What I did</h4><ul>
-              <li>Scoped v1 as a read-only Q&amp;A agent, with access scoped by each user's role</li>
-              <li>Designed an eval suite with must-pass gates for tool selection, parameter accuracy, response quality and guardrails</li>
-              <li>Tracked known bugs separately, so an eval regression always meant a new failure</li></ul></div>
-            <div><h4>Key trade-off</h4><p>Evaluated a multi-agent supervisor architecture and <b>deferred it because of latency</b>. Single-agent first, with complexity added only when the data asks for it.</p></div>
+      <ul class="cases">
+        <li>
+          <div>
+            <h3><a href="work/ai-assistant/">Taking an enterprise AI assistant to GA, gated by evals</a></h3>
+            <p class="kind">AI agent, evals, 0 to GA</p>
+            <p>Admins spent too long hunting for answers across complex admin screens. "It looked good in the demo" wasn't a launch bar we could defend to enterprise customers.</p>
+            <p><b>The call:</b> deferred a multi-agent architecture because of latency. Single-agent first.</p>
+            <a class="go" href="work/ai-assistant/" aria-label="Read the case study: Taking an enterprise AI assistant to GA, gated by evals">Read the case study</a>
           </div>
-          <p class="result"><b>Result:</b> GA for eligible top-tier accounts, with an objective go/no-go bar and a regression net for every prompt change.</p>
-        </article>
-
-        <article class="fcase" id="case-self-serve">
-          <span class="tag">Platform strategy</span><span class="tag">Self-serve</span><span class="tag">Change management</span>
-          <h3>Moving safety settings from internal teams to customer self-serve</h3>
-          <p class="ctx">Role: co-developed the strategy and led its execution.</p>
-          <div class="fcols">
-            <div><h4>Customer problem</h4><p>Customers wanted to run their own safety programs. Instead, changing a safety setting meant raising a request and waiting for an internal team to make the change in a back-end tool.</p></div>
-            <div><h4>How we prioritised</h4><p>We decided which settings to make self-serve first based on two things: <b>the volume of support tickets, and how complex the setting was for users</b>. Many of the internal tools were workarounds that suited trained staff but weren't stable enough for customers, so <b>we rebuilt them for customers instead of exposing them as they were</b>.</p></div>
-            <div><h4>Phased rollout</h4><ul>
-              <li>Released settings one at a time, not as one big launch</li>
-              <li>Built a reusable framework alongside, so other teams could make their own features self-serve from day one</li>
-              <li>Held each release until its impact messages, role access and guardrails were agreed</li></ul></div>
+          <figure class="fig" aria-label="Four must-pass eval gates stand between a new version and release">
+            <span class="chip dark">New version of the assistant</span>
+            <div class="gates"><span class="chip">Tool selection</span><span class="chip">Parameter accuracy</span><span class="chip">Response quality</span><span class="chip">Guardrails</span></div>
+            <span class="chip dark">Release, only if every gate passes</span>
+          </figure>
+        </li>
+        <li>
+          <div>
+            <h3><a href="work/self-serve/">Moving safety settings from internal teams to customer self-serve</a></h3>
+            <p class="kind">Platform strategy, self-serve, change management</p>
+            <p>Customers wanted to run their own safety programs. Instead, changing a safety setting meant raising a request and waiting for an internal team.</p>
+            <p><b>The call:</b> rebuilt the internal tools for customers instead of exposing them as they were. 4+ releases to GA in 2026.</p>
+            <a class="go" href="work/self-serve/" aria-label="Read the case study: Moving safety settings from internal teams to customer self-serve">Read the case study</a>
           </div>
-          <div class="fcols fcols-next">
-            <div><h4>My contribution</h4><ul>
-              <li>Co-developed the strategy, then led delivery of the releases</li>
-              <li>Worked through each team's concerns, from engineering to legal, until they backed the move</li>
-              <li>Made a review before release a standard step for every new self-serve feature</li></ul></div>
+          <figure class="fig" aria-label="Before, a setting change went through a request and an internal team. Now the customer changes it directly.">
+            <div class="route"><b>Before</b><div class="steps"><span class="chip off">Customer</span><span class="chip off">Request</span><span class="chip off">Internal team</span><span class="chip off">Back-end tool</span><span class="chip off">Setting</span></div></div>
+            <div class="route"><b>Now</b><div class="steps"><span class="chip dark">Customer</span><span class="chip dark">Setting</span></div></div>
+            <figcaption>With impact messages, role access and guardrails agreed before each release.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <div>
+            <h3><a href="work/policy-settings/">Turning a customer's safety policy into recommended settings</a></h3>
+            <p class="kind">Generative AI, AI governance. Internal only, not released to customers</p>
+            <p>A safety policy says how drivers should behave. The product needs that as individual settings, and every customer words their policy differently.</p>
+            <p><b>The call:</b> the model's job stops at a recommendation.</p>
+            <a class="go" href="work/policy-settings/" aria-label="Read the case study: Turning a customer's safety policy into recommended settings">Read the case study</a>
           </div>
-          <p class="result"><b>Result:</b> 4+ releases to GA in 2026, and a framework other teams can reuse for their own self-serve features.</p>
-        </article>
-
-        <article class="fcase" id="case-policy-settings">
-          <span class="tag">Generative AI</span><span class="tag">AI governance</span><span class="tag">Discovery</span>
-          <h3>Turning a customer's safety policy into recommended settings</h3>
-          <p class="ctx">Role: PM for the feature and author of its AI risk assessment. Status: cleared AI risk and legal review; internal only, not released to customers.</p>
-          <div class="fcols fcols-2">
-            <div><h4>Customer problem</h4><p>A customer's safety policy says how its drivers should behave. The product needs that as individual settings. Without this feature, a person has to read the policy, work out which settings match it and get each one changed. For many settings, that meant a request to an internal team.</p></div>
-            <div><h4>Why AI</h4><p>Safety policies are free text, and every customer words and structures theirs differently. Fixed rules or keyword matching would break on the next document. Interpreting that language is the part that needs a model, and <b>the model's job stops at a recommendation</b>.</p></div>
-            <div><h4>Risks and approval</h4><p>The main risks are a setting the policy doesn't support, a requirement the model misses, and an admin accepting a suggestion without understanding its effect. A wrong safety setting has real consequences, so the feature went through an AI risk assessment and a legal review before any customer release.</p></div>
-            <div><h4>How I would measure it</h4><p>For accuracy, I would compare recommendations with settings chosen by experts for the same policies, counting wrong and missed settings separately. For value, I would track how many suggestions admins accept, edit or reject, the time from policy to finished setup, and setup requests to internal teams.</p></div>
+          <figure class="fig" aria-label="The model reads a policy and recommends settings. An admin makes the decision.">
+            <span class="chip">The customer's safety policy, in their own words</span><i class="down"></i>
+            <span class="chip">The model recommends matching settings</span><i class="down"></i>
+            <span class="chip dark">An admin accepts, edits or rejects each one</span>
+          </figure>
+        </li>
+        <li>
+          <div>
+            <h3><a href="work/audit-logs/">Audit logs, from zero to GA</a></h3>
+            <p class="kind">Platform, compliance, discovery</p>
+            <p>Customers couldn't answer "who changed what, and when?" Any history that existed was spread across legacy modules.</p>
+            <p><b>The call:</b> released a simpler history first and added field-level detail one phase later.</p>
+            <a class="go" href="work/audit-logs/" aria-label="Read the case study: Audit logs, from zero to GA">Read the case study</a>
           </div>
-        </article>
-
-        <article class="fcase" id="case-audit-logs">
-          <span class="tag">Platform</span><span class="tag">Compliance</span><span class="tag">Discovery</span>
-          <h3>Audit logs, from zero to GA</h3>
-          <p class="ctx">Role: PM owner across discovery, PRDs and phased delivery.</p>
-          <div class="fcols">
-            <div><h4>Problem</h4><p>Customers couldn't answer "who changed what, and when?" Any history that existed was spread across legacy modules.</p></div>
-            <div><h4>What I did</h4><ul>
-              <li>Ran discovery on customer needs and usage patterns</li>
-              <li>Wrote PRDs for field-level diffs, bulk-update grouping and tombstones for deleted entities</li></ul></div>
-            <div><h4>Why it mattered</h4><p>An audit trail is the precondition for letting an AI agent make changes. It is the trust layer the AI work builds on.</p></div>
-          </div>
-          <table class="dtable">
-            <caption>How customer feedback shaped the next phase</caption>
-            <thead><tr><th scope="col">Customer insight</th><th scope="col">Product decision</th><th scope="col">Trade-off</th></tr></thead>
-            <tbody>
-              <tr>
-                <td data-label="Customer insight">After launch, several customers asked to see the previous and new value of a change, not only that something had changed.</td>
-                <td data-label="Product decision">Made before-and-after values a focus of the next phase, across the admin modules.</td>
-                <td data-label="Trade-off"><b>Simplicity versus detail.</b> With limited time and technical constraints, we chose to release a simpler history first and add field-level detail one phase later.</td>
-              </tr>
-            </tbody>
-          </table>
-          <p class="result"><b>Result:</b> GA, giving customers change history for users, vehicles and devices.</p>
-        </article>
-      </div>
-
-      <h2 style="margin-top:64px">More work</h2>
-      <p class="sub">Shorter summaries. Ask me for the full story.</p>
+          <figure class="fig" aria-label="Example audit log entry showing who changed what, with the previous and new value">
+            <div class="log"><span class="h">Who</span><span class="h">Before</span><span class="h">After</span><span>Admin A</span><span><s>Viewer</s></span><span>Editor</span><span>Admin B</span><span><s>Active</s></span><span>Inactive</span></div>
+            <figcaption>Made-up entries. First release: that something changed. Next phase: the value before and after.</figcaption>
+          </figure>
+        </li>
+      </ul>
       <div class="more">
-        <div><h4>AI products</h4><ul>
-          <li><b>Streaming chat UX for tables</b><span>Stream prose at once and hold each table until it's complete, based on evidence that tables add no latency</span></li></ul></div>
-        <div><h4>Strategy &amp; leadership</h4><ul>
-          <li><b>Pricing &amp; packaging</b><span>Led feature gating for a new packaging model, designed so no customer lost access</span></li></ul></div>
+        <div><h3>Streaming chat UX for tables</h3><p>Stream prose at once and hold each table until it's complete, based on evidence that tables add no latency.</p></div>
+        <div><h3>Pricing &amp; packaging</h3><p>Led feature gating for a new packaging model, designed so no customer lost access.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="leadership" aria-labelledby="lead-h">
+  <section class="lead-band" id="leadership" aria-labelledby="lead-h">
     <div class="wrap">
-      <h2 id="lead-h">Leading across teams</h2>
-      <p class="sub">One example of how I get teams with different priorities to a shared decision.</p>
-      <article class="fcase" id="lead-self-serve">
-        <span class="tag">Cross-team alignment</span><span class="tag">Influence</span>
-        <h3>Getting every team, from engineering to legal, behind self-serve</h3>
-        <p class="ctx">Role: co-developed the self-serve strategy and led its execution.</p>
-        <div class="fcols">
-          <div><h4>Conflicting priorities</h4><p>Customers wanted direct control of their safety settings, which internal teams had been changing for them. Other teams had a different priority: making sure each change was clear and safe for customers to make themselves.</p></div>
-          <div><h4>How I built alignment</h4><p>I worked through each concern one by one until the teams agreed. That gave us clear impact messages, defined role access and guardrails at each step.</p></div>
-          <div><h4>The difficult decision</h4><p>As the product team, we chose to have every release fully reviewed, including by legal, before it reached customers. <b>We did it without pausing engineering.</b> I worked with the cross-functional stakeholders while the build was under way, and we planned what could start early and what had dependencies and came later.</p></div>
-        </div>
-        <p class="result"><b>Result:</b> once teams were on board, delivery sped up: 4+ releases to GA in 2026. Every release was still reviewed, but once the shared framework was agreed, that was mostly a confirmation.</p>
-      </article>
+      <div>
+        <h2 id="lead-h">Getting every team, from engineering to legal, behind self-serve</h2>
+        <p><a href="work/self-serve/#leadership">How I built alignment</a></p>
+      </div>
+      <div>
+        <p class="big">As the product team, we chose to have every release fully reviewed, including by legal, before it reached customers. We did it without pausing engineering.</p>
+        <p>Customers wanted direct control of their safety settings. Other teams had a different priority: making sure each change was clear and safe for customers to make themselves. I worked through each concern one by one until the teams agreed.</p>
+      </div>
     </div>
   </section>
 
@@ -171,7 +147,7 @@
     <div class="wrap">
       <h2 id="builds-h">Featured projects</h2>
       <p class="sub">My own AI product ideas and PM tools, taken from problem to tested prototype. The demos run on fictional data with rules and formulas, not live LLMs. Foldline also runs privately on my own inbox with a local model.</p>
-      <article class="fcase" id="worked-example" style="margin-bottom:24px">
+      <article class="fcase" id="worked-example" style="margin-bottom:56px">
         <span class="tag">Worked example</span><span class="tag">Hypothetical</span>
         <h3><a href="worked-example/">Should we ship AI-drafted support replies?</a></h3>
         <p class="ctx">One AI feature, three decisions, from idea to release.</p>
@@ -182,17 +158,62 @@
         </div>
         <p class="result"><b>Final call:</b> pilot it, and hold the full rollout until the time saving is proven. <a href="worked-example/">Read the worked example</a></p>
       </article>
-      <ul class="builds">
-        <li class="lead-build"><img src="foldline-sample.png" alt="Foldline desktop reader with fictional stories: a story list, a short summary and the quote from the email behind it" width="1230" height="689" loading="lazy"><b><a href="https://github.com/LakshmiPrasanna93/foldline">Foldline</a></b><br>An AI agent that turns a day of newsletters into a short briefing, with the source quote behind every story. I now run it on my own Gmail, read-only, with the AI model on my laptop. The first version kept timing out. Redesigning how the work is split cut processing time by about 67% on the same ten newsletters, with no timeouts. In offline tests with a different model it caught all 40 unseen attack emails but wrongly flagged 4 of 28 safe ones, so I haven't launched it to others.<div class="meta">AI agent · <a href="https://github.com/LakshmiPrasanna93/foldline/blob/main/docs/Case-study.md">Case study</a> · <a href="https://lakshmiprasanna93.github.io/foldline/prototype/">Try it ▶</a> · <a href="https://github.com/LakshmiPrasanna93/foldline/tree/main/eval">Evals</a> · <a href="https://github.com/LakshmiPrasanna93/foldline">GitHub</a></div></li>
-        <li><b><a href="signal-desk/">Signal Desk</a></b><br>Turns scattered customer requests into grouped, owned and tracked work. It sorted 300 synthetic requests into 33 groups and sent 97% of groups to the right product line. The one it missed was 80% confident, which is why PMs can correct it. A fictional roadmap scenario demonstrates why a five-customer compliance requirement can outweigh a 21-customer feature request when revenue risk, capacity and strategic alignment are considered.<div class="meta">B2B workflow · <a href="signal-desk/">Try it ▶</a> · <a href="https://github.com/LakshmiPrasanna93/signal-desk#decision-scenario-why-the-most-requested-feature-waits-a-quarter">Decision scenario</a> · <a href="https://github.com/LakshmiPrasanna93/signal-desk">GitHub</a></div></li>
-        <li><b><a href="ai-fit-check/">AI Fit Check</a></b><br>Decides whether a feature should be AI at all, and if so what kind: scores value, data, risk and cost, applies hard gates, and names what would unlock a higher tier.<div class="meta">AI strategy · <a href="ai-fit-check/">Try it ▶</a> · <a href="https://github.com/LakshmiPrasanna93/ai-fit-check">GitHub</a></div></li>
-        <li><b><a href="ai-run-calculator/">AI Run Calculator</a></b><br>Shows what an AI feature will cost over 12 months and whether it pays back. In the sample 5,000-person rollout, it breaks even at 13% adoption and returns an estimated 243% in productivity value in year 1 (time freed up, not cash savings).<div class="meta">AI economics · <a href="ai-run-calculator/">Try it ▶</a> · <a href="https://github.com/LakshmiPrasanna93/ai-run-calculator">GitHub</a></div></li>
-        <li><b><a href="prompt-diff/">Prompt Diff</a></b><br>Compares two versions of an AI's instructions rule by rule and flags any rule that was removed, weakened or reversed, so a small edit doesn't quietly drop a safeguard.<div class="meta">AI reliability · <a href="prompt-diff/">Try it ▶</a> · <a href="https://github.com/LakshmiPrasanna93/prompt-diff">GitHub</a></div></li>
-        <li><b><a href="golden-set-gaps/">Golden Set Gaps</a></b><br>Shows which situations an AI test set never covers, and which ten cases to write next. Risk counts for more than traffic, so a rare but serious request comes first. Its Release Check adds Prompt Diff, Handoff Point and eval results to make one release call.<div class="meta">AI reliability · <a href="golden-set-gaps/">Try it ▶</a> · <a href="golden-set-gaps/release.html">Release Check ▶</a> · <a href="https://github.com/LakshmiPrasanna93/golden-set-gaps">GitHub</a></div></li>
-        <li><b><a href="prd-lint/">PRD Lint</a></b><br>Marks vague words, untested assumptions and missing sections in a product spec. Against a general-purpose AI model it caught more wording problems (93% vs 88%) but none of the deeper ones (0% vs 83%), so it works best as a first pass.<div class="meta">PM tools · <a href="prd-lint/">Try it ▶</a> · <a href="https://github.com/LakshmiPrasanna93/prd-lint/blob/main/BENCHMARK.md">Benchmark</a> · <a href="https://github.com/LakshmiPrasanna93/prd-lint">GitHub</a></div></li>
-      </ul>
-      <p class="sub" style="margin:24px 0 0"><b>Also built:</b> <a href="https://github.com/LakshmiPrasanna93/handoff-point">Handoff Point</a> (<a href="handoff-point/" aria-label="Try Handoff Point">Try it ▶</a>), which finds when an AI agent should hand over to a person · <a href="https://github.com/LakshmiPrasanna93/pm-workbench">PM Workbench</a>, reusable agent skills for PM work, 2 of 5 built · <a href="ux-teardown/">UX Teardown</a>, an agent skill for evidence-based UX reviews</p>
-      <p class="sub" style="margin:10px 0 0"><b>Everyday tools:</b> <a href="https://github.com/LakshmiPrasanna93/fridge-roulette">Fridge Roulette</a> (<a href="fridge-roulette/" aria-label="Try Fridge Roulette">Try it ▶</a>), which picks tonight's dinner or plans the week from what's in your kitchen · <a href="https://github.com/LakshmiPrasanna93/style-compass">Style Compass</a> (<a href="style-compass/" aria-label="Try Style Compass">Try it ▶</a>), which builds a wardrobe you'll wear and packs it for a trip · <a href="https://github.com/LakshmiPrasanna93/small-print">Small Print</a> (<a href="small-print/" aria-label="Try Small Print">Try it ▶</a>), an experiment in flagging costly contract clauses with rules; it hasn't passed its accuracy tests yet · <a href="https://github.com/LakshmiPrasanna93/story-bank">Story Bank</a> (<a href="story-bank/" aria-label="Try Story Bank">Try it ▶</a>), which matches your work stories to interview questions</p>
+      <div class="star">
+        <img src="foldline-sample.png" alt="Foldline desktop reader with fictional stories: a story list, a short summary and the quote from the email behind it" width="1230" height="689" loading="lazy">
+        <div><h3>Foldline</h3><p>An AI agent that turns a day of newsletters into a short briefing, with the source quote behind every story. I now run it on my own Gmail, read-only, with the AI model on my laptop. The first version kept timing out. Redesigning how the work is split cut processing time by about 67% on the same ten newsletters, with no timeouts. In offline tests with a different model it caught all 40 unseen attack emails but wrongly flagged 4 of 28 safe ones, so I haven't launched it to others.</p><div class="links"><a href="https://github.com/LakshmiPrasanna93/foldline/blob/main/docs/Case-study.md" aria-label="Foldline: Case study">Case study</a> <a href="https://lakshmiprasanna93.github.io/foldline/prototype/" aria-label="Foldline: Try it">Try it ▶</a> <a href="https://github.com/LakshmiPrasanna93/foldline/tree/main/eval" aria-label="Foldline: Evals">Evals</a> <a href="https://github.com/LakshmiPrasanna93/foldline" aria-label="Foldline: GitHub">GitHub</a></div></div>
+      </div>
+      <div class="trio">
+        <div><h3>AI reliability and governance</h3><ul class="builds">
+          <li><h4><a href="prompt-diff/">Prompt Diff</a></h4><p>Compares two versions of an AI's instructions rule by rule and flags any rule that was removed, weakened or reversed, so a small edit doesn't quietly drop a safeguard.</p><div class="links"><a href="prompt-diff/" aria-label="Prompt Diff: Try it">Try it ▶</a> <a href="https://github.com/LakshmiPrasanna93/prompt-diff" aria-label="Prompt Diff: GitHub">GitHub</a></div></li>
+          <li><h4><a href="golden-set-gaps/">Golden Set Gaps</a></h4><p>Shows which situations an AI test set never covers, and which ten cases to write next. Risk counts for more than traffic, so a rare but serious request comes first. Its Release Check adds Prompt Diff, Handoff Point and eval results to make one release call.</p><div class="links"><a href="golden-set-gaps/" aria-label="Golden Set Gaps: Try it">Try it ▶</a> <a href="golden-set-gaps/release.html">Release Check ▶</a> <a href="https://github.com/LakshmiPrasanna93/golden-set-gaps" aria-label="Golden Set Gaps: GitHub">GitHub</a></div></li>
+        </ul></div>
+        <div><h3>AI strategy and economics</h3><ul class="builds">
+          <li><h4><a href="ai-fit-check/">AI Fit Check</a></h4><p>Decides whether a feature should be AI at all, and if so what kind: scores value, data, risk and cost, applies hard gates, and names what would unlock a higher tier.</p><div class="links"><a href="ai-fit-check/" aria-label="AI Fit Check: Try it">Try it ▶</a> <a href="https://github.com/LakshmiPrasanna93/ai-fit-check" aria-label="AI Fit Check: GitHub">GitHub</a></div></li>
+          <li><h4><a href="ai-run-calculator/">AI Run Calculator</a></h4><p>Shows what an AI feature will cost over 12 months and whether it pays back. In the sample 5,000-person rollout, it breaks even at 13% adoption and returns an estimated 243% in productivity value in year 1 (time freed up, not cash savings).</p><div class="links"><a href="ai-run-calculator/" aria-label="AI Run Calculator: Try it">Try it ▶</a> <a href="https://github.com/LakshmiPrasanna93/ai-run-calculator" aria-label="AI Run Calculator: GitHub">GitHub</a></div></li>
+        </ul></div>
+        <div><h3>Product workflows</h3><ul class="builds">
+          <li><h4><a href="signal-desk/">Signal Desk</a></h4><p>Turns scattered customer requests into grouped, owned and tracked work. It sorted 300 synthetic requests into 33 groups and sent 97% of groups to the right product line. The one it missed was 80% confident, which is why PMs can correct it. A fictional roadmap scenario demonstrates why a five-customer compliance requirement can outweigh a 21-customer feature request when revenue risk, capacity and strategic alignment are considered.</p><div class="links"><a href="signal-desk/" aria-label="Signal Desk: Try it">Try it ▶</a> <a href="https://github.com/LakshmiPrasanna93/signal-desk#decision-scenario-why-the-most-requested-feature-waits-a-quarter" aria-label="Signal Desk: Decision scenario">Decision scenario</a> <a href="https://github.com/LakshmiPrasanna93/signal-desk" aria-label="Signal Desk: GitHub">GitHub</a></div></li>
+          <li><h4><a href="prd-lint/">PRD Lint</a></h4><p>Marks vague words, untested assumptions and missing sections in a product spec. Against a general-purpose AI model it caught more wording problems (93% vs 88%) but none of the deeper ones (0% vs 83%), so it works best as a first pass.</p><div class="links"><a href="prd-lint/" aria-label="PRD Lint: Try it">Try it ▶</a> <a href="https://github.com/LakshmiPrasanna93/prd-lint/blob/main/BENCHMARK.md" aria-label="PRD Lint: Benchmark">Benchmark</a> <a href="https://github.com/LakshmiPrasanna93/prd-lint" aria-label="PRD Lint: GitHub">GitHub</a></div></li>
+        </ul></div>
+      </div>
+      <div class="also">
+        <div><h3>Also built</h3><ul>
+          <li><a href="https://github.com/LakshmiPrasanna93/handoff-point">Handoff Point</a> (<a href="handoff-point/" aria-label="Try Handoff Point">Try it ▶</a>), which finds when an AI agent should hand over to a person</li>
+          <li><a href="https://github.com/LakshmiPrasanna93/pm-workbench">PM Workbench</a>, reusable agent skills for PM work, 2 of 5 built</li>
+          <li><a href="ux-teardown/">UX Teardown</a>, an agent skill for evidence-based UX reviews</li>
+          </ul></div>
+        <div><h3>Everyday tools</h3><ul>
+          <li><a href="https://github.com/LakshmiPrasanna93/fridge-roulette">Fridge Roulette</a> (<a href="fridge-roulette/" aria-label="Try Fridge Roulette">Try it ▶</a>), which picks tonight's dinner or plans the week from what's in your kitchen</li>
+          <li><a href="https://github.com/LakshmiPrasanna93/style-compass">Style Compass</a> (<a href="style-compass/" aria-label="Try Style Compass">Try it ▶</a>), which builds a wardrobe you'll wear and packs it for a trip</li>
+          <li><a href="https://github.com/LakshmiPrasanna93/small-print">Small Print</a> (<a href="small-print/" aria-label="Try Small Print">Try it ▶</a>), an experiment in flagging costly contract clauses with rules; it hasn't passed its accuracy tests yet</li>
+          <li><a href="https://github.com/LakshmiPrasanna93/story-bank">Story Bank</a> (<a href="story-bank/" aria-label="Try Story Bank">Try it ▶</a>), which matches your work stories to interview questions</li>
+          </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="call" id="decision" aria-labelledby="call-h">
+    <div class="wrap">
+      <div>
+        <h2 id="call-h">Would you release this?</h2>
+        <p>An online shop's AI support assistant has a new version ready.</p>
+        <div class="score"><b>96%</b><span>of the answers customers see are right</span></div>
+        <div class="bar" aria-hidden="true"><i></i><u></u><em>The bar is 90%</em></div>
+        <p class="note">Fictional example from Release Check, one of my prototypes.</p>
+      </div>
+      <div>
+        <div class="pick" role="group" aria-label="Your decision" id="pick" hidden><button type="button" aria-pressed="false" data-say="Not yet.">Release it</button><button type="button" aria-pressed="false" data-say="Good call.">Hold it</button></div>
+        <div aria-live="polite"><div class="why" id="why">
+          <strong id="say">Hold it.</strong>
+          <p>The 96% hides three things:</p>
+          <ul>
+            <li>The new prompt dropped "Never share another customer's details", and no test checks it.</li>
+            <li>Two wrong answers on high-risk refund requests would reach customers.</li>
+            <li>"Delete my account" is high-risk and has no tests at all.</li>
+          </ul>
+          <p><a href="golden-set-gaps/release.html">See the full check, and the version that passes</a></p>
+        </div></div>
+      </div>
     </div>
   </section>
 
@@ -221,7 +242,6 @@
       </ol>
     </div>
   </section>
-
 </main>
 
 <footer id="contact">
@@ -234,9 +254,20 @@
       <a class="btn" href="https://www.linkedin.com/in/lakshmiprasanna-in/">LinkedIn</a>
       <a class="btn" href="https://github.com/LakshmiPrasanna93">GitHub</a>
     </div>
-    <p style="margin-top:40px">© 2026 Lakshmi Prasanna · Plain HTML/CSS on GitHub Pages. <a href="https://github.com/LakshmiPrasanna93/LakshmiPrasanna93.github.io">How I built this</a></p>
+    <p class="fine">© 2027 Lakshmi Prasanna · Plain HTML and CSS on GitHub Pages. <a href="https://github.com/LakshmiPrasanna93/LakshmiPrasanna93.github.io">How I built this</a></p>
   </div>
 </footer>
+<script>
+{
+  const pick = document.getElementById('pick'), why = document.getElementById('why'), say = document.getElementById('say');
+  pick.hidden = false; why.hidden = true;
+  pick.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    for (const x of pick.children) x.setAttribute('aria-pressed', x === b);
+    say.textContent = b.dataset.say + ' I would hold it.'; why.hidden = false;
+  });
+}
+</script>
 <!--arc-start-->
 <!--arc-end-->
 </body>

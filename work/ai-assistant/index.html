@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taking an enterprise AI assistant to GA, gated by evals · Lakshmi Prasanna</title>
+<meta name="description" content="Admins spent too long hunting for answers across complex admin screens. &quot;It looked good in the demo&quot; wasn't a launch bar we could defend to enterprise customers.">
+<meta property="og:title" content="Taking an enterprise AI assistant to GA, gated by evals · Lakshmi Prasanna">
+<meta property="og:image" content="https://lakshmiprasanna93.github.io/headshot.jpg">
+<meta property="og:description" content="Admins spent too long hunting for answers across complex admin screens. &quot;It looked good in the demo&quot; wasn't a launch bar we could defend to enterprise customers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23163f30%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22system-ui%22 font-weight=%22700%22%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="../../">Lakshmi Prasanna</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="../../#work">Work</a></li>
+        <li><a href="../../#builds">Prototypes</a></li>
+        <li class="opt"><a href="../../#experience">Experience</a></li>
+        <li class="opt"><a href="../../#approach">How I work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article>
+    <header class="chead">
+      <div class="wrap">
+        <div class="crumbs"><a href="../../#work">← All case studies</a></div>
+        <h1>Taking an enterprise AI assistant to GA, gated by evals</h1>
+        <p>Role: PM owner, from scoping through launch.</p>
+      </div>
+    </header>
+    <div class="wrap cbody">
+      <div class="cgrid">
+        <div class="ctext">
+        <div><h2>Problem</h2><p>Admins spent too long hunting for answers across complex admin screens. "It looked good in the demo" wasn't a launch bar we could defend to enterprise customers.</p></div>
+        <div><h2>What I did</h2><ul>
+              <li>Scoped v1 as a read-only Q&amp;A agent, with access scoped by each user's role</li>
+              <li>Designed an eval suite with must-pass gates for tool selection, parameter accuracy, response quality and guardrails</li>
+              <li>Tracked known bugs separately, so an eval regression always meant a new failure</li></ul></div>
+        <div><h2>Key trade-off</h2><p>Evaluated a multi-agent supervisor architecture and <b>deferred it because of latency</b>. Single-agent first, with complexity added only when the data asks for it.</p></div>
+        </div>
+        <div class="cside">
+          <figure class="fig" aria-label="Four must-pass eval gates stand between a new version and release">
+            <span class="chip dark">New version of the assistant</span>
+            <div class="gates"><span class="chip">Tool selection</span><span class="chip">Parameter accuracy</span><span class="chip">Response quality</span><span class="chip">Guardrails</span></div>
+            <span class="chip dark">Release, only if every gate passes</span>
+          </figure>
+        <p class="outcome" style="margin:0"><b>Result</b>GA for eligible top-tier accounts, with an objective go/no-go bar and a regression net for every prompt change.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+  <div class="wrap"><nav class="cnext" aria-label="More case studies"><a href="../self-serve/">Next: Moving safety settings from internal teams to customer self-serve →</a><a href="../../#work">All case studies</a></nav></div>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>Open to conversations about AI product management, agent design and B2B SaaS platforms.</p>
+    <div class="contact">
+      <a class="btn primary" href="mailto:lakshmi.dsce@gmail.com">Email me</a>
+      <a class="btn" href="../../Lakshmi_Prasanna_Resume.pdf">Resume (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/lakshmiprasanna-in/">LinkedIn</a>
+      <a class="btn" href="https://github.com/LakshmiPrasanna93">GitHub</a>
+    </div>
+    <p class="fine">© 2027 Lakshmi Prasanna · Plain HTML and CSS on GitHub Pages. <a href="https://github.com/LakshmiPrasanna93/LakshmiPrasanna93.github.io">How I built this</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -13,7 +13,7 @@
 |---|---|
 | Time to understand "who / what / proof" | < 30 seconds (hero + stats) |
 | Accessibility | WCAG 2.1 AA (contrast, keyboard navigation, skip link, reduced motion) |
-| Page weight | One main page plus a page per prototype, one shared stylesheet, no framework, no build step. JavaScript only for the interactive demos |
+| Page weight | One main page plus a page per case study and prototype, one shared stylesheet, one self-hosted font, no framework, no build step. JavaScript only for the interactive demos |
 
 The 30-second target is a design goal: the hero and stats put who I am, what I do and the proof first.
 
@@ -23,6 +23,9 @@ The 30-second target is a design goal: the hero and stats put who I am, what I d
 | Hosting | GitHub Pages vs Netlify/Notion | Shows up on my GitHub profile, free, versioned |
 | Stack | React/Next vs plain HTML/CSS | No build step, loads instantly, anyone can edit it |
 | Content | Full case studies vs high-level summaries | Keeps employer detail out while still showing how I decide |
+| First screen | Interactive demo vs plain introduction | Who I am, what I do and proof come first; the release decision to try sits further down |
+| Colour | Large colour fields vs mostly neutral | White and soft grey carry the page; one accent is kept for links, buttons and key marks |
+| Case studies | All on the home page vs a page each | The home page shows the problem and the key decision; the full story is one click away and can be linked to |
 | Dark mode | Toggle vs system preference | No script needed; follows the reader's OS setting |
 
 ## 4. What's next

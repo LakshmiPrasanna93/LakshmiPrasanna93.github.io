@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turning a customer's safety policy into recommended settings · Lakshmi Prasanna</title>
+<meta name="description" content="A safety policy says how drivers should behave. The product needs that as individual settings, and every customer words their policy differently.">
+<meta property="og:title" content="Turning a customer's safety policy into recommended settings · Lakshmi Prasanna">
+<meta property="og:image" content="https://lakshmiprasanna93.github.io/headshot.jpg">
+<meta property="og:description" content="A safety policy says how drivers should behave. The product needs that as individual settings, and every customer words their policy differently.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23163f30%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22system-ui%22 font-weight=%22700%22%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="../../">Lakshmi Prasanna</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="../../#work">Work</a></li>
+        <li><a href="../../#builds">Prototypes</a></li>
+        <li class="opt"><a href="../../#experience">Experience</a></li>
+        <li class="opt"><a href="../../#approach">How I work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article>
+    <header class="chead">
+      <div class="wrap">
+        <div class="crumbs"><a href="../../#work">← All case studies</a></div>
+        <h1>Turning a customer's safety policy into recommended settings</h1>
+        <p>Role: PM for the feature and author of its AI risk assessment. Status: cleared AI risk and legal review; internal only, not released to customers.</p>
+      </div>
+    </header>
+    <div class="wrap cbody">
+      <div class="cgrid">
+        <div class="ctext">
+        <div><h2>Customer problem</h2><p>A customer's safety policy says how its drivers should behave. The product needs that as individual settings. Without this feature, a person has to read the policy, work out which settings match it and get each one changed. For many settings, that meant a request to an internal team.</p></div>
+        <div><h2>Why AI</h2><p>Safety policies are free text, and every customer words and structures theirs differently. Fixed rules or keyword matching would break on the next document. Interpreting that language is the part that needs a model, and <b>the model's job stops at a recommendation</b>.</p></div>
+        <div><h2>Risks and approval</h2><p>The main risks are a setting the policy doesn't support, a requirement the model misses, and an admin accepting a suggestion without understanding its effect. A wrong safety setting has real consequences, so the feature went through an AI risk assessment and a legal review before any customer release.</p></div>
+        <div><h2>How I would measure it</h2><p>For accuracy, I would compare recommendations with settings chosen by experts for the same policies, counting wrong and missed settings separately. For value, I would track how many suggestions admins accept, edit or reject, the time from policy to finished setup, and setup requests to internal teams.</p></div>
+        </div>
+        <div class="cside">
+          <figure class="fig" aria-label="The model reads a policy and recommends settings. An admin makes the decision.">
+            <span class="chip">The customer's safety policy, in their own words</span><i class="down"></i>
+            <span class="chip">The model recommends matching settings</span><i class="down"></i>
+            <span class="chip dark">An admin accepts, edits or rejects each one</span>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </article>
+  <div class="wrap"><nav class="cnext" aria-label="More case studies"><a href="../audit-logs/">Next: Audit logs, from zero to GA →</a><a href="../../#work">All case studies</a></nav></div>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>Open to conversations about AI product management, agent design and B2B SaaS platforms.</p>
+    <div class="contact">
+      <a class="btn primary" href="mailto:lakshmi.dsce@gmail.com">Email me</a>
+      <a class="btn" href="../../Lakshmi_Prasanna_Resume.pdf">Resume (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/lakshmiprasanna-in/">LinkedIn</a>
+      <a class="btn" href="https://github.com/LakshmiPrasanna93">GitHub</a>
+    </div>
+    <p class="fine">© 2027 Lakshmi Prasanna · Plain HTML and CSS on GitHub Pages. <a href="https://github.com/LakshmiPrasanna93/LakshmiPrasanna93.github.io">How I built this</a></p>
+  </div>
+</footer>
+</body>
+</html>

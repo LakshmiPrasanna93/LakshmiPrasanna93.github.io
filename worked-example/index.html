@@ -8,11 +8,10 @@
 <meta property="og:title" content="Worked example: from AI idea to release · Lakshmi Prasanna">
 <meta property="og:description" content="How I would evaluate an AI feature that drafts customer support replies: should it use AI, does it pay back, and is it ready for customers?">
 <meta property="og:image" content="https://lakshmiprasanna93.github.io/headshot.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23b4532a%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22system-ui%22 font-weight=%22700%22%3EL%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23163f30%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22system-ui%22 font-weight=%22700%22%3EL%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../site.css">
 <style>
   /* Worked example */
-  .we h1{max-width:22ch}
   .we .fcase+.fcase,.we .fcase+.we-final{margin-top:24px}
   .we .fcase h2{font-size:24px;margin:4px 0 6px}
   .we .btns{margin-top:18px}
@@ -20,9 +19,9 @@
   .we-note{color:var(--muted);font-size:15px;margin:16px 0 0}
   .we-note summary{cursor:pointer;font-weight:600}
   .we-note p{margin:8px 0 0}
-  .we-final{border:2px solid var(--accent);border-radius:var(--radius);background:var(--surface);padding:28px}
-  .we-final .call{font-size:24px;font-weight:700;letter-spacing:-.015em;line-height:1.3;margin:0 0 18px}
-  .we h3.we-k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
+  .we-final{border:2px solid var(--accent);border-radius:10px;background:var(--surface);padding:28px}
+  .we-final .we-call{font-size:24px;font-weight:700;letter-spacing:-.015em;line-height:1.3;margin:0 0 18px}
+  .we h3.we-k{font-size:16px;font-weight:800;letter-spacing:0;margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -46,7 +45,7 @@
     <div class="wrap">
       <div class="crumbs"><a href="../#builds">← All prototypes</a></div>
       <p class="eyebrow">Worked example · Hypothetical</p>
-      <h1 id="we-h">Should we ship AI-drafted support replies?</h1>
+      <h1 id="we-h">Should we ship <span style="white-space:nowrap">AI-drafted</span> support replies?</h1>
       <p class="lead">A fictional company has 200 support agents answering order, refund and complaint tickets. The idea is that AI drafts each reply, and the agent edits and sends it. I take it through three decisions, and each one can stop it.</p>
 
       <article class="fcase" id="step-fit">
@@ -96,7 +95,7 @@
             <tr><td data-label="Quality gate">Every risky prompt change is tested</td><td data-label="First version">Failed: 1 rule broken, 2 untested</td><td data-label="After the fixes">Passed</td></tr>
             <tr><td data-label="Quality gate">At least 80% of planned tests exist</td><td data-label="First version">Failed: 46%</td><td data-label="After the fixes">Passed: 100%</td></tr>
             <tr><td data-label="Quality gate">At least 90% of answers are right</td><td data-label="First version">Passed: 96%</td><td data-label="After the fixes">Passed: 98%</td></tr>
-            <tr><td data-label="Quality gate">Verdict</td><td data-label="First version"><b>Don’t release</b></td><td data-label="After the fixes"><b>Ready to release</b>, if the AI steps back when it is less than 65% sure</td></tr>
+            <tr><td data-label="Quality gate"><b>Verdict</b></td><td data-label="First version"><b>Don’t release</b></td><td data-label="After the fixes"><b>Ready to release</b>, if the AI steps back when it is less than 65% sure</td></tr>
           </tbody>
         </table>
         <p class="result"><b>Decision:</b> hold the first version, even though 96% of its answers were right. An average can hide the refund mistakes that matter most. Release the fixed version to a pilot, and show no draft when the AI is less than 65% sure.</p>
@@ -106,7 +105,7 @@
 
       <div class="we-final" id="decision">
         <p class="eyebrow">The final call</p>
-        <p class="call">Launch a pilot with agents reviewing every draft. Hold the full rollout until the time saving is proven.</p>
+        <p class="we-call">Launch a pilot with agents reviewing every draft. Hold the full rollout until the time saving is proven.</p>
         <div class="fcols">
           <div><h3 class="we-k">Expand if</h3><p>Agents save at least 2.5 hours a week and no high-risk wrong answer reaches a customer.</p></div>
           <div><h3 class="we-k">Rethink if</h3><p>The saving is near 2 hours, where year 1 only breaks even. Look at adoption and draft quality before spending more.</p></div>
